@@ -11,32 +11,125 @@
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // -----------------------------
-    // Theme toggle (dark / light)
+    // Multi-theme switcher
     // -----------------------------
-    function initThemeToggle() {
-        const toggles = document.querySelectorAll('.theme-toggle');
-        const metaTheme = document.querySelector('meta[name="theme-color"]');
+    // Keep ids in sync with the [data-theme] blocks in style.css
+    // and the list in each page's inline <head> script.
+    const THEMES = [
+        { id: 'midnight', name: 'Midnight Emerald', bg: '#0B1120', a: '#10B981', b: '#38BDF8' },
+        { id: 'light', name: 'Clean Light', bg: '#F8FAFC', a: '#047857', b: '#0369A1' },
+        { id: 'ocean', name: 'Ocean Slate', bg: '#0A1622', a: '#22D3EE', b: '#60A5FA' },
+        { id: 'indigo', name: 'Royal Indigo', bg: '#0D0B1E', a: '#A78BFA', b: '#F0ABFC' },
+        { id: 'rose', name: 'Espresso Rose Gold', bg: '#15100E', a: '#F2A68E', b: '#E9C46A' },
+    ];
+    const DEFAULT_THEME = 'midnight';
 
-        function applyTheme(theme) {
-            root.setAttribute('data-theme', theme);
-            if (metaTheme) {
-                metaTheme.setAttribute('content', theme === 'light' ? '#F8FAFC' : '#0B1120');
-            }
+    function initThemeSwitcher() {
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        const switchers = document.querySelectorAll('.theme-switcher');
+
+        function currentTheme() {
+            const id = root.getAttribute('data-theme');
+            return THEMES.some((t) => t.id === id) ? id : DEFAULT_THEME;
         }
 
-        applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+        let transitionTimer;
+        function applyTheme(id, animate) {
+            const theme = THEMES.find((t) => t.id === id) || THEMES[0];
+            if (animate && !prefersReducedMotion) {
+                root.classList.add('theme-transition');
+                clearTimeout(transitionTimer);
+                transitionTimer = setTimeout(() => root.classList.remove('theme-transition'), 400);
+            }
+            root.setAttribute('data-theme', theme.id);
+            if (metaTheme) metaTheme.setAttribute('content', theme.bg);
+            document.querySelectorAll('.theme-option').forEach((opt) => {
+                opt.setAttribute('aria-checked', String(opt.dataset.themeId === theme.id));
+            });
+        }
 
-        toggles.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-                applyTheme(next);
-                try {
-                    localStorage.setItem('theme', next);
-                } catch (err) {
-                    // Storage can be blocked (private mode); the theme still switches for this visit.
+        switchers.forEach((switcher) => {
+            const button = switcher.querySelector('.theme-btn');
+            const menu = switcher.querySelector('.theme-menu');
+            if (!button || !menu) return;
+
+            const title = document.createElement('p');
+            title.className = 'theme-menu-title';
+            title.textContent = 'Theme';
+            menu.appendChild(title);
+
+            THEMES.forEach((theme) => {
+                const option = document.createElement('button');
+                option.type = 'button';
+                option.className = 'theme-option';
+                option.setAttribute('role', 'menuitemradio');
+                option.dataset.themeId = theme.id;
+
+                const swatch = document.createElement('span');
+                swatch.className = 'swatch';
+                swatch.setAttribute('aria-hidden', 'true');
+                swatch.style.setProperty('--sw-bg', theme.bg);
+                swatch.style.setProperty('--sw-a', theme.a);
+                swatch.style.setProperty('--sw-b', theme.b);
+
+                const label = document.createElement('span');
+                label.textContent = theme.name;
+
+                const check = document.createElement('i');
+                check.className = 'fa-solid fa-check check';
+                check.setAttribute('aria-hidden', 'true');
+
+                option.append(swatch, label, check);
+                menu.appendChild(option);
+
+                option.addEventListener('click', () => {
+                    applyTheme(theme.id, true);
+                    try {
+                        localStorage.setItem('theme', theme.id);
+                    } catch (err) {
+                        // Storage can be blocked (private mode); the theme still applies for this visit.
+                    }
+                    setOpen(false);
+                    button.focus();
+                });
+            });
+
+            const options = () => Array.from(menu.querySelectorAll('.theme-option'));
+
+            function setOpen(open) {
+                menu.hidden = !open;
+                button.setAttribute('aria-expanded', String(open));
+                if (open) {
+                    const checked = menu.querySelector('[aria-checked="true"]') || options()[0];
+                    checked.focus();
+                }
+            }
+
+            button.addEventListener('click', () => setOpen(menu.hidden));
+
+            menu.addEventListener('keydown', (event) => {
+                const list = options();
+                const index = list.indexOf(document.activeElement);
+                if (event.key === 'ArrowDown') {
+                    event.preventDefault();
+                    list[(index + 1) % list.length].focus();
+                } else if (event.key === 'ArrowUp') {
+                    event.preventDefault();
+                    list[(index - 1 + list.length) % list.length].focus();
+                } else if (event.key === 'Escape') {
+                    setOpen(false);
+                    button.focus();
+                } else if (event.key === 'Tab') {
+                    setOpen(false);
                 }
             });
+
+            document.addEventListener('click', (event) => {
+                if (!menu.hidden && !switcher.contains(event.target)) setOpen(false);
+            });
         });
+
+        applyTheme(currentTheme(), false);
     }
 
     // -----------------------------
@@ -237,11 +330,12 @@
 
         function notify(options) {
             if (window.Swal) {
-                const light = root.getAttribute('data-theme') === 'light';
+                const css = getComputedStyle(root);
+                const v = (name) => css.getPropertyValue(name).trim();
                 window.Swal.fire({
-                    background: light ? '#FFFFFF' : '#111827',
-                    color: light ? '#0F172A' : '#F9FAFB',
-                    confirmButtonColor: '#10B981',
+                    background: v('--surface'),
+                    color: v('--text-strong'),
+                    confirmButtonColor: v('--accent'),
                     ...options,
                 });
             } else {
@@ -290,7 +384,7 @@
                     notify({
                         icon: 'error',
                         title: 'Something went wrong',
-                        text: 'Your message could not be sent. Please try again later or email me directly.',
+                        text: 'Your message could not be sent. Please email me directly at dahamisathsarani99@gmail.com.',
                         confirmButtonText: 'OK',
                     });
                 })
@@ -298,21 +392,12 @@
         });
     }
 
-    // -----------------------------
-    // Footer year
-    // -----------------------------
-    function initYear() {
-        const year = document.getElementById('year');
-        if (year) year.textContent = String(new Date().getFullYear());
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
-        initThemeToggle();
+        initThemeSwitcher();
         initMobileMenu();
         initScrollSpy();
         initReveal();
         initProjectFilters();
         initContactForm();
-        initYear();
     });
 })();

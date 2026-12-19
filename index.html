@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="midnight">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,8 +21,11 @@
     <!-- Apply saved theme before paint to avoid a flash -->
     <script>
         (function () {
-            const saved = localStorage.getItem('theme');
-            document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+            const themes = ['midnight', 'light', 'ocean', 'indigo', 'rose'];
+            let saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (err) { /* storage blocked */ }
+            if (saved === 'dark') saved = 'midnight';
+            document.documentElement.setAttribute('data-theme', themes.includes(saved) ? saved : 'midnight');
             document.documentElement.classList.add('js');
         })();
     </script>
@@ -61,10 +64,12 @@
             </nav>
 
             <div class="nav-actions">
-                <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme">
-                    <i class="fa-solid fa-sun icon-light" aria-hidden="true"></i>
-                    <i class="fa-solid fa-moon icon-dark" aria-hidden="true"></i>
-                </button>
+                <div class="theme-switcher">
+                    <button class="icon-btn theme-btn" type="button" aria-label="Change colour theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+                        <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                    </button>
+                    <div class="theme-menu" id="theme-menu" role="menu" aria-label="Colour themes" hidden></div>
+                </div>
                 <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
                     <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
@@ -126,18 +131,23 @@
                     <p class="eyebrow">About me</p>
                     <h2 class="section-title">Reliable software, from <span class="accent">database to UI</span></h2>
                     <p>
-                        I'm an Associate Software Engineer with over 2 years of experience developing enterprise web
-                        applications using Laravel, PHP, React, JavaScript, Flutter and MySQL. I design REST APIs,
-                        build scalable backend systems and work in Agile teams.
+                        Associate Software Engineer with over 3 years of experience developing enterprise web
+                        applications using Laravel, PHP, React, JavaScript, Flutter and MySQL. Experienced in designing
+                        REST APIs, building scalable backend systems and collaborating in Agile teams.
                     </p>
                     <p>
-                        I graduated with a BSc (Hons) in Computer Science from the University of Sri Jayewardenepura.
-                        I like solving problems and delivering software people can depend on.
+                        Strong problem-solving skills with a passion for delivering reliable software solutions.
+                        I hold a BSc (Hons) in Computer Science from the University of Sri Jayewardenepura.
                     </p>
                     <ul class="stats">
-                        <li><strong>2+</strong><span>Years experience</span></li>
-                        <li><strong>6+</strong><span>Key projects</span></li>
-                        <li><strong>BSc</strong><span>Hons in CS</span></li>
+                        <li>
+                            <span class="stat-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+                            <div><strong>3+</strong><span>Years experience</span></div>
+                        </li>
+                        <li>
+                            <span class="stat-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+                            <div><strong>BSc (Hons)</strong><span>Computer Science</span></div>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -164,9 +174,9 @@
                             </header>
                             <ul class="bullets">
                                 <li>Develop and maintain enterprise Sales Force Automation (SFA) applications using Laravel, Vue.js and SQL Server.</li>
-                                <li>Design and implement new backend features in Laravel and responsive frontend interfaces in Vue.js; develop and maintain REST APIs.</li>
-                                <li>Contributed to a Cost Controller System built with Next.js from project initiation, and optimize SQL Server queries.</li>
-                                <li>Work with QA and business stakeholders in an Agile environment to deliver features and resolve production issues.</li>
+                                <li>Design and implement new backend features using Laravel and develop responsive frontend interfaces using Vue.js. Develop and maintain REST APIs while integrating frontend and backend modules.</li>
+                                <li>Contributed to the development of a Cost Controller System using Next.js from project initiation. Optimize SQL Server database queries and collaborate with cross-functional teams to deliver scalable, high-quality software solutions.</li>
+                                <li>Work closely with QA and business stakeholders in an Agile environment to deliver new features and resolve production issues.</li>
                             </ul>
                             <ul class="tags">
                                 <li>Laravel</li><li>Vue.js</li><li>Next.js</li><li>SQL Server</li>
@@ -184,10 +194,11 @@
                                 <span class="date mono">Sep 2024 – Jun 2025</span>
                             </header>
                             <ul class="bullets">
-                                <li>Designed and developed responsive web applications, improving user experience and reducing page load times.</li>
-                                <li>Built scalable backend services handling complex business logic and API integrations for 4 major client projects.</li>
-                                <li>Worked with clients and cross-functional Agile teams, achieving 100% on-time sprint delivery.</li>
-                                <li>Took part in code reviews, testing and deployment, reducing production bugs.</li>
+                                <li>Designed and developed responsive web applications using Figma, React.js and Tailwind CSS, improving user experience and reducing page load times. <a class="inline-link" href="https://globalbridgelabs.com/" target="_blank" rel="noopener">Website <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+                                <li>Built scalable backend services with Laravel, Node.js, Express.js and Nest.js, handling complex business logic and API integrations for 4 major client projects, ensuring alignment with business goals and performance requirements.</li>
+                                <li>Collaborated with clients to gather requirements and deliver features.</li>
+                                <li>Collaborated with cross-functional teams in an Agile environment to deliver high-quality software solutions within sprint timelines, achieving 100% on-time delivery.</li>
+                                <li>Participated in code reviews, testing and deployment processes, reducing production bugs and ensuring code quality standards.</li>
                             </ul>
                             <ul class="tags">
                                 <li>Figma</li><li>React.js</li><li>Tailwind CSS</li><li>Laravel</li><li>Node.js</li><li>Express.js</li><li>Nest.js</li>
@@ -208,20 +219,20 @@
 
                 <div class="skills-grid">
                     <article class="card skill-card reveal">
-                        <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Languages</h3>
+                        <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Programming Languages</h3>
                         <ul class="pills">
                             <li>PHP</li><li>JavaScript</li><li>TypeScript</li><li>Java</li><li>Python</li>
                         </ul>
                     </article>
                     <article class="card skill-card skill-card-wide reveal">
-                        <h3><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Frameworks &amp; Libraries</h3>
+                        <h3><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Frameworks</h3>
                         <ul class="pills">
                             <li>Laravel</li><li>ReactJS</li><li>ExpressJS</li><li>NestJS</li><li>NextJS</li><li>Vue.js</li>
-                            <li>Tailwind CSS</li><li>MERN Stack</li><li>Flutter</li><li>ASP.NET Core MVC</li>
+                            <li>Tailwind CSS</li><li>MERN stack</li><li>Flutter</li><li>ASP.NET Core MVC</li>
                         </ul>
                     </article>
                     <article class="card skill-card reveal">
-                        <h3><i class="fa-solid fa-database" aria-hidden="true"></i> Databases</h3>
+                        <h3><i class="fa-solid fa-database" aria-hidden="true"></i> Database Management</h3>
                         <ul class="pills">
                             <li>MySQL</li><li>MS SQL Server</li><li>MongoDB</li><li>PostgreSQL</li>
                         </ul>
@@ -271,7 +282,7 @@
                             <div class="project-body">
                                 <p class="project-meta mono">Enterprise · Web</p>
                                 <h3>Sales Force Automation (SFA) System</h3>
-                                <p>Enterprise modules for managing field sales operations: backend APIs, frontend interfaces and business workflows.</p>
+                                <p>Enterprise modules for managing field sales operations, including backend APIs, frontend interfaces and business workflows built around evolving client requirements.</p>
                                 <ul class="tags"><li>Laravel</li><li>PHP</li><li>React</li><li>MySQL</li></ul>
                                 <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
@@ -283,7 +294,7 @@
                             <div class="project-body">
                                 <p class="project-meta mono">Web App</p>
                                 <h3>Task Management System</h3>
-                                <p>CRUD task manager with validation, search and filtering, and status management built on the MVC pattern.</p>
+                                <p>Task manager with full CRUD, validation, search and filtering, and status management, built on the MVC architecture with Razor Views and EF Core migrations.</p>
                                 <ul class="tags"><li>ASP.NET Core MVC</li><li>EF Core</li><li>SQL Server</li></ul>
                                 <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
@@ -295,7 +306,7 @@
                             <div class="project-body">
                                 <p class="project-meta mono">Web App</p>
                                 <h3>Vehicle Service Center Management System</h3>
-                                <p>Automates job tracking, inventory, bay assignments and admin tasks to streamline service workflow.</p>
+                                <p>Automates job tracking, inventory, bay assignments and admin tasks to improve efficiency and service workflow.</p>
                                 <ul class="tags"><li>Laravel</li><li>PHP</li><li>React</li><li>MySQL</li></ul>
                                 <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
@@ -307,7 +318,7 @@
                             <div class="project-body">
                                 <p class="project-meta mono">Mobile · UI/UX</p>
                                 <h3>QR-Based Digital Gift Card App</h3>
-                                <p>Mobile app for creating, sharing and securely redeeming QR-code gift cards, with UI designed end to end.</p>
+                                <p>Merchants offer gift cards, users send personalized cards via the app or social media, and recipients redeem them securely by scanning a QR code.</p>
                                 <ul class="tags"><li>Flutter</li><li>Dart</li><li>NestJS</li><li>MySQL</li><li>ReactJS</li></ul>
                                 <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
@@ -319,7 +330,7 @@
                             <div class="project-body">
                                 <p class="project-meta mono">Client · Enigma Solutions</p>
                                 <h3>Symphonys Bakery System</h3>
-                                <p>UI designed in Figma and built as responsive pages with React and Tailwind CSS.</p>
+                                <p>UI designed in Figma and built as responsive pages with React.js and Tailwind CSS. Live at thesymphonys.com.</p>
                                 <ul class="tags"><li>Figma</li><li>React.js</li><li>Tailwind CSS</li></ul>
                                 <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
@@ -331,13 +342,79 @@
                             <div class="project-body">
                                 <p class="project-meta mono">Research · ML / IoT</p>
                                 <h3>Vibration-based Real-time Sound Sensing System</h3>
-                                <p>University research project combining machine learning, IoT hardware and an Android app.</p>
+                                <p>Research project combining machine learning, deep learning, Python, Android Studio, Arduino and IoT.</p>
                                 <ul class="tags"><li>Python</li><li>Deep Learning</li><li>Arduino</li><li>Android</li></ul>
                                 <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
                         </a>
                     </li>
+                    <li class="project-card reveal" data-category="web design">
+                        <a href="Projects/project7.html" class="project-link">
+                            <div class="project-thumb thumb-7" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></div>
+                            <div class="project-body">
+                                <p class="project-meta mono">Personal · Web</p>
+                                <h3>Personal Portfolio Website</h3>
+                                <p>This site: a fast, responsive portfolio with five colour themes, an EmailJS contact form and automatic GitHub Pages deploys.</p>
+                                <ul class="tags"><li>HTML5</li><li>CSS3</li><li>Vanilla JS</li><li>EmailJS</li></ul>
+                                <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                            </div>
+                        </a>
+                    </li>
                 </ul>
+
+                <div class="more-work">
+                    <div class="more-head reveal">
+                        <h3><i class="fa-brands fa-github" aria-hidden="true"></i> More on GitHub</h3>
+                        <a class="inline-link" href="https://github.com/DahamiSathsarani?tab=repositories" target="_blank" rel="noopener">All repositories <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                    <ul class="repo-grid">
+                    <li class="card repo-card reveal">
+                        <div class="repo-head">
+                            <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+                            <h4>Product Management App</h4>
+                        </div>
+                        <p>A Flutter app for managing products and categories with online/offline mode, image uploads and filtering, backed by a Laravel REST API.</p>
+                        <ul class="tags"><li>Flutter</li><li>Dart</li><li>Provider</li><li>Laravel</li><li>MySQL</li><li>Hive</li></ul>
+                        <div class="repo-links">
+                            <a href="https://github.com/DahamiSathsarani/product-management-app" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Repository</a>
+                        </div>
+                    </li>
+                    <li class="card repo-card reveal">
+                        <div class="repo-head">
+                            <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+                            <h4>Global Bridge Labs Website Revamp</h4>
+                        </div>
+                        <p>Website revamp for Global Bridge Labs, a UK social media, web and BPO business.</p>
+                        <ul class="tags"><li>JavaScript</li></ul>
+                        <div class="repo-links">
+                            <a href="https://github.com/DahamiSathsarani/GBL-Website-Revamp" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Repository</a>
+                            <a href="https://globalbridgelabs.com/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live site</a>
+                        </div>
+                    </li>
+                    <li class="card repo-card reveal">
+                        <div class="repo-head">
+                            <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+                            <h4>Support Ticket System</h4>
+                        </div>
+                        <p>Support ticket system with a Next.js and React frontend and a Go backend.</p>
+                        <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>React</li><li>Go</li></ul>
+                        <div class="repo-links">
+                            <a href="https://github.com/DahamiSathsarani/support-ticket-system" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Repository</a>
+                        </div>
+                    </li>
+                    <li class="card repo-card reveal">
+                        <div class="repo-head">
+                            <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+                            <h4>Wallet App</h4>
+                        </div>
+                        <p>Wallet application with separate backend and frontend, built with Laravel (PHP, Blade) and JavaScript.</p>
+                        <ul class="tags"><li>Laravel</li><li>PHP</li><li>JavaScript</li></ul>
+                        <div class="repo-links">
+                            <a href="https://github.com/DahamiSathsarani/wallet_app" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Repository</a>
+                        </div>
+                    </li>
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -369,7 +446,7 @@
                         <ul class="cert-grid">
                             <li class="card cert-card reveal">
                                 <i class="fa-brands fa-hackerrank" aria-hidden="true"></i>
-                                <div><h4>SQL (Intermediate)</h4><p>HackerRank</p></div>
+                                <div><h4>SQL (Intermediate)</h4><p><a class="inline-link" href="https://www.hackerrank.com/dahamisathsaran1" target="_blank" rel="noopener">HackerRank</a></p></div>
                             </li>
                             <li class="card cert-card reveal">
                                 <i class="fa-brands fa-free-code-camp" aria-hidden="true"></i>
@@ -377,7 +454,7 @@
                             </li>
                             <li class="card cert-card reveal">
                                 <i class="fa-solid fa-database" aria-hidden="true"></i>
-                                <div><h4>Databases and SQL for Data Science</h4><p>Coursera</p></div>
+                                <div><h4>Database and SQL for Data Science</h4><p>Coursera</p></div>
                             </li>
                             <li class="card cert-card reveal">
                                 <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
@@ -443,7 +520,7 @@
     <!-- Footer starts -->
     <footer class="footer">
         <div class="container footer-inner">
-            <p>&copy; <span id="year">2026</span> Dahami Sathsarani. Built with HTML, CSS &amp; JavaScript.</p>
+            <p>Dahami Sathsarani · Built with HTML, CSS &amp; JavaScript.</p>
             <a href="#home" class="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
         </div>
     </footer>

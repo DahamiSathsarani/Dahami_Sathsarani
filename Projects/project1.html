@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="midnight">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,8 +14,11 @@
 
     <script>
         (function () {
-            const saved = localStorage.getItem('theme');
-            document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+            const themes = ['midnight', 'light', 'ocean', 'indigo', 'rose'];
+            let saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (err) { /* storage blocked */ }
+            if (saved === 'dark') saved = 'midnight';
+            document.documentElement.setAttribute('data-theme', themes.includes(saved) ? saved : 'midnight');
             document.documentElement.classList.add('js');
         })();
     </script>
@@ -43,10 +46,12 @@
                 <a href="../index.html#projects" class="btn btn-ghost btn-sm">
                     <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>All projects</span>
                 </a>
-                <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme">
-                    <i class="fa-solid fa-sun icon-light" aria-hidden="true"></i>
-                    <i class="fa-solid fa-moon icon-dark" aria-hidden="true"></i>
-                </button>
+                <div class="theme-switcher">
+                    <button class="icon-btn theme-btn" type="button" aria-label="Change colour theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+                        <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                    </button>
+                    <div class="theme-menu" id="theme-menu" role="menu" aria-label="Colour themes" hidden></div>
+                </div>
             </div>
         </div>
     </header>
@@ -111,6 +116,7 @@
                     <div class="card side-card reveal">
                         <h2>Links</h2>
                         <ul class="side-links">
+
                             <li><a href="https://github.com/DahamiSathsarani" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> More work on GitHub</a></li>
                             <li><a href="../index.html#contact"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Ask me about this project</a></li>
                         </ul>
@@ -121,9 +127,9 @@
 
         <!-- Project pager starts -->
         <nav class="container pager" aria-label="More projects">
-            <a href="project6.html" class="card pager-link">
+            <a href="project7.html" class="card pager-link">
                 <span class="pager-label"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span>
-                <span class="pager-title">Vibration-based Real-time Sound Sensing System</span>
+                <span class="pager-title">Personal Portfolio Website</span>
             </a>
             <a href="project2.html" class="card pager-link pager-next">
                 <span class="pager-label">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
@@ -135,7 +141,7 @@
     <!-- Footer starts -->
     <footer class="footer">
         <div class="container footer-inner">
-            <p>&copy; <span id="year">2026</span> Dahami Sathsarani. Built with HTML, CSS &amp; JavaScript.</p>
+            <p>Dahami Sathsarani · Built with HTML, CSS &amp; JavaScript.</p>
             <a href="../index.html" class="back-top" aria-label="Back to home"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
         </div>
     </footer>
