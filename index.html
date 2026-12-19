@@ -38,7 +38,7 @@
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261220">
 </head>
 <body>
 
@@ -131,7 +131,7 @@
                     <p class="eyebrow">About me</p>
                     <h2 class="section-title">Reliable software, from <span class="accent">database to UI</span></h2>
                     <p>
-                        Associate Software Engineer with over 3 years of experience developing enterprise web
+                        Associate Software Engineer with over 2 years of experience developing enterprise web
                         applications using Laravel, PHP, React, JavaScript, Flutter and MySQL. Experienced in designing
                         REST APIs, building scalable backend systems and collaborating in Agile teams.
                     </p>
@@ -142,7 +142,7 @@
                     <ul class="stats">
                         <li>
                             <span class="stat-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
-                            <div><strong>3+</strong><span>Years experience</span></div>
+                            <div><strong>2+</strong><span>Years experience</span></div>
                         </li>
                         <li>
                             <span class="stat-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
@@ -354,66 +354,42 @@
                             <div class="project-body">
                                 <p class="project-meta mono">Personal · Web</p>
                                 <h3>Personal Portfolio Website</h3>
-                                <p>This site: a fast, responsive portfolio with five colour themes, an EmailJS contact form and automatic GitHub Pages deploys.</p>
-                                <ul class="tags"><li>HTML5</li><li>CSS3</li><li>Vanilla JS</li><li>EmailJS</li></ul>
+                                <p>This site: a fast, responsive portfolio with five colour themes, live GitHub repo sync and automatic GitHub Pages deploys.</p>
+                                <ul class="tags"><li>HTML5</li><li>CSS3</li><li>Vanilla JS</li><li>GitHub API</li></ul>
                                 <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
                         </a>
                     </li>
                 </ul>
 
-                <div class="more-work">
+                <div class="more-work" id="github">
                     <div class="more-head reveal">
-                        <h3><i class="fa-brands fa-github" aria-hidden="true"></i> More on GitHub</h3>
-                        <a class="inline-link" href="https://github.com/DahamiSathsarani?tab=repositories" target="_blank" rel="noopener">All repositories <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <div>
+                            <h3 class="more-title">
+                                <span class="more-title-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+                                More on GitHub
+                            </h3>
+                            <p class="more-sub">Other public repositories, synced from GitHub.</p>
+                        </div>
+                        <div class="more-meta">
+                            <span class="sync-pill" id="repo-status" data-state="loading">
+                                <span class="sync-dot" aria-hidden="true"></span>
+                                <span class="sync-text">Syncing…</span>
+                            </span>
+                            <a class="btn btn-ghost btn-sm" href="https://github.com/DahamiSathsarani?tab=repositories" target="_blank" rel="noopener">
+                                All repositories <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
+                        </div>
                     </div>
-                    <ul class="repo-grid">
-                    <li class="card repo-card reveal">
-                        <div class="repo-head">
-                            <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
-                            <h4>Product Management App</h4>
-                        </div>
-                        <p>A Flutter app for managing products and categories with online/offline mode, image uploads and filtering, backed by a Laravel REST API.</p>
-                        <ul class="tags"><li>Flutter</li><li>Dart</li><li>Provider</li><li>Laravel</li><li>MySQL</li><li>Hive</li></ul>
-                        <div class="repo-links">
-                            <a href="https://github.com/DahamiSathsarani/product-management-app" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Repository</a>
-                        </div>
-                    </li>
-                    <li class="card repo-card reveal">
-                        <div class="repo-head">
-                            <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
-                            <h4>Global Bridge Labs Website Revamp</h4>
-                        </div>
-                        <p>Website revamp for Global Bridge Labs, a UK social media, web and BPO business.</p>
-                        <ul class="tags"><li>JavaScript</li></ul>
-                        <div class="repo-links">
-                            <a href="https://github.com/DahamiSathsarani/GBL-Website-Revamp" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Repository</a>
-                            <a href="https://globalbridgelabs.com/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live site</a>
-                        </div>
-                    </li>
-                    <li class="card repo-card reveal">
-                        <div class="repo-head">
-                            <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
-                            <h4>Support Ticket System</h4>
-                        </div>
-                        <p>Support ticket system with a Next.js and React frontend and a Go backend.</p>
-                        <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>React</li><li>Go</li></ul>
-                        <div class="repo-links">
-                            <a href="https://github.com/DahamiSathsarani/support-ticket-system" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Repository</a>
-                        </div>
-                    </li>
-                    <li class="card repo-card reveal">
-                        <div class="repo-head">
-                            <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
-                            <h4>Wallet App</h4>
-                        </div>
-                        <p>Wallet application with separate backend and frontend, built with Laravel (PHP, Blade) and JavaScript.</p>
-                        <ul class="tags"><li>Laravel</li><li>PHP</li><li>JavaScript</li></ul>
-                        <div class="repo-links">
-                            <a href="https://github.com/DahamiSathsarani/wallet_app" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Repository</a>
-                        </div>
-                    </li>
-                    </ul>
+                    <ul class="repo-grid" id="repo-grid" aria-live="polite"></ul>
+                    <div class="repo-more">
+                        <button type="button" class="btn btn-ghost btn-sm" id="repo-toggle" hidden aria-expanded="false" aria-controls="repo-grid">
+                            <span>Show more</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <noscript>
+                        <p class="more-sub">See all repositories on <a class="inline-link" href="https://github.com/DahamiSathsarani?tab=repositories">GitHub</a>.</p>
+                    </noscript>
                 </div>
             </div>
         </section>
@@ -473,27 +449,60 @@
         <!-- Contact section starts -->
         <section class="section section-alt" id="contact">
             <div class="container contact-grid">
-                <div class="contact-info reveal">
-                    <p class="eyebrow">Contact</p>
-                    <h2 class="section-title">Let's work <span class="accent">together</span></h2>
-                    <p>Have a role, project or question? Send a message and I'll get back to you.</p>
-                    <ul class="contact-list">
-                        <li>
-                            <span class="contact-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
-                            <div><span class="label">Phone</span><a href="tel:+94768400936">+94 76 840 0936</a></div>
-                        </li>
-                        <li>
+                <div class="contact-info">
+                    <div class="reveal">
+                        <p class="eyebrow">Contact</p>
+                        <h2 class="section-title">Get in <span class="accent">touch</span></h2>
+                        <p class="contact-lead">Have a role, project or question? Reach out directly or send a message. I'll get back to you.</p>
+                    </div>
+
+                    <ul class="contact-cards">
+                        <li class="card contact-card contact-card-email reveal">
                             <span class="contact-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
-                            <div><span class="label">Email</span><a href="mailto:dahamisathsarani99@gmail.com">dahamisathsarani99@gmail.com</a></div>
+                            <div class="contact-text">
+                                <span class="label">Email</span>
+                                <a href="mailto:dahamisathsarani99@gmail.com" id="email-address">dahamisathsarani99@gmail.com</a>
+                            </div>
+                            <button type="button" class="copy-btn" id="copy-email" data-copy="dahamisathsarani99@gmail.com" aria-label="Copy email address">
+                                <i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span>
+                            </button>
                         </li>
-                        <li>
+                        <li class="card contact-card reveal">
+                            <span class="contact-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                            <div class="contact-text">
+                                <span class="label">Phone</span>
+                                <a href="tel:+94768400936">+94 768400936</a>
+                            </div>
+                        </li>
+                        <li class="card contact-card reveal">
                             <span class="contact-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
-                            <div><span class="label">Location</span><span>Nugegoda, Sri Lanka</span></div>
+                            <div class="contact-text">
+                                <span class="label">Location</span>
+                                <span class="value">Nugegoda, Sri Lanka</span>
+                            </div>
+                        </li>
+                        <li class="card contact-card reveal">
+                            <span class="contact-icon"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span>
+                            <div class="contact-text">
+                                <span class="label">LinkedIn</span>
+                                <a href="https://www.linkedin.com/in/dahami-sathsarani-721587259/" target="_blank" rel="noopener">View profile</a>
+                            </div>
+                        </li>
+                        <li class="card contact-card reveal">
+                            <span class="contact-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+                            <div class="contact-text">
+                                <span class="label">GitHub</span>
+                                <a href="https://github.com/DahamiSathsarani" target="_blank" rel="noopener">@DahamiSathsarani</a>
+                            </div>
                         </li>
                     </ul>
                 </div>
 
                 <form class="card contact-form reveal" id="contact-form" novalidate>
+                    <div class="form-head">
+                        <h3>Send a message</h3>
+                        <p>Opens your email app with everything filled in. Nothing is stored on this site.</p>
+                    </div>
                     <div class="field">
                         <label for="name">Name</label>
                         <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required>
@@ -510,8 +519,9 @@
                         <small class="error" data-for="message"></small>
                     </div>
                     <button type="submit" class="btn btn-primary btn-block" id="send-btn">
-                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span>Send message</span>
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span>Open in email app</span>
                     </button>
+                    <p class="form-note">No email app? Use <strong>Copy</strong> on the email card instead.</p>
                 </form>
             </div>
         </section>
@@ -525,12 +535,12 @@
         </div>
     </footer>
 
-    <!-- Libraries -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <script>
-        emailjs.init("PWqMbCZs1-0kQpXGb");
-    </script>
-    <script src="script.js"></script>
+    <!-- Toast notifications -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        <span class="toast-text"></span>
+    </div>
+
+    <script src="script.js?v=20261220"></script>
 </body>
 </html>

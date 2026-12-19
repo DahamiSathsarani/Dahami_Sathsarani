@@ -33,14 +33,11 @@
             return THEMES.some((t) => t.id === id) ? id : DEFAULT_THEME;
         }
 
-        let transitionTimer;
-        function applyTheme(id, animate) {
+        // Themes switch instantly: every colour comes from the
+        // [data-theme] custom properties, so one attribute change repaints
+        // the whole page at once.
+        function applyTheme(id) {
             const theme = THEMES.find((t) => t.id === id) || THEMES[0];
-            if (animate && !prefersReducedMotion) {
-                root.classList.add('theme-transition');
-                clearTimeout(transitionTimer);
-                transitionTimer = setTimeout(() => root.classList.remove('theme-transition'), 400);
-            }
             root.setAttribute('data-theme', theme.id);
             if (metaTheme) metaTheme.setAttribute('content', theme.bg);
             document.querySelectorAll('.theme-option').forEach((opt) => {
@@ -83,7 +80,7 @@
                 menu.appendChild(option);
 
                 option.addEventListener('click', () => {
-                    applyTheme(theme.id, true);
+                    applyTheme(theme.id);
                     try {
                         localStorage.setItem('theme', theme.id);
                     } catch (err) {
@@ -129,7 +126,12 @@
             });
         });
 
-        applyTheme(currentTheme(), false);
+        applyTheme(currentTheme());
+
+        // Keep other open tabs (main page / project pages) in sync
+        window.addEventListener('storage', (event) => {
+            if (event.key === 'theme' && event.newValue) applyTheme(event.newValue);
+        });
     }
 
     // -----------------------------
@@ -263,24 +265,95 @@
     }
 
     // -----------------------------
-    // Contact form (EmailJS)
+    // Toast notifications
+    // -----------------------------
+    let toastTimer;
+    function showToast(message, icon) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.querySelector('.toast-text').textContent = message;
+        toast.querySelector('i').className = `fa-solid ${icon || 'fa-circle-check'}`;
+        toast.hidden = false;
+        // Restart the enter animation
+        toast.classList.remove('is-visible');
+        void toast.offsetWidth;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toast.classList.remove('is-visible');
+            setTimeout(() => { toast.hidden = true; }, 250);
+        }, 2600);
+    }
+
+    // -----------------------------
+    // Copy email button
+    // -----------------------------
+    function legacyCopy(text) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '0';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        area.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+            ok = document.execCommand('copy');
+        } catch (err) {
+            ok = false;
+        }
+        area.remove();
+        return ok;
+    }
+
+    // Try the async Clipboard API first; if it is missing or blocked by
+    // browser permissions, fall back to the older execCommand method.
+    function copyText(text) {
+        const fallback = () => (legacyCopy(text) ? Promise.resolve() : Promise.reject(new Error('copy failed')));
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).catch(fallback);
+        }
+        return fallback();
+    }
+
+    function initCopyEmail() {
+        document.querySelectorAll('.copy-btn[data-copy]').forEach((btn) => {
+            const label = btn.querySelector('span');
+            const icon = btn.querySelector('i');
+            btn.addEventListener('click', () => {
+                copyText(btn.dataset.copy)
+                    .then(() => {
+                        btn.classList.add('is-copied');
+                        if (label) label.textContent = 'Copied';
+                        if (icon) icon.className = 'fa-solid fa-check';
+                        showToast('Email address copied to clipboard');
+                        setTimeout(() => {
+                            btn.classList.remove('is-copied');
+                            if (label) label.textContent = 'Copy';
+                            if (icon) icon.className = 'fa-regular fa-copy';
+                        }, 2000);
+                    })
+                    .catch(() => showToast(`Copy failed. The address is ${btn.dataset.copy}`, 'fa-circle-exclamation'));
+            });
+        });
+    }
+
+    // -----------------------------
+    // Contact form → mailto:
     // -----------------------------
     function initContactForm() {
         const form = document.getElementById('contact-form');
         if (!form) return;
 
-        const SERVICE_ID = 'service_36kvrtb';
-        const TEMPLATE_ID = 'template_j2vogqo';
+        const TO = 'dahamisathsarani99@gmail.com';
         const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
         const fields = {
             name: form.querySelector('#name'),
             email: form.querySelector('#email'),
             message: form.querySelector('#message'),
         };
-        const sendBtn = form.querySelector('#send-btn');
-        const sendLabel = sendBtn.querySelector('span');
-        const sendIcon = sendBtn.querySelector('i');
 
         function setError(key, message) {
             const field = fields[key].closest('.field');
@@ -296,61 +369,21 @@
                 email: fields.email.value.trim(),
                 message: fields.message.value.trim(),
             };
-            let valid = true;
-
-            if (values.name.length < 2) {
-                setError('name', 'Please enter your name.');
-                valid = false;
-            } else {
-                setError('name', '');
-            }
-
-            if (!EMAIL_PATTERN.test(values.email)) {
-                setError('email', 'Please enter a valid email address.');
-                valid = false;
-            } else {
-                setError('email', '');
-            }
-
-            if (values.message.length < 10) {
-                setError('message', 'Please write a message of at least 10 characters.');
-                valid = false;
-            } else {
-                setError('message', '');
-            }
-
-            return valid ? values : null;
+            const errors = {
+                name: values.name.length < 2 ? 'Please enter your name.' : '',
+                email: !EMAIL_PATTERN.test(values.email) ? 'Please enter a valid email address.' : '',
+                message: values.message.length < 10 ? 'Please write a message of at least 10 characters.' : '',
+            };
+            Object.keys(errors).forEach((key) => setError(key, errors[key]));
+            return Object.values(errors).some(Boolean) ? null : values;
         }
 
-        function setSending(sending) {
-            sendBtn.disabled = sending;
-            sendLabel.textContent = sending ? 'Sending…' : 'Send message';
-            sendIcon.className = sending ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-paper-plane';
-        }
-
-        function notify(options) {
-            if (window.Swal) {
-                const css = getComputedStyle(root);
-                const v = (name) => css.getPropertyValue(name).trim();
-                window.Swal.fire({
-                    background: v('--surface'),
-                    color: v('--text-strong'),
-                    confirmButtonColor: v('--accent'),
-                    ...options,
-                });
-            } else {
-                window.alert(options.text);
-            }
-        }
-
-        // Clear a field's error as soon as the user edits it
         Object.keys(fields).forEach((key) => {
             fields[key].addEventListener('input', () => setError(key, ''));
         });
 
         form.addEventListener('submit', (event) => {
             event.preventDefault();
-
             const values = validate();
             if (!values) {
                 const firstInvalid = form.querySelector('[aria-invalid="true"]');
@@ -358,38 +391,226 @@
                 return;
             }
 
-            if (!window.emailjs) {
-                notify({
-                    icon: 'error',
-                    title: 'Unable to send',
-                    text: 'The email service could not load. Please email me directly at dahamisathsarani99@gmail.com.',
-                });
-                return;
-            }
+            const subject = `Portfolio enquiry from ${values.name}`;
+            const body = `${values.message}\r\n\r\n---\r\nName: ${values.name}\r\nEmail: ${values.email}`;
+            const url = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-            setSending(true);
-
-            window.emailjs.send(SERVICE_ID, TEMPLATE_ID, values)
-                .then(() => {
-                    form.reset();
-                    notify({
-                        icon: 'success',
-                        title: 'Message sent!',
-                        text: 'Thanks for reaching out. I will get back to you soon.',
-                        confirmButtonText: 'Great',
-                    });
-                })
-                .catch((err) => {
-                    console.error('EmailJS error:', err);
-                    notify({
-                        icon: 'error',
-                        title: 'Something went wrong',
-                        text: 'Your message could not be sent. Please email me directly at dahamisathsarani99@gmail.com.',
-                        confirmButtonText: 'OK',
-                    });
-                })
-                .finally(() => setSending(false));
+            // A temporary link click hands the mailto: URL to the email app
+            // without navigating away from the page.
+            const link = document.createElement('a');
+            link.href = url;
+            link.rel = 'noopener';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            showToast('Opening your email app…', 'fa-paper-plane');
         });
+    }
+
+    // -----------------------------
+    // More on GitHub (live repos)
+    // -----------------------------
+    const GITHUB_USER = 'DahamiSathsarani';
+    // Repos already shown as featured projects, plus the profile README repo
+    const REPO_EXCLUDE = ['dahami_sathsarani', 'service-center', 'dahamisathsarani'];
+    const REPO_VISIBLE = 6;
+    const REPO_CACHE_KEY = 'gh-repos-v1';
+    const REPO_CACHE_MS = 30 * 60 * 1000;
+
+    // Extra details for repos that have no description on GitHub
+    const REPO_META = {
+        'product-management-app': { title: 'Product Management App', lang: 'Flutter', desc: 'Flutter app for managing products and categories with online/offline mode, image uploads and filtering, backed by a Laravel REST API.' },
+        'gbl-website-revamp': { title: 'Global Bridge Labs Website', desc: 'Website revamp for Global Bridge Labs, a UK social media, web and BPO business.', live: 'https://globalbridgelabs.com/' },
+        'support-ticket-system': { title: 'Support Ticket System', desc: 'Support ticket system with a Next.js and React frontend and a Go backend.' },
+        'wallet_app': { title: 'Wallet App', lang: 'Laravel', desc: 'Wallet application with separate backend and frontend, built with Laravel and JavaScript.' },
+        'front-end-dev-project': { title: 'Front-end Dev Project', desc: 'Front-end web page built with HTML, CSS and JavaScript.' },
+        'recipe_book': { title: 'Recipe Book', desc: 'Recipe management app with a React frontend and a Node.js/Express backend.' },
+        'pettrace': { title: 'PetTrace', desc: 'Lost pet finding web app built with PHP and CodeIgniter.' },
+        'ibm_tools_for_datascience': { title: 'IBM Tools for Data Science', desc: 'Data Science Ecosystem notebook from the IBM Tools for Data Science course.' },
+        'restaurant_management_system': { title: 'Restaurant Management System', desc: 'Console application using C language with file handling.' },
+    };
+
+    // Snapshot shown instantly and used if the API is unavailable
+    const REPO_FALLBACK = [
+        { name: 'product-management-app', language: 'Blade', pushed_at: '2026-01-11' },
+        { name: 'wallet_app', language: 'Blade', pushed_at: '2025-07-31' },
+        { name: 'support-ticket-system', language: 'TypeScript', pushed_at: '2025-07-14' },
+        { name: 'GBL-Website-Revamp', language: 'JavaScript', pushed_at: '2024-11-23' },
+        { name: 'Front-end-Dev-Project', language: 'HTML', pushed_at: '2024-04-07' },
+        { name: 'Recipe_Book', language: 'JavaScript', pushed_at: '2024-04-04' },
+        { name: 'PetTrace', language: 'PHP', pushed_at: '2024-01-31' },
+        { name: 'IBM_Tools_for_DataScience', language: 'Jupyter Notebook', pushed_at: '2023-07-28' },
+        { name: 'Restaurant_Management_System', language: 'C', pushed_at: '2023-05-15' },
+    ].map((r) => ({ ...r, html_url: `https://github.com/${GITHUB_USER}/${r.name}`, description: null, homepage: null, stargazers_count: 0 }));
+
+    const LANG_COLORS = {
+        JavaScript: '#F1E05A', TypeScript: '#3178C6', PHP: '#4F5D95', Laravel: '#FF2D20', Blade: '#F7523F',
+        Dart: '#00B4AB', Flutter: '#02569B', HTML: '#E34C26', CSS: '#663399', C: '#A8B9CC', 'C#': '#178600',
+        Python: '#3572A5', Go: '#00ADD8', Java: '#B07219', Vue: '#41B883', 'Jupyter Notebook': '#DA5B0B',
+    };
+
+    function prettifyName(name) {
+        return name.replace(/[-_]+/g, ' ').replace(/\b[a-z]/g, (c) => c.toUpperCase());
+    }
+
+    function formatMonth(iso) {
+        const date = new Date(iso);
+        if (Number.isNaN(date.getTime())) return '';
+        return date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+    }
+
+    function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    function repoCard(repo, index) {
+        const meta = REPO_META[repo.name.toLowerCase()] || {};
+        const lang = meta.lang || repo.language;
+        const live = meta.live || repo.homepage;
+
+        const li = el('li', 'repo-card');
+        li.style.setProperty('--i', String(index % REPO_VISIBLE));
+
+        const link = el('a', 'repo-link');
+        link.href = repo.html_url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+
+        const top = el('div', 'repo-top');
+        const icon = el('span', 'repo-icon');
+        icon.innerHTML = '<i class="fa-regular fa-folder-open" aria-hidden="true"></i>';
+        top.appendChild(icon);
+        if (repo.stargazers_count > 0) {
+            const stars = el('span', 'repo-stars mono');
+            stars.innerHTML = '<i class="fa-regular fa-star" aria-hidden="true"></i> ';
+            stars.append(String(repo.stargazers_count));
+            top.appendChild(stars);
+        }
+
+        const title = el('h4', 'repo-name', meta.title || prettifyName(repo.name));
+        const desc = el('p', 'repo-desc', repo.description || meta.desc || 'Public repository on GitHub.');
+
+        const foot = el('div', 'repo-foot');
+        if (lang) {
+            const langEl = el('span', 'repo-lang');
+            const dot = el('span', 'lang-dot');
+            dot.style.setProperty('--lang', LANG_COLORS[lang] || 'var(--muted)');
+            langEl.append(dot, lang);
+            foot.appendChild(langEl);
+        }
+        const updated = formatMonth(repo.pushed_at);
+        if (updated) foot.appendChild(el('span', 'repo-updated', updated));
+        const cta = el('span', 'repo-cta');
+        cta.innerHTML = 'View code <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+        foot.appendChild(cta);
+
+        link.append(top, title, desc, foot);
+        li.appendChild(link);
+
+        if (live) {
+            const liveLink = el('a', 'repo-live');
+            liveLink.href = live;
+            liveLink.target = '_blank';
+            liveLink.rel = 'noopener';
+            liveLink.setAttribute('aria-label', `${meta.title || prettifyName(repo.name)} live site`);
+            liveLink.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live';
+            li.appendChild(liveLink);
+        }
+        return li;
+    }
+
+    function initGitHubRepos() {
+        const grid = document.getElementById('repo-grid');
+        if (!grid) return;
+        const status = document.getElementById('repo-status');
+        const toggle = document.getElementById('repo-toggle');
+        let expanded = false;
+
+        function setStatus(state, text) {
+            if (!status) return;
+            status.dataset.state = state;
+            status.querySelector('.sync-text').textContent = text;
+        }
+
+        function render(repos) {
+            const list = repos
+                .filter((r) => !r.fork && !r.archived && !REPO_EXCLUDE.includes(r.name.toLowerCase()))
+                .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+
+            grid.replaceChildren(...list.map((repo, i) => {
+                const card = repoCard(repo, i);
+                if (i >= REPO_VISIBLE && !expanded) card.hidden = true;
+                return card;
+            }));
+
+            if (toggle) {
+                const extra = list.length - REPO_VISIBLE;
+                toggle.hidden = extra <= 0;
+                toggle.querySelector('span').textContent = expanded ? 'Show less' : `Show ${extra} more`;
+            }
+        }
+
+        if (toggle) {
+            toggle.addEventListener('click', () => {
+                expanded = !expanded;
+                toggle.setAttribute('aria-expanded', String(expanded));
+                toggle.classList.toggle('is-open', expanded);
+                Array.from(grid.children).forEach((card, i) => {
+                    if (i >= REPO_VISIBLE) card.hidden = !expanded;
+                });
+                const extra = grid.children.length - REPO_VISIBLE;
+                toggle.querySelector('span').textContent = expanded ? 'Show less' : `Show ${extra} more`;
+            });
+        }
+
+        // Show the snapshot straight away so the section never looks empty
+        render(REPO_FALLBACK);
+
+        let cached = null;
+        try {
+            cached = JSON.parse(sessionStorage.getItem(REPO_CACHE_KEY) || 'null');
+        } catch (err) {
+            cached = null;
+        }
+        if (cached && Date.now() - cached.time < REPO_CACHE_MS && Array.isArray(cached.repos)) {
+            render(cached.repos);
+            setStatus('live', 'Live from GitHub');
+            return;
+        }
+
+        const controller = 'AbortController' in window ? new AbortController() : null;
+        const timeout = setTimeout(() => controller && controller.abort(), 8000);
+
+        fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`, {
+            headers: { Accept: 'application/vnd.github+json' },
+            signal: controller ? controller.signal : undefined,
+        })
+            .then((res) => {
+                if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+                return res.json();
+            })
+            .then((data) => {
+                if (!Array.isArray(data)) throw new Error('Unexpected response');
+                const repos = data.map((r) => ({
+                    name: r.name, html_url: r.html_url, description: r.description, language: r.language,
+                    homepage: r.homepage, stargazers_count: r.stargazers_count, pushed_at: r.pushed_at,
+                    fork: r.fork, archived: r.archived,
+                }));
+                render(repos);
+                setStatus('live', 'Live from GitHub');
+                try {
+                    sessionStorage.setItem(REPO_CACHE_KEY, JSON.stringify({ time: Date.now(), repos }));
+                } catch (err) {
+                    // Storage full or blocked; the live list still shows.
+                }
+            })
+            .catch(() => {
+                setStatus('offline', 'Saved snapshot');
+            })
+            .finally(() => clearTimeout(timeout));
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -398,6 +619,8 @@
         initScrollSpy();
         initReveal();
         initProjectFilters();
+        initCopyEmail();
         initContactForm();
+        initGitHubRepos();
     });
 })();
