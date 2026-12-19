@@ -1,87 +1,146 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project</title>
+    <title>Vibration-based Real-time Sound Sensing System | Dahami Sathsarani</title>
+    <meta name="description" content="A research project that senses sound in real time from vibration data using machine learning, IoT hardware and a mobile app.">
+    <meta name="theme-color" content="#0B1120">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Vibration-based Real-time Sound Sensing System | Dahami Sathsarani">
+    <meta property="og:description" content="A research project that senses sound in real time from vibration data using machine learning, IoT hardware and a mobile app.">
+    <meta property="og:image" content="https://dahamisathsarani.github.io/Dahami_Sathsarani/Images/og-image.jpg">
+    <link rel="icon" href="../Images/favicon.svg" type="image/svg+xml">
 
-    <!-- Link css file -->
+    <script>
+        (function () {
+            const saved = localStorage.getItem('theme');
+            document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="project.css">
-    <!-- Link Js file -->
-	<script src="project.js"></script>
-    <!-- Link fonts -->
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-	<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link href='https://fonts.googleapis.com/css?family=Marck Script' rel='stylesheet'>
-    <link href='https://fonts.googleapis.com/css?family=Nerko One' rel='stylesheet'>
-
-    <!-- Link Bootstrap -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js"></script>
-
-    <!-- Link scrollreveal -->
-    <script src="https://unpkg.com/scrollreveal"></script>
-
 </head>
 <body>
 
-    <!-- Home section starts -->
-    <section id = "home">
-        <div class="container">
-            <h2 class="header">My Portfolio</h2>
-            <div class="content">
-                <div class="image">
-                    <img src="Images/me.jpg" alt="">
-                </div>
-                <div class="description">
-                    <p>
-                        My Portfolio is a dynamic and visually appealing showcase of my skills, projects, and professional background. 
-                        Developed using Bootstrap HTML/CSS and enhanced with JavaScript animations, 
-                        this portfolio website provides visitors with a comprehensive overview of my expertise, achievements, and portfolio of projects.
-                    </p>
-                    <h3>Key Features</h3>
-                    <p>About Me Section</p>
-                    <p>Skills Progress Bar</p>
-                    <p>Animated Projects Cards</p>
-                    <p>Contact Form</p>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-                    <a href="https://github.com/DahamiSathsarani/Dahami_Sathsarani.git"><i class="fa-brands fa-square-github"></i></a>
-                </div>
+    <!-- Navbar starts -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="../index.html" class="brand" aria-label="Dahami Sathsarani, home">
+                <span class="brand-mark">DS</span>
+                <span class="brand-name">Dahami<span class="accent">.</span></span>
+            </a>
+            <div class="nav-actions">
+                <a href="../index.html#projects" class="btn btn-ghost btn-sm">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>All projects</span>
+                </a>
+                <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme">
+                    <i class="fa-solid fa-sun icon-light" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon icon-dark" aria-hidden="true"></i>
+                </button>
             </div>
         </div>
-    </section>
+    </header>
 
-    <section id="technologies">
+    <main id="main">
+
+        <!-- Project hero section starts -->
+        <section class="project-hero">
+            <div class="container">
+                <nav class="breadcrumb reveal" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#projects">Projects</a></li>
+                        <li aria-current="page">Sound Sensing System</li>
+                    </ol>
+                </nav>
+                <p class="eyebrow reveal">Research · ML / IoT</p>
+                <h1 class="project-title reveal">Vibration-based Real-time Sound Sensing System</h1>
+                <p class="project-lead reveal">A research project that senses sound in real time from vibration data using machine learning, IoT hardware and a mobile app.</p>
+                <dl class="project-facts reveal">
+                    <div><dt>Role</dt><dd>Researcher &amp; developer</dd></div>
+                    <div><dt>Context</dt><dd>Research project</dd></div>
+                    <div><dt>Type</dt><dd>Research</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Project banner starts -->
         <div class="container">
-            <div class="content">
-                <div class="col-md-6 details order-md-1 order-2">
-                    <li><a href="">HTML/CSS</a></li>
-                    <li><a href="">Bootstrap</a></li>
-                    <li><a href="">Java Script</a></li>
-                    <li><a href="">JQuery</a></li>
-                    <li><a href="">ScrollReveal</a></li>
-                </div>
-                <div class="col-md-6 title order-md-2 order-1">
-                    <h3>Languages <br> & <br> Technologies</h3>
-                </div>
+            <div class="project-banner thumb-6 reveal" aria-hidden="true">
+                <i class="fa-solid fa-wave-square"></i>
             </div>
         </div>
-    </section>
 
-    <script>
-        ScrollReveal({ 
-        reset: true,
-        distance: '100px',
-        duration: 2500,
-        delay: 400
-        });
+        <!-- Project details section starts -->
+        <section class="project-details">
+            <div class="container details-grid">
+                <article class="details-main reveal">
+                    <h2>Overview</h2>
+                    <p>A research project that brings together machine learning, deep learning, embedded hardware and mobile development to sense sound in real time from vibrations.</p>
+                    <p>It combines Python-based models, Arduino IoT sensing and an Android application.</p>
+                    <h2>Key features</h2>
+                    <ul class="feature-list">
+                        <li>Machine learning and deep learning models in Python</li>
+                        <li>Arduino-based IoT sensing hardware</li>
+                        <li>Android application built in Android Studio</li>
+                        <li>Real-time sensing pipeline</li>
+                    </ul>
+                </article>
 
-        ScrollReveal().reveal('.header', { delay: 500, origin: 'left' });
-        ScrollReveal().reveal('#home .image', { delay: 600, origin: 'bottom' });
-        ScrollReveal().reveal('#home .description', { delay: 700, origin: 'right' });
-        ScrollReveal().reveal('#technologies .details li', { delay: 500, origin: 'left' });
-        ScrollReveal().reveal('#technologies .title', { delay: 500, origin: 'right' });
+                <aside class="details-side">
+                    <div class="card side-card reveal">
+                        <h2>Languages &amp; technologies</h2>
+                        <ul class="pills">
+                            <li>Machine Learning</li>
+                            <li>Deep Learning</li>
+                            <li>Python</li>
+                            <li>Android Studio</li>
+                            <li>Arduino</li>
+                            <li>IoT</li>
+                        </ul>
+                    </div>
+                    <div class="card side-card reveal">
+                        <h2>Links</h2>
+                        <ul class="side-links">
+                            <li><a href="https://github.com/DahamiSathsarani" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> More work on GitHub</a></li>
+                            <li><a href="../index.html#contact"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Ask me about this project</a></li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </section>
 
-    </script>
+        <!-- Project pager starts -->
+        <nav class="container pager" aria-label="More projects">
+            <a href="project5.html" class="card pager-link">
+                <span class="pager-label"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span>
+                <span class="pager-title">Symphonys Bakery System</span>
+            </a>
+            <a href="project1.html" class="card pager-link pager-next">
+                <span class="pager-label">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                <span class="pager-title">Sales Force Automation (SFA) System</span>
+            </a>
+        </nav>
+    </main>
+
+    <!-- Footer starts -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="year">2026</span> Dahami Sathsarani. Built with HTML, CSS &amp; JavaScript.</p>
+            <a href="../index.html" class="back-top" aria-label="Back to home"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
 </body>
 </html>

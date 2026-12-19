@@ -1,374 +1,459 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Portfolio </title>
-    <!-- Link css file -->
-    <link rel="stylesheet" href="style.css">
-    <!-- Link Js file -->
-	<script src="script.js"></script>
+    <title>Dahami Sathsarani | Associate Software Engineer</title>
+    <meta name="description" content="Dahami Sathsarani is an Associate Software Engineer in Sri Lanka building enterprise web applications with Laravel, PHP, React, Vue.js, Next.js, Flutter and SQL.">
+    <meta name="author" content="Dahami Sathsarani">
+    <meta name="theme-color" content="#0B1120">
 
-    <!-- Link fonts -->
-	<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-	<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link href='https://fonts.googleapis.com/css?family=Marck Script' rel='stylesheet'>
-    <link href='https://fonts.googleapis.com/css?family=Nerko One' rel='stylesheet'>
-    <link href='https://fonts.googleapis.com/css?family=Inter' rel='stylesheet'>
-    <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Dahami Sathsarani | Associate Software Engineer">
+    <meta property="og:description" content="Enterprise web applications with Laravel, React, Vue.js, Next.js and SQL. Portfolio, experience and projects.">
+    <meta property="og:url" content="https://dahamisathsarani.github.io/Dahami_Sathsarani/">
+    <meta property="og:image" content="https://dahamisathsarani.github.io/Dahami_Sathsarani/Images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Link Bootstrap -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css">
+    <link rel="icon" href="Images/favicon.svg" type="image/svg+xml">
 
-    <!-- Link JQuery & Bootstrap-->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.3/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
-    <link rel="stylesheet" href="@sweetalert2/theme-borderless/borderless.css">
-    <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-dark@4/dark.css" rel="stylesheet">
-    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <script type="text/javascript">
-        (function(){
-            emailjs.init("PWqMbCZs1-0kQpXGb");
+    <!-- Apply saved theme before paint to avoid a flash -->
+    <script>
+        (function () {
+            const saved = localStorage.getItem('theme');
+            document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+            document.documentElement.classList.add('js');
         })();
     </script>
 
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <section id = "nav-bar">
-        <nav class="navbar navbar-expand-lg navbar-light">
-            <a class = "logo"> Portfolio </a>
-            <div class = "circle">
-                <div class = "dot"></div>
-            </div>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ml-auto">
-            <li class="nav-item">
-                <a class="nav-link active" href="#home">Home</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#about">About Me</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#skills">Skills</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#projects">Projects</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#contact">Hire me</a>
-            </li>
-            </ul>
-        </div>
-        </nav>
-    </section>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Home section starts -->
-    <section class="section" id="home">
-        <div class="container-fluid" style="padding: 30px 8%;">
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="content">
-                        <h3> Hi I'm </h3> 
-                        <h1> Dahami Sathsarani </h1>
-                        <p> <span>Web Developer and</span> <br>
-                        <span class="text">UI/UX Designer</span></p>
+    <!-- Navbar starts -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#home" class="brand" aria-label="Dahami Sathsarani, back to top">
+                <span class="brand-mark">DS</span>
+                <span class="brand-name">Dahami<span class="accent">.</span></span>
+            </a>
 
-                        <button> <a href = "CV/Dahami Sathsarani.pdf"> <i class="fa-solid fa-download"></i> My Resume </a></button>
+            <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+                <ul>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#education" class="nav-link">Education</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
 
-                        <div class = "icons">
-                            <a href="https://wa.me/+94768400936"><i class="fa-brands fa-whatsapp"></i></a>
-                            <a href="https://github.com/DahamiSathsarani"><i class="fa-brands fa-square-github"></i></a>
-                            <a href="https://www.instagram.com/dahamii._?igsh=MXdwbWZpNTJwYmYwMg=="><i class="fa-brands fa-instagram"></i></a>
-                            <a href="https://www.linkedin.com/in/dahami-sathsarani-721587259/"><i class="fa-brands fa-linkedin-in"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <img src = "Images/home.jpg">
-                </div>
+            <div class="nav-actions">
+                <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme">
+                    <i class="fa-solid fa-sun icon-light" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon icon-dark" aria-hidden="true"></i>
+                </button>
+                <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
             </div>
         </div>
-    </section>
+    </header>
 
-    <!-- About section starts -->
-    <section class="section" id = "about">
-        <div class="container-fluid" style="padding: 0 8%;">
-            <div class="row">
-                <div class="col-md-6">
-                    <img src = "Images/about.jpg">
-                </div>
-                <div class="col-md-6">
-                    <div class = "content">
-                        <h1> About <span> Me </span> </h1>
-                        <p id = "about_text"> I am a Computer Science specialized undergraduate at <br>
-                            University of Sri Jayawardenepura. <br>
-                            An energetic and hardworking person who believes in <br> maintaining a high of dedication & commitment in all the duties engaged.<br>
-                            <span id="span"> I 
-                            have developed good communication & interpersonal 
-                            skills <br> through being responsible for carrying out several 
-                            projects in school. Capable of learning new things fast. </span>
-                            </p>
-                        <button id = "button" onclick = "addReadMoreListener()"> Read More </button>
+    <main id="main">
+
+        <!-- Home section starts -->
+        <section class="hero" id="home">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="container hero-grid">
+                <div class="hero-text reveal">
+                    <p class="role-badge">
+                        <span class="pulse" aria-hidden="true"></span>
+                        Associate Software Engineer @ Laugfs Gas PLC
+                    </p>
+                    <h1 class="hero-title">Hi, I'm <span class="gradient-text">Dahami Sathsarani</span></h1>
+                    <p class="hero-lead">
+                        I build enterprise web applications with <strong>Laravel</strong>, <strong>React</strong>,
+                        <strong>Vue.js</strong> and <strong>SQL</strong>. I design REST APIs, scalable backends and clean,
+                        responsive interfaces.
+                    </p>
+                    <div class="hero-cta">
+                        <a class="btn btn-primary" href="CV/Dahami_Sathsarani_CV.pdf" download>
+                            <i class="fa-solid fa-download" aria-hidden="true"></i> Download Resume
+                        </a>
+                        <a class="btn btn-ghost" href="#contact">
+                            Get in Touch <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
                     </div>
+                    <ul class="socials" aria-label="Social links">
+                        <li><a href="https://github.com/DahamiSathsarani" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li>
+                        <li><a href="https://www.linkedin.com/in/dahami-sathsarani-721587259/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                        <li><a href="https://wa.me/94768400936" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
+                        <li><a href="mailto:dahamisathsarani99@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a></li>
+                    </ul>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="portrait">
+                        <img src="Images/profile-hero.jpg" alt="Portrait of Dahami Sathsarani smiling" width="720" height="720">
+                    </div>
+                    <div class="floating-chip chip-1"><i class="fa-brands fa-laravel" aria-hidden="true"></i> Laravel</div>
+                    <div class="floating-chip chip-2"><i class="fa-brands fa-react" aria-hidden="true"></i> React</div>
+                    <div class="floating-chip chip-3"><i class="fa-brands fa-vuejs" aria-hidden="true"></i> Vue.js</div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Skills section starts -->
-    <section class="section" id = "skills">
-        <div class = "heading"> 
-            <h1> My <span> Skills </span> </h1>
-        </div>
-        <div class="container-fluid" style="padding: 0 8%;">
-            <div class="row">
-                <div class="col-md-6 col-sm-12">
-                    <div class="div">
-                        <h5>Languages</h5>
-                    </div>
-                    <div class = "content div1"> 
-                        <ul>
-                            <li> 
-                                <div class="col-md-3">
-                                    C
+        <!-- About section starts -->
+        <section class="section" id="about">
+            <div class="container about-grid">
+                <div class="about-photo reveal">
+                    <img src="Images/profile-about.jpg" alt="Dahami Sathsarani at work, wearing a Laugfs Gas staff lanyard" width="720" height="900" loading="lazy">
+                </div>
+                <div class="about-text reveal">
+                    <p class="eyebrow">About me</p>
+                    <h2 class="section-title">Reliable software, from <span class="accent">database to UI</span></h2>
+                    <p>
+                        I'm an Associate Software Engineer with over 2 years of experience developing enterprise web
+                        applications using Laravel, PHP, React, JavaScript, Flutter and MySQL. I design REST APIs,
+                        build scalable backend systems and work in Agile teams.
+                    </p>
+                    <p>
+                        I graduated with a BSc (Hons) in Computer Science from the University of Sri Jayewardenepura.
+                        I like solving problems and delivering software people can depend on.
+                    </p>
+                    <ul class="stats">
+                        <li><strong>2+</strong><span>Years experience</span></li>
+                        <li><strong>6+</strong><span>Key projects</span></li>
+                        <li><strong>BSc</strong><span>Hons in CS</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience section starts -->
+        <section class="section section-alt" id="experience">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Career</p>
+                    <h2 class="section-title">Work <span class="accent">experience</span></h2>
+                </div>
+
+                <ol class="timeline">
+                    <li class="timeline-item reveal">
+                        <span class="timeline-dot" aria-hidden="true"></span>
+                        <article class="card">
+                            <header class="timeline-head">
+                                <div>
+                                    <h3>Associate Software Engineer</h3>
+                                    <p class="company">Laugfs Gas PLC</p>
                                 </div>
-                                <div class="col-md-9">
-                                    <div class = "lineBox"> <div class = "line" data-progress = "80"></div> </div>
-                                </div> 
+                                <span class="date mono">Feb 2026 – Present</span>
+                            </header>
+                            <ul class="bullets">
+                                <li>Develop and maintain enterprise Sales Force Automation (SFA) applications using Laravel, Vue.js and SQL Server.</li>
+                                <li>Design and implement new backend features in Laravel and responsive frontend interfaces in Vue.js; develop and maintain REST APIs.</li>
+                                <li>Contributed to a Cost Controller System built with Next.js from project initiation, and optimize SQL Server queries.</li>
+                                <li>Work with QA and business stakeholders in an Agile environment to deliver features and resolve production issues.</li>
+                            </ul>
+                            <ul class="tags">
+                                <li>Laravel</li><li>Vue.js</li><li>Next.js</li><li>SQL Server</li>
+                            </ul>
+                        </article>
+                    </li>
+                    <li class="timeline-item reveal">
+                        <span class="timeline-dot" aria-hidden="true"></span>
+                        <article class="card">
+                            <header class="timeline-head">
+                                <div>
+                                    <h3>Software Engineer Trainee</h3>
+                                    <p class="company">Enigma Solutions (Pvt) Ltd</p>
+                                </div>
+                                <span class="date mono">Sep 2024 – Jun 2025</span>
+                            </header>
+                            <ul class="bullets">
+                                <li>Designed and developed responsive web applications, improving user experience and reducing page load times.</li>
+                                <li>Built scalable backend services handling complex business logic and API integrations for 4 major client projects.</li>
+                                <li>Worked with clients and cross-functional Agile teams, achieving 100% on-time sprint delivery.</li>
+                                <li>Took part in code reviews, testing and deployment, reducing production bugs.</li>
+                            </ul>
+                            <ul class="tags">
+                                <li>Figma</li><li>React.js</li><li>Tailwind CSS</li><li>Laravel</li><li>Node.js</li><li>Express.js</li><li>Nest.js</li>
+                            </ul>
+                        </article>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Skills section starts -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Toolbox</p>
+                    <h2 class="section-title">Skills &amp; <span class="accent">technologies</span></h2>
+                </div>
+
+                <div class="skills-grid">
+                    <article class="card skill-card reveal">
+                        <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Languages</h3>
+                        <ul class="pills">
+                            <li>PHP</li><li>JavaScript</li><li>TypeScript</li><li>Java</li><li>Python</li>
+                        </ul>
+                    </article>
+                    <article class="card skill-card skill-card-wide reveal">
+                        <h3><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Frameworks &amp; Libraries</h3>
+                        <ul class="pills">
+                            <li>Laravel</li><li>ReactJS</li><li>ExpressJS</li><li>NestJS</li><li>NextJS</li><li>Vue.js</li>
+                            <li>Tailwind CSS</li><li>MERN Stack</li><li>Flutter</li><li>ASP.NET Core MVC</li>
+                        </ul>
+                    </article>
+                    <article class="card skill-card reveal">
+                        <h3><i class="fa-solid fa-database" aria-hidden="true"></i> Databases</h3>
+                        <ul class="pills">
+                            <li>MySQL</li><li>MS SQL Server</li><li>MongoDB</li><li>PostgreSQL</li>
+                        </ul>
+                    </article>
+                    <article class="card skill-card reveal">
+                        <h3><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Concepts</h3>
+                        <ul class="pills">
+                            <li>MVC Architecture</li><li>OOP</li><li>Agile</li><li>REST API</li><li>Microservices</li><li>Git &amp; Git Flow</li><li>CI/CD Pipelines</li>
+                        </ul>
+                    </article>
+                    <article class="card skill-card reveal">
+                        <h3><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Tools</h3>
+                        <ul class="pills">
+                            <li>Git</li><li>GitHub</li><li>Postman</li><li>Docker</li><li>Figma</li>
+                        </ul>
+                    </article>
+                    <article class="card skill-card skill-card-full reveal">
+                        <h3><i class="fa-solid fa-people-group" aria-hidden="true"></i> Soft Skills</h3>
+                        <ul class="pills pills-soft">
+                            <li>Verbal communication</li><li>Teamwork</li><li>Problem solving</li><li>Time management</li><li>Project management</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects section starts -->
+        <section class="section section-alt" id="projects">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Selected work</p>
+                    <h2 class="section-title">Featured <span class="accent">projects</span></h2>
+                </div>
+
+                <div class="filters reveal" role="group" aria-label="Filter projects">
+                    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+                    <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
+                    <button type="button" class="filter-btn" data-filter="design" aria-pressed="false">UI/UX</button>
+                    <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">Research</button>
+                </div>
+
+                <ul class="projects-grid">
+                    <li class="project-card reveal" data-category="web">
+                        <a href="Projects/project1.html" class="project-link">
+                            <div class="project-thumb thumb-1" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></div>
+                            <div class="project-body">
+                                <p class="project-meta mono">Enterprise · Web</p>
+                                <h3>Sales Force Automation (SFA) System</h3>
+                                <p>Enterprise modules for managing field sales operations: backend APIs, frontend interfaces and business workflows.</p>
+                                <ul class="tags"><li>Laravel</li><li>PHP</li><li>React</li><li>MySQL</li></ul>
+                                <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="project-card reveal" data-category="web">
+                        <a href="Projects/project2.html" class="project-link">
+                            <div class="project-thumb thumb-2" aria-hidden="true"><i class="fa-solid fa-list-check"></i></div>
+                            <div class="project-body">
+                                <p class="project-meta mono">Web App</p>
+                                <h3>Task Management System</h3>
+                                <p>CRUD task manager with validation, search and filtering, and status management built on the MVC pattern.</p>
+                                <ul class="tags"><li>ASP.NET Core MVC</li><li>EF Core</li><li>SQL Server</li></ul>
+                                <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="project-card reveal" data-category="web">
+                        <a href="Projects/project3.html" class="project-link">
+                            <div class="project-thumb thumb-3" aria-hidden="true"><i class="fa-solid fa-car-side"></i></div>
+                            <div class="project-body">
+                                <p class="project-meta mono">Web App</p>
+                                <h3>Vehicle Service Center Management System</h3>
+                                <p>Automates job tracking, inventory, bay assignments and admin tasks to streamline service workflow.</p>
+                                <ul class="tags"><li>Laravel</li><li>PHP</li><li>React</li><li>MySQL</li></ul>
+                                <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="project-card reveal" data-category="mobile design">
+                        <a href="Projects/project4.html" class="project-link">
+                            <div class="project-thumb thumb-4" aria-hidden="true"><i class="fa-solid fa-qrcode"></i></div>
+                            <div class="project-body">
+                                <p class="project-meta mono">Mobile · UI/UX</p>
+                                <h3>QR-Based Digital Gift Card App</h3>
+                                <p>Mobile app for creating, sharing and securely redeeming QR-code gift cards, with UI designed end to end.</p>
+                                <ul class="tags"><li>Flutter</li><li>Dart</li><li>NestJS</li><li>MySQL</li><li>ReactJS</li></ul>
+                                <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="project-card reveal" data-category="web design">
+                        <a href="Projects/project5.html" class="project-link">
+                            <div class="project-thumb thumb-5" aria-hidden="true"><i class="fa-solid fa-cake-candles"></i></div>
+                            <div class="project-body">
+                                <p class="project-meta mono">Client · Enigma Solutions</p>
+                                <h3>Symphonys Bakery System</h3>
+                                <p>UI designed in Figma and built as responsive pages with React and Tailwind CSS.</p>
+                                <ul class="tags"><li>Figma</li><li>React.js</li><li>Tailwind CSS</li></ul>
+                                <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="project-card reveal" data-category="research">
+                        <a href="Projects/project6.html" class="project-link">
+                            <div class="project-thumb thumb-6" aria-hidden="true"><i class="fa-solid fa-wave-square"></i></div>
+                            <div class="project-body">
+                                <p class="project-meta mono">Research · ML / IoT</p>
+                                <h3>Vibration-based Real-time Sound Sensing System</h3>
+                                <p>University research project combining machine learning, IoT hardware and an Android app.</p>
+                                <ul class="tags"><li>Python</li><li>Deep Learning</li><li>Arduino</li><li>Android</li></ul>
+                                <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Education & Certifications section starts -->
+        <section class="section" id="education">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Learning</p>
+                    <h2 class="section-title">Education &amp; <span class="accent">certifications</span></h2>
+                </div>
+
+                <div class="edu-grid">
+                    <div class="edu-col">
+                        <h3 class="col-title"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Education</h3>
+                        <article class="card edu-card reveal">
+                            <span class="date mono">2021 – 2025</span>
+                            <h4>University of Sri Jayewardenepura</h4>
+                            <p>BSc (Hons) in Computer Science, Second Class (Lower Division)</p>
+                        </article>
+                        <article class="card edu-card reveal">
+                            <span class="date mono">2019</span>
+                            <h4>Gothami Balika Vidyalaya, Colombo 10</h4>
+                            <p>G.C.E. Advanced Level, Physical Science stream (ABC)</p>
+                        </article>
+                    </div>
+
+                    <div class="edu-col">
+                        <h3 class="col-title"><i class="fa-solid fa-certificate" aria-hidden="true"></i> Certifications</h3>
+                        <ul class="cert-grid">
+                            <li class="card cert-card reveal">
+                                <i class="fa-brands fa-hackerrank" aria-hidden="true"></i>
+                                <div><h4>SQL (Intermediate)</h4><p>HackerRank</p></div>
                             </li>
-                            <li> 
-                                <div class="col-md-3">
-                                    Java
-                                </div>
-                                <div class="col-md-9">
-                                    <div class = "lineBox"> <div class = "line" data-progress = "45"></div> </div>
-                                </div>
-                            </li>   
-                            <li> 
-                                <div class="col-md-3">
-                                    HTML/CSS
-                                </div>
-                                <div class="col-md-9">
-                                    <div class = "lineBox"> <div class = "line" data-progress = "65"></div> </div>
-                                </div>
-                            </li> 
-                            <li> 
-                                <div class="col-md-3">
-                                    JavaScript
-                                </div>
-                                <div class="col-md-9">
-                                    <div class = "lineBox"> <div class = "line" data-progress = "50"></div> </div>
-                                </div>
-                            </li> 
-                            <li> 
-                                <div class="col-md-3">
-                                    PHP
-                                </div>
-                                <div class="col-md-9">
-                                    <div class = "lineBox"> <div class = "line" data-progress = "40"></div> </div>
-                                </div>
-                            </li> 
-                            <li> 
-                                <div class="col-md-3">
-                                    Python
-                                </div>
-                                <div class="col-md-9">
-                                    <div class = "lineBox"> <div class = "line" data-progress = "50"></div> </div> 
-                                </div>
-                            </li> 
-                            <li> 
-                                <div class="col-md-3">
-                                    R
-                                </div>
-                                <div class="col-md-9">
-                                    <div class = "lineBox"> <div class = "line" data-progress = "55"></div> </div>
-                                </div>
-                            </li> 
+                            <li class="card cert-card reveal">
+                                <i class="fa-brands fa-free-code-camp" aria-hidden="true"></i>
+                                <div><h4>Foundational C# with Microsoft</h4><p>freeCodeCamp</p></div>
+                            </li>
+                            <li class="card cert-card reveal">
+                                <i class="fa-solid fa-database" aria-hidden="true"></i>
+                                <div><h4>Databases and SQL for Data Science</h4><p>Coursera</p></div>
+                            </li>
+                            <li class="card cert-card reveal">
+                                <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+                                <div><h4>Exploratory Data Analysis for Machine Learning</h4><p>IBM · Coursera · with Honors</p></div>
+                            </li>
+                            <li class="card cert-card reveal">
+                                <i class="fa-brands fa-microsoft" aria-hidden="true"></i>
+                                <div><h4>Microsoft Azure Fundamentals</h4><p>Microsoft</p></div>
+                            </li>
                         </ul>
                     </div>
                 </div>
-                <div class="col-md-6 col-sm-12">
-                    <div class="div">
-                        <h5>Software and Frameworks</h5>
-                    </div>
-                    <div class = "content div2">
-                        <ul>
-                            <li> 
-                                <div class="col-md-3">
-                                    NodeJS
-                                </div>
-                                <div class="col-md-9">
-                                    <div class = "lineBox"> <div class = "line" data-progress = "70"></div> </div>
-                                </div> 
-                            </li>
-                            <li> 
-                                <div class="col-md-3">
-                                    ReactJS
-                                </div>
-                                <div class="col-md-9">
-                                    <div class = "lineBox"> <div class = "line" data-progress = "55"></div> </div>
-                                </div>
-                            </li>   
-                            <li> 
-                                <div class="col-md-3">
-                                    Angular
-                                </div>
-                                <div class="col-md-9">
-                                    <div class = "lineBox"> <div class = "line" data-progress = "45"></div> </div>
-                                </div>
-                            </li> 
-                            <li> 
-                                <div class="col-md-3">
-                                    Bootstrap
-                                </div>
-                                <div class="col-md-9">
-                                    <div class = "lineBox"> <div class = "line" data-progress = "60"></div> </div>
-                                </div>
-                            </li> 
-                            <li> 
-                                <div class="col-md-3">
-                                    Codeigniter
-                                </div>
-                                <div class="col-md-9">
-                                    <div class = "lineBox"> <div class = "line" data-progress = "60"></div> </div>
-                                </div>
-                            </li> 
-                            <li> 
-                                <div class="col-md-3">
-                                    Django
-                                </div>
-                                <div class="col-md-9">
-                                    <div class = "lineBox"> <div class = "line" data-progress = "30"></div> </div> 
-                                </div>
-                            </li> 
-                            <li> 
-                                <div class="col-md-3">
-                                    R Studio
-                                </div>
-                                <div class="col-md-9">
-                                    <div class = "lineBox"> <div class = "line" data-progress = "55"></div> </div>
-                                </div>
-                            </li> 
-
-                        </ul>
-                    </div>
-                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects section starts -->
-    <section class="section" id = "projects" >
-        <div class = "heading"> 
-            <h1> My <span> Projects </span> </h1>
-        </div>
-        <div class="container">
-            <div class="row">
-                
-                    <div class="col-lg-4 col-md-6 col-sm-6 col-12 card reveal">
-                        <img src="Images/coffee.jpg" class="card-img-top">
-                        <div class="card-data">
-                            <h2 class="card-title"> Coffee Shop Management System</h2>
-                            <span class="card-description"></span>
-                            <a class="card-button" href="Projects/project1.html">Read More</a>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 col-12 card reveal">
-                        <img src="Images/restaurant.png" class="card-img-top">
-                        <div class="card-data">
-                            <h2 class="card-title"> Restaurant Management System</h2>
-                            <span class="card-description"></span>
-                            <a class="card-button" href="Projects/project2.html">Read More</a>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 col-12 card reveal">
-                        <img src="Images/recipeBook.jpg" class="card-img-top">
-                        <div class="card-data">
-                            <h2 class="card-title"> Recipes Management System</h2>
-                            <span class="card-description"></span>
-                            <a class="card-button" href="Projects/project3.html">Read More</a>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 col-12 card reveal">
-                        <img src="Images/school.png" class="card-img-top">
-                        <div class="card-data">
-                            <h2 class="card-title"> School Management System</h2>
-                            <span class="card-description"></span>
-                            <a class="card-button" href="Projects/project4.html">Read More</a>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 col-12 card reveal">
-                        <img src="Images/pet.jpg" class="card-img-top">
-                        <div class="card-data">
-                            <h2 class="card-title"> Pet Finding Management System</h2>
-                            <span class="card-description"></span>
-                            <a class="card-button" href="Projects/project5.html">Read More</a>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-6 col-12 card reveal">
-                        <img src="Images/home.jpg" class="card-img-top">
-                        <div class="card-data">
-                            <h2 class="card-title"> My Portfolio Web</h2>
-                            <span class="card-description"></span>
-                            <a class="card-button" href="Projects/project6.html">Read More</a>
-                        </div>
-                    </div>
-                
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact section starts -->
-    <section class="section" id = "contact">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-6">
-                    <div class = "heading"> 
-                        <h1> Hire <span> Me </span> </h1>
-                    </div>
-                    <div class = "content div1">
-                        <ul>
-                            <li>
-                                <div class="icon"><i class="fa-solid fa-phone"></i></div>
-                                <div class="details"><h3>0768400936</h3></div>
-                            </li>
-                            <li>
-                                <div class="icon"><i class="fa-regular fa-envelope"></i></div>
-                                <div class="details"><h3>dahamisathsarani99@gmail.com</h3></div>
-                            </li>
-                            <li>
-                                <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
-                                <div class="details"><h3>241/2,Samanabedda,Hanwella</h3></div>
-                            </li>
-                        </ul>
-                    </div>
+        <!-- Contact section starts -->
+        <section class="section section-alt" id="contact">
+            <div class="container contact-grid">
+                <div class="contact-info reveal">
+                    <p class="eyebrow">Contact</p>
+                    <h2 class="section-title">Let's work <span class="accent">together</span></h2>
+                    <p>Have a role, project or question? Send a message and I'll get back to you.</p>
+                    <ul class="contact-list">
+                        <li>
+                            <span class="contact-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                            <div><span class="label">Phone</span><a href="tel:+94768400936">+94 76 840 0936</a></div>
+                        </li>
+                        <li>
+                            <span class="contact-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+                            <div><span class="label">Email</span><a href="mailto:dahamisathsarani99@gmail.com">dahamisathsarani99@gmail.com</a></div>
+                        </li>
+                        <li>
+                            <span class="contact-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+                            <div><span class="label">Location</span><span>Nugegoda, Sri Lanka</span></div>
+                        </li>
+                    </ul>
                 </div>
-                <div class="col-md-6">
-                    <div class = "content div2">
-                        <form class = "contact_form" action="#">
-                            <input type = "text" id = "name" placeholder = "Your Name">
-                            <input type = "text" id = "email" placeholder = "Your Email">
-                            <input type = "text" id = "message" placeholder = "Message" class = "message">
-                            <button onclick = "sendEmail()">Send</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-    <script src="https://smtpjs.com/v3/smtp.js"></script>
+                <form class="card contact-form reveal" id="contact-form" novalidate>
+                    <div class="field">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required>
+                        <small class="error" data-for="name"></small>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+                        <small class="error" data-for="email"></small>
+                    </div>
+                    <div class="field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="How can I help?" required></textarea>
+                        <small class="error" data-for="message"></small>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" id="send-btn">
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span>Send message</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer starts -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="year">2026</span> Dahami Sathsarani. Built with HTML, CSS &amp; JavaScript.</p>
+            <a href="#home" class="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+        </div>
+    </footer>
+
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        emailjs.init("PWqMbCZs1-0kQpXGb");
+    </script>
     <script src="script.js"></script>
 </body>
 </html>
