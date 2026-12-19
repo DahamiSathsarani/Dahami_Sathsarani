@@ -1,6 +1,6 @@
 # Dahami Sathsarani · Portfolio
 
-The personal portfolio website of **Dahami Sathsarani**, Associate Software Engineer at Laugfs Gas PLC. It presents her experience, skills, projects, education and certifications, and lets visitors get in touch through a contact form.
+The personal portfolio website of **Dahami Sathsarani**, Associate Software Engineer at Laugfs Gas PLC with over 2 years of experience building enterprise web applications with Laravel, PHP, React, Vue.js, Next.js, Flutter and SQL.
 
 **Live site:** https://dahamisathsarani.github.io/Dahami_Sathsarani/
 
@@ -8,40 +8,60 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
 
 ## Features
 
-- **Multi-theme switcher:** five colour themes (Midnight Emerald, Clean Light, Ocean Slate, Royal Indigo, Espresso Rose Gold) built on CSS custom properties. The visitor's choice is saved in `localStorage` and applied before the first paint, so pages never flash the wrong theme.
-- **Responsive layout:** tested at 320px, 375px, 768px, 1200px and 1440px+, with a mobile navigation drawer.
-- **Contact form:** client-side validation, a "Sending…" state and theme-aware success/error dialogs. Messages are delivered with [EmailJS](https://www.emailjs.com/), so no backend is needed.
-- **Filterable projects:** filter project cards by Web, Mobile, UI/UX or Research. Each project has its own detail page.
-- **Experience timeline, skill groups, education and certifications**, all taken from the latest CV.
-- **More on GitHub:** a section highlighting other public repositories.
-- **Polish:** scroll-reveal animations with `IntersectionObserver` that respect `prefers-reduced-motion`, scroll-spy navigation, keyboard-accessible menus, a skip link, alt text, SEO and Open Graph meta tags.
+- **Five themes:** Midnight Emerald (default), Clean Light, Ocean Slate, Royal Indigo and Espresso Rose Gold, chosen from the palette button in the navbar.
+  - Every colour comes from CSS custom properties in `[data-theme]` blocks, so a switch repaints the whole page instantly.
+  - The choice is saved in `localStorage` and applied before the first paint on every page, so there's no flash of the wrong theme.
+  - It stays in sync across open tabs.
+  - All themes meet WCAG AA contrast.
+- **Zero-config contact section:**
+  - Contact cards for email, phone, location, LinkedIn and GitHub.
+  - A **one-click Copy Email** button with toast feedback. It uses the Clipboard API, with a fallback for older or restricted browsers.
+  - A validated message form that opens the visitor's email app through an encoded `mailto:` link, with the subject and body pre-filled from their name, email and message.
+  - No backend, API keys or third-party email service.
+- **"More on GitHub" auto-sync:** public repositories load live from the GitHub REST API.
+  - Forks, archived repos and repos already featured are filtered out.
+  - Each card shows the description, a language colour dot, the last update and links.
+  - Results are cached for 30 minutes, and a built-in snapshot shows instantly and covers offline use or API rate limits.
+- **Seven featured projects** with a filterable grid (Web, Mobile, UI/UX, Research) and a detail page for each:
+  1. Sales Force Automation (SFA) System
+  2. Task Management System
+  3. Vehicle Service Center Management System
+  4. QR-Based Digital Gift Card Mobile Application
+  5. Symphonys Bakery System
+  6. Vibration-based Real-time Sound Sensing System
+  7. Personal Portfolio Website
+- **Full CV content:** professional summary, experience timeline (Laugfs Gas PLC, Enigma Solutions), skills, education and certifications. A downloadable CV is included.
+- **Responsive, accessible UI:** tested at 320px, 375px, 768px, 1200px and 1440px+.
+  - Mobile navigation drawer and scroll-spy navigation.
+  - Scroll-reveal animations with `IntersectionObserver` that respect `prefers-reduced-motion`.
+  - Keyboard-accessible menus, a skip link, alt text, and SEO and Open Graph meta tags.
 
 ## Tech stack
 
 | Area | Technology |
 |---|---|
-| Markup & styling | HTML5, CSS3 (custom properties, Grid, Flexbox), no framework |
-| Scripting | Vanilla JavaScript (ES6+), no build step |
+| Markup & styling | HTML5, CSS3 (custom properties, Grid, Flexbox, `color-mix`), no framework |
+| Scripting | Vanilla JavaScript (ES6+), no build step, no dependencies |
+| Data | GitHub REST API (public, unauthenticated) for "More on GitHub" |
 | Fonts & icons | Plus Jakarta Sans, JetBrains Mono (Google Fonts), Font Awesome 6 |
-| Contact form | EmailJS browser SDK v3, SweetAlert2 v11 |
 | Hosting & CI | GitHub Pages, deployed by GitHub Actions |
 
-All third-party libraries load from CDNs. There is no `package.json`, bundler or build step.
+There is no `package.json`, bundler or build step. Fonts and icons are the only things loaded from CDNs.
 
 ## Folder structure
 
 ```
 .
-├── index.html                  # Main single-page portfolio
-├── style.css                   # Shared design system: theme tokens, layout, components
-├── script.js                   # Shared JS: theme switcher, nav, reveal, filters, contact form
+├── index.html                    # Main single-page portfolio
+├── style.css                     # Shared design system: theme tokens, layout, components
+├── script.js                     # Shared JS: themes, nav, reveal, filters, contact, GitHub sync
 ├── Projects/
-│   ├── project.css             # Styles for the project detail pages
+│   ├── project.css               # Styles for the project detail pages
 │   └── project1.html … project7.html
 ├── Images/
-│   ├── profile-hero.jpg        # Hero portrait
-│   ├── profile-about.jpg       # About section photo
-│   ├── og-image.jpg            # Social sharing preview (1200×630)
+│   ├── profile-hero.jpg          # Hero portrait
+│   ├── profile-about.jpg         # About section photo
+│   ├── og-image.jpg              # Social sharing preview (1200×630)
 │   └── favicon.svg
 ├── CV/
 │   └── Dahami_Sathsarani_CV.pdf
@@ -55,14 +75,16 @@ The site is static, so any local web server works:
 - **VS Code:** open the folder and click **Go Live** in the Live Server extension (port 5501 is configured in `.vscode/settings.json`).
 - **Python:** run `python -m http.server 5501` in the repo root, then open http://localhost:5501.
 
-All paths are relative, so the site works the same locally and under the `/Dahami_Sathsarani/` path on GitHub Pages.
+All paths are relative, so the site works the same locally and under `/Dahami_Sathsarani/` on GitHub Pages.
 
 ## Editing content
 
-- **Text, experience, skills, projects:** edit `index.html`.
-- **Project detail pages:** `Projects/project1.html` to `project7.html` share one template. Keep their structure identical when you edit them.
-- **Themes:** each theme is a `[data-theme="…"]` block at the top of `style.css`. To add one, add a block there, an entry in the `THEMES` list in `script.js`, and its id in the small inline `<head>` script on each page.
-- **Contact form:** the EmailJS public key is in `index.html`. The service and template IDs are in `script.js`.
+- **Text, experience, skills, featured projects:** edit `index.html`.
+- **Project detail pages:** `Projects/project1.html` to `project7.html` share one template. Keep their structure identical when editing, and keep each page's previous/next links in a loop (7 → 1).
+- **Themes:** each theme is a `[data-theme="…"]` block at the top of `style.css`. To add one, add a block there, an entry in the `THEMES` list in `script.js`, and its id in the small inline `<head>` script on every page.
+- **More on GitHub:** new public repos appear automatically. To give a repo a nicer title or description, or a live-site link, add it to `REPO_META` in `script.js`. To hide one, add its name to `REPO_EXCLUDE`. `REPO_FALLBACK` is the offline snapshot.
+- **Contact details:** the email address appears in the contact cards and the `data-copy` attribute in `index.html`, and in the `TO` constant in `script.js`.
+- **Cache busting:** CSS and JS are linked with a `?v=YYYYMMDD` query. Bump it in `index.html` and the project pages after changing `style.css`, `script.js` or `project.css`, so returning visitors get the new files right away.
 
 ## Deployment
 
