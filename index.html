@@ -38,11 +38,13 @@
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <link rel="stylesheet" href="style.css?v=20261220">
+    <link rel="stylesheet" href="style.css?v=20261220-2">
 </head>
 <body>
 
     <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
     <!-- Navbar starts -->
     <header class="navbar" id="navbar">
@@ -81,12 +83,19 @@
 
         <!-- Home section starts -->
         <section class="hero" id="home">
-            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="aurora" aria-hidden="true">
+                <span class="blob b1"></span>
+                <span class="blob b2"></span>
+                <span class="blob b3"></span>
+                <span class="grain"></span>
+            </div>
             <div class="container hero-grid">
-                <div class="hero-text reveal">
+                <div class="hero-text">
                     <p class="role-badge">
                         <span class="pulse" aria-hidden="true"></span>
-                        Associate Software Engineer @ Laugfs Gas PLC
+                        <span>Available for opportunities</span>
+                        <span class="badge-sep" aria-hidden="true"></span>
+                        <span class="badge-role">Associate Software Engineer @ Laugfs Gas PLC</span>
                     </p>
                     <h1 class="hero-title">Hi, I'm <span class="gradient-text">Dahami Sathsarani</span></h1>
                     <p class="hero-lead">
@@ -110,7 +119,7 @@
                     </ul>
                 </div>
 
-                <div class="hero-visual reveal">
+                <div class="hero-visual">
                     <div class="portrait">
                         <img src="Images/profile-hero.jpg" alt="Portrait of Dahami Sathsarani smiling" width="720" height="720">
                     </div>
@@ -535,12 +544,16 @@
         </div>
     </footer>
 
+    <button type="button" class="to-top" id="to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
     <!-- Toast notifications -->
     <div class="toast" id="toast" role="status" aria-live="polite" hidden>
         <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
         <span class="toast-text"></span>
     </div>
 
-    <script src="script.js?v=20261220"></script>
+    <script src="script.js?v=20261220-2"></script>
 </body>
 </html>

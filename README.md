@@ -31,9 +31,16 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
   6. Vibration-based Real-time Sound Sensing System
   7. Personal Portfolio Website
 - **Full CV content:** professional summary, experience timeline (Laugfs Gas PLC, Enigma Solutions), skills, education and certifications. A downloadable CV is included.
+- **Polished visuals and micro-interactions:**
+  - An animated aurora background (soft drifting gradient blobs and fine film grain) on the hero and project page headers. It adapts to every theme and animates only `transform`.
+  - An "Available for opportunities" status badge, a staggered hero entrance, and a rotating gradient ring with a soft glow around the portrait.
+  - A thin reading-progress bar at the top of every page and a floating back-to-top button.
+  - A sliding nav pill that follows the section in view.
+  - A cursor-following spotlight glow on project, GitHub, skill and experience cards (mouse only, off on touch devices).
+  - A print stylesheet, so printing or "Save as PDF" gives a clean, light, CV-like page with the link URLs written out.
 - **Responsive, accessible UI:** tested at 320px, 375px, 768px, 1200px and 1440px+.
   - Mobile navigation drawer and scroll-spy navigation.
-  - Scroll-reveal animations with `IntersectionObserver` that respect `prefers-reduced-motion`.
+  - Scroll-reveal animations with `IntersectionObserver`. All motion, including the aurora and portrait ring, stops under `prefers-reduced-motion`.
   - Keyboard-accessible menus, a skip link, alt text, and SEO and Open Graph meta tags.
 
 ## Tech stack
