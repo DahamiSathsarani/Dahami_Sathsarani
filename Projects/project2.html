@@ -28,12 +28,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <link rel="stylesheet" href="../style.css?v=20261220">
-    <link rel="stylesheet" href="project.css?v=20261220">
+    <link rel="stylesheet" href="../style.css?v=20261220-2">
+    <link rel="stylesheet" href="project.css?v=20261220-2">
 </head>
 <body>
 
     <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
     <!-- Navbar starts -->
     <header class="navbar">
@@ -60,6 +62,12 @@
 
         <!-- Project hero section starts -->
         <section class="project-hero">
+            <div class="aurora" aria-hidden="true">
+                <span class="blob b1"></span>
+                <span class="blob b2"></span>
+                <span class="blob b3"></span>
+                <span class="grain"></span>
+            </div>
             <div class="container">
                 <nav class="breadcrumb reveal" aria-label="Breadcrumb">
                     <ol>
@@ -148,6 +156,10 @@
         </div>
     </footer>
 
-    <script src="../script.js?v=20261220"></script>
+    <button type="button" class="to-top" id="to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="../script.js?v=20261220-2"></script>
 </body>
 </html>

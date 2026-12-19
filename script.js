@@ -185,12 +185,42 @@
             .map((id) => document.getElementById(id))
             .filter(Boolean);
 
+        // Sliding pill behind the active link (desktop nav)
+        const list = links[0].closest('ul');
+        const indicator = document.createElement('span');
+        indicator.className = 'nav-indicator';
+        indicator.setAttribute('aria-hidden', 'true');
+        list.prepend(indicator);
+
+        let current = null;
+
+        function moveIndicator() {
+            if (!current) {
+                indicator.classList.remove('is-visible');
+                return;
+            }
+            const box = current.getBoundingClientRect();
+            const listBox = list.getBoundingClientRect();
+            indicator.style.width = `${box.width}px`;
+            indicator.style.transform = `translateX(${box.left - listBox.left}px)`;
+            indicator.classList.add('is-visible');
+        }
+
+        function setActive(id) {
+            const next = id ? linkById.get(id) || null : null;
+            if (next === current) return;
+            links.forEach((link) => {
+                link.classList.toggle('is-active', link === next);
+                if (link === next) link.setAttribute('aria-current', 'true');
+                else link.removeAttribute('aria-current');
+            });
+            current = next;
+            moveIndicator();
+        }
+
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                links.forEach((link) => link.classList.remove('is-active'));
-                const active = linkById.get(entry.target.id);
-                if (active) active.classList.add('is-active');
+                if (entry.isIntersecting) setActive(entry.target.id);
             });
         }, { rootMargin: '-45% 0px -50% 0px' });
 
@@ -200,9 +230,76 @@
         const hero = document.getElementById('home');
         if (hero) {
             new IntersectionObserver(([entry]) => {
-                if (entry.isIntersecting) links.forEach((link) => link.classList.remove('is-active'));
+                if (entry.isIntersecting) setActive(null);
             }, { rootMargin: '-45% 0px -50% 0px' }).observe(hero);
         }
+
+        // Keep the pill aligned after resizes and font loading
+        window.addEventListener('resize', moveIndicator);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveIndicator);
+    }
+
+    // -----------------------------
+    // Scroll progress + back-to-top
+    // -----------------------------
+    function initScrollUi() {
+        const bar = document.querySelector('.scroll-progress span');
+        const toTop = document.getElementById('to-top');
+        if (!bar && !toTop) return;
+
+        let ticking = false;
+        function update() {
+            ticking = false;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const y = window.scrollY;
+            if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+            if (toTop) toTop.classList.toggle('is-shown', y > 600);
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                ticking = true;
+                window.requestAnimationFrame(update);
+            }
+        }, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+
+        if (toTop) {
+            toTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+                // Return keyboard focus to the start of the page
+                const brand = document.querySelector('.brand');
+                if (brand) brand.focus({ preventScroll: true });
+            });
+        }
+    }
+
+    // -----------------------------
+    // Cursor spotlight on cards (fine pointers only)
+    // -----------------------------
+    function initSpotlight() {
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+        if (!finePointer.matches || prefersReducedMotion) return;
+
+        root.classList.add('spotlight-on');
+        const SELECTOR = '.project-link, .repo-link, .skill-card, .timeline .card';
+        let frame = 0;
+        let lastEvent = null;
+
+        document.addEventListener('pointermove', (event) => {
+            if (event.pointerType !== 'mouse') return;
+            lastEvent = event;
+            if (frame) return;
+            frame = window.requestAnimationFrame(() => {
+                frame = 0;
+                const target = lastEvent.target.closest && lastEvent.target.closest(SELECTOR);
+                if (!target) return;
+                const rect = target.getBoundingClientRect();
+                target.style.setProperty('--mx', `${lastEvent.clientX - rect.left}px`);
+                target.style.setProperty('--my', `${lastEvent.clientY - rect.top}px`);
+            });
+        }, { passive: true });
     }
 
     // -----------------------------
@@ -617,6 +714,8 @@
         initThemeSwitcher();
         initMobileMenu();
         initScrollSpy();
+        initScrollUi();
+        initSpotlight();
         initReveal();
         initProjectFilters();
         initCopyEmail();
