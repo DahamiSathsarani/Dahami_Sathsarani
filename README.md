@@ -71,8 +71,8 @@ There is no `package.json`, bundler or build step. Fonts and icons are the only 
 │   ├── project.css               # Styles for the project detail pages
 │   └── project1.html … project9.html
 ├── Images/
-│   ├── hero-portrait.jpg         # Hero portrait (on a black backdrop)
-│   ├── about-portrait.jpg        # About section photo (on a black backdrop)
+│   ├── profile-hero.jpg          # Hero portrait
+│   ├── profile-about.jpg         # About section photo
 │   ├── og-image.jpg              # Social sharing preview (1200×630)
 │   └── favicon.svg
 ├── CV/
