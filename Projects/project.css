@@ -204,6 +204,14 @@
     color: var(--accent);
 }
 
+.side-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
 .side-links i {
     width: 20px;
     color: var(--accent);

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flora Bloom &amp; Craft Store | Dahami Sathsarani</title>
+    <meta name="description" content="Responsive storefront and admin portal for a family-owned business selling natural plants (Anthurium) and handmade accessories in Sri Lanka.">
+    <meta name="theme-color" content="#0B1120">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Flora Bloom &amp; Craft Store | Dahami Sathsarani">
+    <meta property="og:description" content="Responsive storefront and admin portal for a family-owned business selling natural plants (Anthurium) and handmade accessories in Sri Lanka.">
+    <meta property="og:image" content="https://dahamisathsarani.github.io/Dahami_Sathsarani/Images/og-image.jpg">
+    <link rel="icon" href="../Images/favicon.svg" type="image/svg+xml">
+
+    <script>
+        (function () {
+            const themes = ['midnight', 'light', 'ocean', 'indigo', 'rose'];
+            let saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (err) { /* storage blocked */ }
+            if (saved === 'dark') saved = 'midnight';
+            document.documentElement.setAttribute('data-theme', themes.includes(saved) ? saved : 'midnight');
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../style.css?v=20261220-4">
+    <link rel="stylesheet" href="project.css?v=20261220-4">
+</head>
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <!-- Navbar starts -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="../index.html" class="brand" aria-label="Dahami Sathsarani, home">
+                <span class="brand-mark">DS</span>
+                <span class="brand-name">Dahami<span class="accent">.</span></span>
+            </a>
+            <div class="nav-actions">
+                <a href="../index.html#projects" class="btn btn-ghost btn-sm">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>All projects</span>
+                </a>
+                <div class="theme-switcher">
+                    <button class="icon-btn theme-btn" type="button" aria-label="Change colour theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+                        <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                    </button>
+                    <div class="theme-menu" id="theme-menu" role="menu" aria-label="Colour themes" hidden></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- Project hero section starts -->
+        <section class="project-hero">
+            <div class="aurora" aria-hidden="true">
+                <span class="blob b1"></span>
+                <span class="blob b2"></span>
+                <span class="blob b3"></span>
+                <span class="grain"></span>
+            </div>
+            <div class="container">
+                <nav class="breadcrumb reveal" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#projects">Projects</a></li>
+                        <li aria-current="page">Flora Bloom &amp; Craft</li>
+                    </ol>
+                </nav>
+                <p class="eyebrow reveal">Client project · Web</p>
+                <h1 class="project-title reveal">Flora Bloom &amp; Craft Store</h1>
+                <p class="project-lead reveal">Responsive storefront and admin portal for a family-owned business selling natural plants (Anthurium) and handmade accessories in Sri Lanka.</p>
+                <dl class="project-facts reveal">
+                    <div><dt>Role</dt><dd>Full-stack developer</dd></div>
+                    <div><dt>Context</dt><dd>Client project (private)</dd></div>
+                    <div><dt>Type</dt><dd>E-commerce web app</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Project banner starts -->
+        <div class="container">
+            <div class="project-banner thumb-9 reveal" aria-hidden="true">
+                <i class="fa-solid fa-seedling"></i>
+            </div>
+        </div>
+
+        <!-- Project details section starts -->
+        <section class="project-details">
+            <div class="container details-grid">
+                <article class="details-main reveal">
+                    <h2>Overview</h2>
+                    <p>An online store for a family-owned Sri Lankan business that grows Anthurium plants and makes handmade accessories.</p>
+                    <p>Customers browse plants and crafts on a responsive storefront, and the owners manage their catalogue through an admin portal. Built with React and Vite, styled with Tailwind CSS, with Firebase as the backend and Cloudinary for images.</p>
+                    <h2>Key features</h2>
+                    <ul class="feature-list">
+                        <li>Responsive storefront for plants and handmade accessories</li>
+                        <li>Admin portal for managing products and categories</li>
+                        <li>Firebase backend for data and authentication</li>
+                        <li>Image uploads and delivery through Cloudinary</li>
+                        <li>Fast builds and development with Vite</li>
+                        <li>Utility-first styling with Tailwind CSS</li>
+                    </ul>
+                </article>
+
+                <aside class="details-side">
+                    <div class="card side-card reveal">
+                        <h2>Languages &amp; technologies</h2>
+                        <ul class="pills">
+                            <li>React</li>
+                            <li>Vite</li>
+                            <li>Tailwind CSS</li>
+                            <li>JavaScript</li>
+                            <li>Firebase</li>
+                            <li>Cloudinary</li>
+                        </ul>
+                    </div>
+                    <div class="card side-card reveal">
+                        <h2>Links</h2>
+                        <ul class="side-links">
+                            <li><span class="side-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> Private client project: source code isn't public</span></li>
+                            <li><a href="https://github.com/DahamiSathsarani" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> More work on GitHub</a></li>
+                            <li><a href="../index.html#contact"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Ask me about this project</a></li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Project pager starts -->
+        <nav class="container pager" aria-label="More projects">
+            <a href="project8.html" class="card pager-link">
+                <span class="pager-label"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span>
+                <span class="pager-title">Arana Products: Ceylon Cinnamon &amp; Spices Store</span>
+            </a>
+            <a href="project1.html" class="card pager-link pager-next">
+                <span class="pager-label">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                <span class="pager-title">Sales Force Automation (SFA) System</span>
+            </a>
+        </nav>
+    </main>
+
+    <!-- Footer starts -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>Dahami Sathsarani · Built with HTML, CSS &amp; JavaScript.</p>
+            <a href="../index.html" class="back-top" aria-label="Back to home"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+        </div>
+    </footer>
+
+    <button type="button" class="to-top" id="to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="../script.js?v=20261220-4"></script>
+</body>
+</html>

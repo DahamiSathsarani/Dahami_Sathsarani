@@ -22,7 +22,7 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
   - Forks, archived repos and repos already featured are filtered out.
   - Each card shows the description, a language colour dot, the last update and links.
   - Results are cached for 30 minutes, and a built-in snapshot shows instantly and covers offline use or API rate limits.
-- **Seven featured projects** with a filterable grid (Web, Mobile, UI/UX, Research) and a detail page for each:
+- **Nine featured projects** with a filterable grid (Web, Mobile, UI/UX, Research) and a detail page for each:
   1. Sales Force Automation (SFA) System
   2. Task Management System
   3. Vehicle Service Center Management System
@@ -30,10 +30,15 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
   5. Symphonys Bakery System
   6. Vibration-based Real-time Sound Sensing System
   7. Personal Portfolio Website
-- **Full CV content:** professional summary, experience timeline (Laugfs Gas PLC, Enigma Solutions), skills, education and certifications. A downloadable CV is included.
+  8. Arana Products: Ceylon Cinnamon & Spices Store (client project, private repository)
+  9. Flora Bloom & Craft Store (client project, private repository)
+- **Full CV content:** professional summary, experience timeline (Laugfs Gas PLC, Enigma Solutions), skills (including an AI tools & workflow group), education and certifications. A downloadable CV is included.
+- **Freelance callout:** an "Available for freelance & custom projects" card at the top of the contact section, with buttons that jump to the message form (focusing the first field) or open a pre-addressed email.
 - **Polished visuals and micro-interactions:**
   - An animated aurora background (soft drifting gradient blobs and fine film grain) on the hero and project page headers. It adapts to every theme and animates only `transform`.
   - An "Available for opportunities" status badge, a staggered hero entrance, and a rotating gradient ring with a soft glow around the portrait.
+  - Floating tech chips (Laravel, React, Vue.js, Flutter) that pop in one by one, then drift gently.
+  - Cards and badges cascade in as each row scrolls into view, plus light-sweep, arrow and underline hover effects on buttons and links.
   - A thin reading-progress bar at the top of every page and a floating back-to-top button.
   - A sliding nav pill that follows the section in view.
   - A cursor-following spotlight glow on project, GitHub, skill and experience cards (mouse only, off on touch devices).
@@ -64,10 +69,10 @@ There is no `package.json`, bundler or build step. Fonts and icons are the only 
 ├── script.js                     # Shared JS: themes, nav, reveal, filters, contact, GitHub sync
 ├── Projects/
 │   ├── project.css               # Styles for the project detail pages
-│   └── project1.html … project7.html
+│   └── project1.html … project9.html
 ├── Images/
-│   ├── profile-hero.jpg          # Hero portrait
-│   ├── profile-about.jpg         # About section photo
+│   ├── hero-portrait.jpg         # Hero portrait (on a black backdrop)
+│   ├── about-portrait.jpg        # About section photo (on a black backdrop)
 │   ├── og-image.jpg              # Social sharing preview (1200×630)
 │   └── favicon.svg
 ├── CV/
@@ -87,7 +92,7 @@ All paths are relative, so the site works the same locally and under `/Dahami_Sa
 ## Editing content
 
 - **Text, experience, skills, featured projects:** edit `index.html`.
-- **Project detail pages:** `Projects/project1.html` to `project7.html` share one template. Keep their structure identical when editing, and keep each page's previous/next links in a loop (7 → 1).
+- **Project detail pages:** `Projects/project1.html` to `project9.html` share one template. Keep their structure identical when editing, and keep each page's previous/next links in a loop (9 → 1).
 - **Themes:** each theme is a `[data-theme="…"]` block at the top of `style.css`. To add one, add a block there, an entry in the `THEMES` list in `script.js`, and its id in the small inline `<head>` script on every page.
 - **More on GitHub:** new public repos appear automatically. To give a repo a nicer title or description, or a live-site link, add it to `REPO_META` in `script.js`. To hide one, add its name to `REPO_EXCLUDE`. `REPO_FALLBACK` is the offline snapshot.
 - **Contact details:** the email address appears in the contact cards and the `data-copy` attribute in `index.html`, and in the `TO` constant in `script.js`.
