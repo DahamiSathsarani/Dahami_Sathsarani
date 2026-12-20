@@ -314,19 +314,16 @@
             return;
         }
 
-        // Stagger siblings that share a parent
-        items.forEach((el) => {
-            const siblings = Array.from(el.parentElement.children).filter((c) => c.classList.contains('reveal'));
-            const index = siblings.indexOf(el);
-            el.style.setProperty('--delay', `${Math.min(index, 5) * 60}ms`);
-        });
-
+        // Stagger the items that come into view together (a row of cards,
+        // a group of badges), so each batch cascades in order.
         const observer = new IntersectionObserver((entries, obs) => {
+            let step = 0;
             entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    obs.unobserve(entry.target);
-                }
+                if (!entry.isIntersecting) return;
+                entry.target.style.setProperty('--delay', `${Math.min(step, 6) * 80}ms`);
+                step += 1;
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
             });
         }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
@@ -440,6 +437,17 @@
     // -----------------------------
     // Contact form → mailto:
     // -----------------------------
+    // Links like "Start a project" scroll to the form, then focus a field
+    function initFocusLinks() {
+        document.querySelectorAll('a[data-focus]').forEach((link) => {
+            link.addEventListener('click', () => {
+                const field = document.getElementById(link.dataset.focus);
+                if (!field) return;
+                window.setTimeout(() => field.focus({ preventScroll: true }), prefersReducedMotion ? 0 : 600);
+            });
+        });
+    }
+
     function initContactForm() {
         const form = document.getElementById('contact-form');
         if (!form) return;
@@ -720,6 +728,7 @@
         initProjectFilters();
         initCopyEmail();
         initContactForm();
+        initFocusLinks();
         initGitHubRepos();
     });
 })();
