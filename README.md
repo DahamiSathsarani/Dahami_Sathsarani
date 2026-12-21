@@ -22,7 +22,7 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
   - Forks, archived repos and repos already featured are filtered out.
   - Each card shows the description, a language colour dot, the last update and links.
   - Results are cached for 30 minutes, and a built-in snapshot shows instantly and covers offline use or API rate limits.
-- **Nine featured projects** with a filterable grid (Web, Mobile, UI/UX, Research) and a detail page for each:
+- **Nine featured projects** as image-free cards (category pills, tech stack, details link, and Live/Code links where the source is public; private client work is labelled as such), with a filter bar showing counts per category (Web, Mobile, UI/UX, Research) and a detail page for each:
   1. Sales Force Automation (SFA) System
   2. Task Management System
   3. Vehicle Service Center Management System
@@ -32,7 +32,7 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
   7. Personal Portfolio Website
   8. Arana Products: Ceylon Cinnamon & Spices Store (client project, private repository)
   9. Flora Bloom & Craft Store (client project, private repository)
-- **Full CV content:** professional summary, experience timeline (Laugfs Gas PLC, Enigma Solutions), skills (including an AI tools & workflow group), education and certifications. A downloadable CV is included.
+- **Full CV content:** professional summary, experience timeline (Laugfs Gas PLC, Enigma Solutions), skills (including an AI tools & workflow group), education (academic cards on a timeline) and five certifications. A downloadable CV is included.
 - **Freelance callout:** an "Available for freelance & custom projects" card at the top of the contact section, with buttons that jump to the message form (focusing the first field) or open a pre-addressed email.
 - **Polished visuals and micro-interactions:**
   - An animated aurora background (soft drifting gradient blobs and fine film grain) on the hero and project page headers. It adapts to every theme and animates only `transform`.
@@ -41,7 +41,7 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
   - Cards and badges cascade in as each row scrolls into view, plus light-sweep, arrow and underline hover effects on buttons and links.
   - A thin reading-progress bar at the top of every page and a floating back-to-top button.
   - A sliding nav pill that follows the section in view.
-  - A cursor-following spotlight glow on project, GitHub, skill and experience cards (mouse only, off on touch devices).
+  - A cursor-following spotlight glow on project, GitHub, skill, experience, education and certification cards (mouse only, off on touch devices).
   - A print stylesheet, so printing or "Save as PDF" gives a clean, light, CV-like page with the link URLs written out.
 - **Responsive, accessible UI:** tested at 320px, 375px, 768px, 1200px and 1440px+.
   - Mobile navigation drawer and scroll-spy navigation.
