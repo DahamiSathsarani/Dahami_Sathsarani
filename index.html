@@ -38,7 +38,7 @@
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <link rel="stylesheet" href="style.css?v=20261220-5">
+    <link rel="stylesheet" href="style.css?v=20261221-1">
 </head>
 <body>
 
@@ -282,124 +282,167 @@
                 <div class="section-head reveal">
                     <p class="eyebrow">Selected work</p>
                     <h2 class="section-title">Featured <span class="accent">projects</span></h2>
+                    <p class="section-sub">Enterprise, client, research and personal work. Open any card for the full case study.</p>
                 </div>
 
                 <div class="filters reveal" role="group" aria-label="Filter projects">
-                    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
-                    <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
-                    <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
-                    <button type="button" class="filter-btn" data-filter="design" aria-pressed="false">UI/UX</button>
-                    <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">Research</button>
+                    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="filter-count mono">9</span></button>
+                    <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web <span class="filter-count mono">7</span></button>
+                    <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile <span class="filter-count mono">1</span></button>
+                    <button type="button" class="filter-btn" data-filter="design" aria-pressed="false">UI/UX <span class="filter-count mono">3</span></button>
+                    <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">Research <span class="filter-count mono">1</span></button>
                 </div>
+                <p class="visually-hidden" id="project-status" aria-live="polite"></p>
 
                 <ul class="projects-grid">
                     <li class="project-card reveal" data-category="web">
-                        <a href="Projects/project1.html" class="project-link">
-                            <div class="project-thumb thumb-1" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></div>
-                            <div class="project-body">
-                                <p class="project-meta mono">Enterprise · Web</p>
-                                <h3>Sales Force Automation (SFA) System</h3>
-                                <p>Enterprise modules for managing field sales operations, including backend APIs, frontend interfaces and business workflows built around evolving client requirements.</p>
-                                <ul class="tags"><li>Laravel</li><li>PHP</li><li>React</li><li>MySQL</li></ul>
-                                <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        <article class="pcard">
+                            <div class="pcard-top">
+                                <span class="pcard-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
+                                <ul class="pcard-pills" aria-label="Categories"><li class="pcard-pill is-primary">Web</li><li class="pcard-pill">Enterprise</li></ul>
+                                <span class="pcard-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
                             </div>
-                        </a>
+                            <p class="pcard-context mono"><span class="pcard-index">01</span> Enterprise · Field sales</p>
+                            <h3 class="pcard-title">Sales Force Automation (SFA) System</h3>
+                            <p class="pcard-desc">Enterprise modules for field sales operations: backend APIs, frontend interfaces and business workflows built around evolving client requirements.</p>
+                            <ul class="pcard-tech" aria-label="Tech stack"><li>Laravel</li><li>PHP</li><li>React</li><li>MySQL</li></ul>
+                            <div class="pcard-actions">
+                                <a class="pcard-cta" href="Projects/project1.html" aria-label="View details: Sales Force Automation (SFA) System">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </article>
                     </li>
                     <li class="project-card reveal" data-category="web">
-                        <a href="Projects/project2.html" class="project-link">
-                            <div class="project-thumb thumb-2" aria-hidden="true"><i class="fa-solid fa-list-check"></i></div>
-                            <div class="project-body">
-                                <p class="project-meta mono">Web App</p>
-                                <h3>Task Management System</h3>
-                                <p>Task manager with full CRUD, validation, search and filtering, and status management, built on the MVC architecture with Razor Views and EF Core migrations.</p>
-                                <ul class="tags"><li>ASP.NET Core MVC</li><li>EF Core</li><li>SQL Server</li></ul>
-                                <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        <article class="pcard">
+                            <div class="pcard-top">
+                                <span class="pcard-icon" aria-hidden="true"><i class="fa-solid fa-list-check"></i></span>
+                                <ul class="pcard-pills" aria-label="Categories"><li class="pcard-pill is-primary">Web</li><li class="pcard-pill">Full-stack</li></ul>
+                                <span class="pcard-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
                             </div>
-                        </a>
+                            <p class="pcard-context mono"><span class="pcard-index">02</span> Full-stack · MVC</p>
+                            <h3 class="pcard-title">Task Management System</h3>
+                            <p class="pcard-desc">Task manager with full CRUD, validation, search, filtering and status management, built on MVC with Razor Views and EF Core migrations.</p>
+                            <ul class="pcard-tech" aria-label="Tech stack"><li>ASP.NET Core MVC</li><li>EF Core</li><li>SQL Server</li></ul>
+                            <div class="pcard-actions">
+                                <a class="pcard-cta" href="Projects/project2.html" aria-label="View details: Task Management System">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </article>
                     </li>
                     <li class="project-card reveal" data-category="web">
-                        <a href="Projects/project3.html" class="project-link">
-                            <div class="project-thumb thumb-3" aria-hidden="true"><i class="fa-solid fa-car-side"></i></div>
-                            <div class="project-body">
-                                <p class="project-meta mono">Web App</p>
-                                <h3>Vehicle Service Center Management System</h3>
-                                <p>Automates job tracking, inventory, bay assignments and admin tasks to improve efficiency and service workflow.</p>
-                                <ul class="tags"><li>Laravel</li><li>PHP</li><li>React</li><li>MySQL</li></ul>
-                                <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        <article class="pcard">
+                            <div class="pcard-top">
+                                <span class="pcard-icon" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span>
+                                <ul class="pcard-pills" aria-label="Categories"><li class="pcard-pill is-primary">Web</li><li class="pcard-pill">Full-stack</li></ul>
+                                <span class="pcard-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
                             </div>
-                        </a>
+                            <p class="pcard-context mono"><span class="pcard-index">03</span> Full-stack · Operations</p>
+                            <h3 class="pcard-title">Vehicle Service Center Management System</h3>
+                            <p class="pcard-desc">Automates job tracking, inventory, bay assignments and admin tasks to speed up the service workflow.</p>
+                            <ul class="pcard-tech" aria-label="Tech stack"><li>Laravel</li><li>PHP</li><li>React</li><li>MySQL</li></ul>
+                            <div class="pcard-actions">
+                                <a class="pcard-cta" href="Projects/project3.html" aria-label="View details: Vehicle Service Center Management System">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                <div class="pcard-links"><a class="pcard-ext" href="https://github.com/DahamiSathsarani/service-center" target="_blank" rel="noopener noreferrer" aria-label="Vehicle Service Center Management System: source code on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a></div>
+                            </div>
+                        </article>
                     </li>
                     <li class="project-card reveal" data-category="mobile design">
-                        <a href="Projects/project4.html" class="project-link">
-                            <div class="project-thumb thumb-4" aria-hidden="true"><i class="fa-solid fa-qrcode"></i></div>
-                            <div class="project-body">
-                                <p class="project-meta mono">Mobile · UI/UX</p>
-                                <h3>QR-Based Digital Gift Card App</h3>
-                                <p>Merchants offer gift cards, users send personalized cards via the app or social media, and recipients redeem them securely by scanning a QR code.</p>
-                                <ul class="tags"><li>Flutter</li><li>Dart</li><li>NestJS</li><li>MySQL</li><li>ReactJS</li></ul>
-                                <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        <article class="pcard">
+                            <div class="pcard-top">
+                                <span class="pcard-icon" aria-hidden="true"><i class="fa-solid fa-qrcode"></i></span>
+                                <ul class="pcard-pills" aria-label="Categories"><li class="pcard-pill is-primary">Mobile</li><li class="pcard-pill">UI/UX</li></ul>
+                                <span class="pcard-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
                             </div>
-                        </a>
+                            <p class="pcard-context mono"><span class="pcard-index">04</span> Product · Gift cards</p>
+                            <h3 class="pcard-title">QR-Based Digital Gift Card App</h3>
+                            <p class="pcard-desc">Merchants offer gift cards, users send personalised cards in the app or on social media, and recipients redeem them securely with a QR code.</p>
+                            <ul class="pcard-tech" aria-label="Tech stack"><li>Flutter</li><li>Dart</li><li>NestJS</li><li>MySQL</li><li>ReactJS</li></ul>
+                            <div class="pcard-actions">
+                                <a class="pcard-cta" href="Projects/project4.html" aria-label="View details: QR-Based Digital Gift Card App">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </article>
                     </li>
                     <li class="project-card reveal" data-category="web design">
-                        <a href="Projects/project5.html" class="project-link">
-                            <div class="project-thumb thumb-5" aria-hidden="true"><i class="fa-solid fa-cake-candles"></i></div>
-                            <div class="project-body">
-                                <p class="project-meta mono">Client · Enigma Solutions</p>
-                                <h3>Symphonys Bakery System</h3>
-                                <p>UI designed in Figma and built as responsive pages with React.js and Tailwind CSS. Live at thesymphonys.com.</p>
-                                <ul class="tags"><li>Figma</li><li>React.js</li><li>Tailwind CSS</li></ul>
-                                <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        <article class="pcard">
+                            <div class="pcard-top">
+                                <span class="pcard-icon" aria-hidden="true"><i class="fa-solid fa-cake-candles"></i></span>
+                                <ul class="pcard-pills" aria-label="Categories"><li class="pcard-pill is-primary">Web</li><li class="pcard-pill">UI/UX</li></ul>
+                                <span class="pcard-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
                             </div>
-                        </a>
+                            <p class="pcard-context mono"><span class="pcard-index">05</span> Client · Enigma Solutions</p>
+                            <h3 class="pcard-title">Symphonys Bakery System</h3>
+                            <p class="pcard-desc">UI designed in Figma and built as responsive pages with React.js and Tailwind CSS for a bakery brand.</p>
+                            <ul class="pcard-tech" aria-label="Tech stack"><li>Figma</li><li>React.js</li><li>Tailwind CSS</li></ul>
+                            <div class="pcard-actions">
+                                <a class="pcard-cta" href="Projects/project5.html" aria-label="View details: Symphonys Bakery System">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                <div class="pcard-links"><a class="pcard-ext" href="https://thesymphonys.com/" target="_blank" rel="noopener noreferrer" aria-label="Symphonys Bakery System: live site"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live</a></div>
+                            </div>
+                        </article>
                     </li>
                     <li class="project-card reveal" data-category="research">
-                        <a href="Projects/project6.html" class="project-link">
-                            <div class="project-thumb thumb-6" aria-hidden="true"><i class="fa-solid fa-wave-square"></i></div>
-                            <div class="project-body">
-                                <p class="project-meta mono">Research · ML / IoT</p>
-                                <h3>Vibration-based Real-time Sound Sensing System</h3>
-                                <p>Research project combining machine learning, deep learning, Python, Android Studio, Arduino and IoT.</p>
-                                <ul class="tags"><li>Python</li><li>Deep Learning</li><li>Arduino</li><li>Android</li></ul>
-                                <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        <article class="pcard">
+                            <div class="pcard-top">
+                                <span class="pcard-icon" aria-hidden="true"><i class="fa-solid fa-wave-square"></i></span>
+                                <ul class="pcard-pills" aria-label="Categories"><li class="pcard-pill is-primary">Research</li><li class="pcard-pill">ML / IoT</li></ul>
+                                <span class="pcard-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
                             </div>
-                        </a>
+                            <p class="pcard-context mono"><span class="pcard-index">06</span> Research · Final year</p>
+                            <h3 class="pcard-title">Vibration-based Real-time Sound Sensing System</h3>
+                            <p class="pcard-desc">Research project combining machine learning, deep learning, Android, Arduino and IoT to sense sound from vibrations in real time.</p>
+                            <ul class="pcard-tech" aria-label="Tech stack"><li>Python</li><li>Deep Learning</li><li>Arduino</li><li>Android</li></ul>
+                            <div class="pcard-actions">
+                                <a class="pcard-cta" href="Projects/project6.html" aria-label="View details: Vibration-based Real-time Sound Sensing System">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </article>
                     </li>
                     <li class="project-card reveal" data-category="web design">
-                        <a href="Projects/project7.html" class="project-link">
-                            <div class="project-thumb thumb-7" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></div>
-                            <div class="project-body">
-                                <p class="project-meta mono">Personal · Web</p>
-                                <h3>Personal Portfolio Website</h3>
-                                <p>This site: a fast, responsive portfolio with five colour themes, live GitHub repo sync and automatic GitHub Pages deploys.</p>
-                                <ul class="tags"><li>HTML5</li><li>CSS3</li><li>Vanilla JS</li><li>GitHub API</li></ul>
-                                <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        <article class="pcard">
+                            <div class="pcard-top">
+                                <span class="pcard-icon" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></span>
+                                <ul class="pcard-pills" aria-label="Categories"><li class="pcard-pill is-primary">Web</li><li class="pcard-pill">Personal</li></ul>
+                                <span class="pcard-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
                             </div>
-                        </a>
+                            <p class="pcard-context mono"><span class="pcard-index">07</span> Personal · Open source</p>
+                            <h3 class="pcard-title">Personal Portfolio Website</h3>
+                            <p class="pcard-desc">This site: a fast, responsive portfolio with five colour themes, live GitHub repo sync and automatic GitHub Pages deploys.</p>
+                            <ul class="pcard-tech" aria-label="Tech stack"><li>HTML5</li><li>CSS3</li><li>Vanilla JS</li><li>GitHub API</li></ul>
+                            <div class="pcard-actions">
+                                <a class="pcard-cta" href="Projects/project7.html" aria-label="View details: Personal Portfolio Website">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                <div class="pcard-links"><a class="pcard-ext" href="https://dahamisathsarani.github.io/Dahami_Sathsarani/" target="_blank" rel="noopener noreferrer" aria-label="Personal Portfolio Website: live site"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live</a><a class="pcard-ext" href="https://github.com/DahamiSathsarani/Dahami_Sathsarani" target="_blank" rel="noopener noreferrer" aria-label="Personal Portfolio Website: source code on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a></div>
+                            </div>
+                        </article>
                     </li>
                     <li class="project-card reveal" data-category="web">
-                        <a href="Projects/project8.html" class="project-link">
-                            <div class="project-thumb thumb-8" aria-hidden="true"><i class="fa-solid fa-mortar-pestle"></i></div>
-                            <div class="project-body">
-                                <p class="project-meta mono">Client project · Web</p>
-                                <h3>Arana Products: Ceylon Cinnamon &amp; Spices Store</h3>
-                                <p>Official storefront and admin portal for Arana Products, selling 100% pure Ceylon cinnamon and natural spices from Matara, Sri Lanka. Customers browse and order via WhatsApp or Messenger.</p>
-                                <ul class="tags"><li>React</li><li>Firebase</li><li>Cloudinary</li><li>JavaScript</li></ul>
-                                <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        <article class="pcard">
+                            <div class="pcard-top">
+                                <span class="pcard-icon" aria-hidden="true"><i class="fa-solid fa-mortar-pestle"></i></span>
+                                <ul class="pcard-pills" aria-label="Categories"><li class="pcard-pill is-primary">Web</li><li class="pcard-pill">Client</li></ul>
+                                <span class="pcard-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
                             </div>
-                        </a>
+                            <p class="pcard-context mono"><span class="pcard-index">08</span> Client · Ceylon spices</p>
+                            <h3 class="pcard-title">Arana Products: Ceylon Cinnamon &amp; Spices Store</h3>
+                            <p class="pcard-desc">Storefront and admin portal for Arana Products, selling pure Ceylon cinnamon and natural spices from Matara. Customers order via WhatsApp or Messenger.</p>
+                            <ul class="pcard-tech" aria-label="Tech stack"><li>React</li><li>Firebase</li><li>Cloudinary</li><li>JavaScript</li></ul>
+                            <div class="pcard-actions">
+                                <a class="pcard-cta" href="Projects/project8.html" aria-label="View details: Arana Products: Ceylon Cinnamon &amp; Spices Store">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                <div class="pcard-links"><span class="pcard-private"><i class="fa-solid fa-lock" aria-hidden="true"></i> Private client project</span></div>
+                            </div>
+                        </article>
                     </li>
                     <li class="project-card reveal" data-category="web">
-                        <a href="Projects/project9.html" class="project-link">
-                            <div class="project-thumb thumb-9" aria-hidden="true"><i class="fa-solid fa-seedling"></i></div>
-                            <div class="project-body">
-                                <p class="project-meta mono">Client project · Web</p>
-                                <h3>Flora Bloom &amp; Craft Store</h3>
-                                <p>Responsive storefront and admin portal for a family-owned business selling natural plants (Anthurium) and handmade accessories in Sri Lanka.</p>
-                                <ul class="tags"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Firebase</li><li>Cloudinary</li></ul>
-                                <span class="project-more">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        <article class="pcard">
+                            <div class="pcard-top">
+                                <span class="pcard-icon" aria-hidden="true"><i class="fa-solid fa-seedling"></i></span>
+                                <ul class="pcard-pills" aria-label="Categories"><li class="pcard-pill is-primary">Web</li><li class="pcard-pill">Client</li></ul>
+                                <span class="pcard-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
                             </div>
-                        </a>
+                            <p class="pcard-context mono"><span class="pcard-index">09</span> Client · Plants &amp; crafts</p>
+                            <h3 class="pcard-title">Flora Bloom &amp; Craft Store</h3>
+                            <p class="pcard-desc">Responsive storefront and admin portal for a family-owned business selling Anthurium plants and handmade accessories in Sri Lanka.</p>
+                            <ul class="pcard-tech" aria-label="Tech stack"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Firebase</li><li>Cloudinary</li></ul>
+                            <div class="pcard-actions">
+                                <a class="pcard-cta" href="Projects/project9.html" aria-label="View details: Flora Bloom &amp; Craft Store">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                <div class="pcard-links"><span class="pcard-private"><i class="fa-solid fa-lock" aria-hidden="true"></i> Private client project</span></div>
+                            </div>
+                        </article>
                     </li>
                 </ul>
 
@@ -443,47 +486,93 @@
                     <h2 class="section-title">Education &amp; <span class="accent">certifications</span></h2>
                 </div>
 
-                <div class="edu-grid">
-                    <div class="edu-col">
-                        <h3 class="col-title"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Education</h3>
-                        <article class="card edu-card reveal">
-                            <span class="date mono">2021 – 2025</span>
-                            <h4>University of Sri Jayewardenepura</h4>
-                            <p>BSc (Hons) in Computer Science, Second Class (Lower Division)</p>
-                        </article>
-                        <article class="card edu-card reveal">
-                            <span class="date mono">2019</span>
-                            <h4>Gothami Balika Vidyalaya, Colombo 10</h4>
-                            <p>G.C.E. Advanced Level, Physical Science stream (ABC)</p>
-                        </article>
-                    </div>
-
-                    <div class="edu-col">
-                        <h3 class="col-title"><i class="fa-solid fa-certificate" aria-hidden="true"></i> Certifications</h3>
-                        <ul class="cert-grid">
-                            <li class="card cert-card reveal">
-                                <i class="fa-brands fa-hackerrank" aria-hidden="true"></i>
-                                <div><h4>SQL (Intermediate)</h4><p><a class="inline-link" href="https://www.hackerrank.com/dahamisathsaran1" target="_blank" rel="noopener">HackerRank</a></p></div>
-                            </li>
-                            <li class="card cert-card reveal">
-                                <i class="fa-brands fa-free-code-camp" aria-hidden="true"></i>
-                                <div><h4>Foundational C# with Microsoft</h4><p>freeCodeCamp</p></div>
-                            </li>
-                            <li class="card cert-card reveal">
-                                <i class="fa-solid fa-database" aria-hidden="true"></i>
-                                <div><h4>Database and SQL for Data Science</h4><p>Coursera</p></div>
-                            </li>
-                            <li class="card cert-card reveal">
-                                <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
-                                <div><h4>Exploratory Data Analysis for Machine Learning</h4><p>IBM · Coursera · with Honors</p></div>
-                            </li>
-                            <li class="card cert-card reveal">
-                                <i class="fa-brands fa-microsoft" aria-hidden="true"></i>
-                                <div><h4>Microsoft Azure Fundamentals</h4><p>Microsoft</p></div>
-                            </li>
-                        </ul>
-                    </div>
+                <div class="group-head reveal">
+                    <h3 class="group-title"><span class="group-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span> Academic background</h3>
+                    <span class="group-count mono">2 qualifications</span>
                 </div>
+                <ol class="edu-timeline">
+                    <li class="edu-item reveal">
+                        <article class="edu-card">
+                            <div class="edu-top">
+                                <span class="edu-icon" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
+                                <span class="edu-period mono">2021 – 2025</span>
+                            </div>
+                            <p class="edu-kind mono">Undergraduate degree</p>
+                            <h4 class="edu-qual">Bachelor of Science Honours in Computer Science</h4>
+                            <p class="edu-detail">Second Class (Lower Division)</p>
+                            <p class="edu-inst"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> University of Sri Jayewardenepura</p>
+                        </article>
+                    </li>
+                    <li class="edu-item reveal">
+                        <article class="edu-card">
+                            <div class="edu-top">
+                                <span class="edu-icon" aria-hidden="true"><i class="fa-solid fa-school"></i></span>
+                                <span class="edu-period mono">2019</span>
+                            </div>
+                            <p class="edu-kind mono">Secondary education</p>
+                            <h4 class="edu-qual">G.C.E. Advanced Level</h4>
+                            <p class="edu-detail">Physical Science Stream · ABC</p>
+                            <p class="edu-inst"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Gothami Balika Vidyalaya, Colombo 10</p>
+                        </article>
+                    </li>
+                </ol>
+
+                <div class="group-head group-head-certs reveal">
+                    <h3 class="group-title"><span class="group-icon" aria-hidden="true"><i class="fa-solid fa-certificate"></i></span> Licenses &amp; certifications</h3>
+                    <span class="group-count mono">5 credentials</span>
+                </div>
+                <ul class="cert-grid">
+                    <li class="cert-item reveal">
+                        <article class="cert-card">
+                            <span class="cert-logo" aria-hidden="true"><i class="fa-brands fa-hackerrank"></i></span>
+                            <div class="cert-body">
+                                <h4 class="cert-title">SQL (Intermediate)</h4>
+                                <p class="cert-issuer"><a class="inline-link" href="https://www.hackerrank.com/dahamisathsaran1" target="_blank" rel="noopener noreferrer">HackerRank</a></p>
+                                <p class="cert-meta mono">Skill certificate</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="cert-item reveal">
+                        <article class="cert-card">
+                            <span class="cert-logo" aria-hidden="true"><i class="fa-brands fa-free-code-camp"></i></span>
+                            <div class="cert-body">
+                                <h4 class="cert-title">Foundational C# with Microsoft</h4>
+                                <p class="cert-issuer">freeCodeCamp</p>
+                                <p class="cert-meta mono">Developer certification</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="cert-item reveal">
+                        <article class="cert-card">
+                            <span class="cert-logo" aria-hidden="true"><i class="fa-solid fa-database"></i></span>
+                            <div class="cert-body">
+                                <h4 class="cert-title">Database and SQL for Data Science</h4>
+                                <p class="cert-issuer">Coursera</p>
+                                <p class="cert-meta mono">Course certificate</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="cert-item reveal">
+                        <article class="cert-card">
+                            <span class="cert-logo" aria-hidden="true"><i class="fa-solid fa-chart-column"></i></span>
+                            <div class="cert-body">
+                                <h4 class="cert-title">Exploratory Data Analysis for Machine Learning</h4>
+                                <p class="cert-issuer">IBM · Coursera</p>
+                                <p class="cert-meta mono">With Honors</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="cert-item reveal">
+                        <article class="cert-card">
+                            <span class="cert-logo" aria-hidden="true"><i class="fa-brands fa-microsoft"></i></span>
+                            <div class="cert-body">
+                                <h4 class="cert-title">Microsoft Azure Fundamentals</h4>
+                                <p class="cert-issuer">Microsoft</p>
+                                <p class="cert-meta mono">Cloud fundamentals</p>
+                            </div>
+                        </article>
+                    </li>
+                </ul>
             </div>
         </section>
 
@@ -605,6 +694,6 @@
         <span class="toast-text"></span>
     </div>
 
-    <script src="script.js?v=20261220-5"></script>
+    <script src="script.js?v=20261221-1"></script>
 </body>
 </html>

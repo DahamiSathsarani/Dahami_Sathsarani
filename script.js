@@ -283,7 +283,7 @@
         if (!finePointer.matches || prefersReducedMotion) return;
 
         root.classList.add('spotlight-on');
-        const SELECTOR = '.project-link, .repo-link, .skill-card, .timeline .card';
+        const SELECTOR = '.pcard, .repo-link, .skill-card, .timeline .card, .edu-card, .cert-card';
         let frame = 0;
         let lastEvent = null;
 
@@ -336,6 +336,7 @@
     function initProjectFilters() {
         const buttons = document.querySelectorAll('.filter-btn');
         const cards = document.querySelectorAll('.project-card');
+        const status = document.getElementById('project-status');
         if (!buttons.length || !cards.length) return;
 
         buttons.forEach((btn) => {
@@ -354,6 +355,11 @@
                     card.hidden = !show;
                     if (show) card.classList.add('is-visible');
                 });
+
+                if (status) {
+                    const shown = Array.from(cards).filter((card) => !card.hidden).length;
+                    status.textContent = `Showing ${shown} project${shown === 1 ? '' : 's'}`;
+                }
             });
         });
     }
