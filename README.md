@@ -14,7 +14,7 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
   - It stays in sync across open tabs.
   - All themes meet WCAG AA contrast.
 - **Zero-config contact section:**
-  - Contact cards for email, phone, location, LinkedIn and GitHub.
+  - A portrait card with the email address and copy button laid over it, above quick tiles for email, phone, location, LinkedIn and GitHub. The message form sits alongside, and everything stacks on small screens.
   - A **one-click Copy Email** button with toast feedback. It uses the Clipboard API, with a fallback for older or restricted browsers.
   - A validated message form that opens the visitor's email app through an encoded `mailto:` link, with the subject and body pre-filled from their name, email and message.
   - No backend, API keys or third-party email service.
@@ -41,7 +41,7 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
   - Cards and badges cascade in as each row scrolls into view, plus light-sweep, arrow and underline hover effects on buttons and links.
   - A thin reading-progress bar at the top of every page and a floating back-to-top button.
   - A sliding nav pill that follows the section in view.
-  - A cursor-following spotlight glow on project, GitHub, skill, experience, education and certification cards (mouse only, off on touch devices).
+  - A cursor-following spotlight glow on project, GitHub, skill, experience, education, certification and contact cards (mouse only, off on touch devices).
   - A print stylesheet, so printing or "Save as PDF" gives a clean, light, CV-like page with the link URLs written out.
 - **Responsive, accessible UI:** tested at 320px, 375px, 768px, 1200px and 1440px+.
   - Mobile navigation drawer and scroll-spy navigation.
@@ -71,8 +71,9 @@ There is no `package.json`, bundler or build step. Fonts and icons are the only 
 │   ├── project.css               # Styles for the project detail pages
 │   └── project1.html … project9.html
 ├── Images/
-│   ├── profile-hero.jpg          # Hero portrait
-│   ├── profile-about.jpg         # About section photo
+│   ├── profile-hero.jpg          # Hero portrait (square, shown in a circle)
+│   ├── profile-about.jpg         # About section photo (4:5)
+│   ├── profile-contact.jpg       # Contact section portrait card
 │   ├── og-image.jpg              # Social sharing preview (1200×630)
 │   └── favicon.svg
 ├── CV/
@@ -95,7 +96,8 @@ All paths are relative, so the site works the same locally and under `/Dahami_Sa
 - **Project detail pages:** `Projects/project1.html` to `project9.html` share one template. Keep their structure identical when editing, and keep each page's previous/next links in a loop (9 → 1).
 - **Themes:** each theme is a `[data-theme="…"]` block at the top of `style.css`. To add one, add a block there, an entry in the `THEMES` list in `script.js`, and its id in the small inline `<head>` script on every page.
 - **More on GitHub:** new public repos appear automatically. To give a repo a nicer title or description, or a live-site link, add it to `REPO_META` in `script.js`. To hide one, add its name to `REPO_EXCLUDE`. `REPO_FALLBACK` is the offline snapshot.
-- **Contact details:** the email address appears in the contact cards and the `data-copy` attribute in `index.html`, and in the `TO` constant in `script.js`.
+- **Contact details:** the email address appears in the portrait card, the email tile, the freelance button, the hero links and the `data-copy` attribute in `index.html`, and in the `TO` constant in `script.js`.
+- **Photos:** replace the files in `Images/` at the same proportions, then bump the `?v=` on the photo links in `index.html`. Full-size originals belong in `_originals/`, which is git-ignored.
 - **Cache busting:** CSS and JS are linked with a `?v=YYYYMMDD` query. Bump it in `index.html` and the project pages after changing `style.css`, `script.js` or `project.css`, so returning visitors get the new files right away.
 
 ## Deployment

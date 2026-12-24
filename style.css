@@ -2058,122 +2058,210 @@ h1, h2, h3, h4 {
 }
 
 /* ---------- Contact ---------- */
-.contact-grid {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: clamp(2rem, 5vw, 3.5rem);
-    align-items: start;
-}
-
-.contact-info .section-title {
-    margin-bottom: 1rem;
-}
-
-.contact-lead {
-    max-width: 480px;
-    color: var(--muted);
+.contact-head {
     margin-bottom: 2rem;
 }
 
-.contact-cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.9rem;
+.contact-head .section-sub {
+    text-wrap: balance;
 }
 
-.contact-card {
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 1.75rem;
+}
+
+.contact-aside {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 0.9rem;
     min-width: 0;
-    padding: 1rem 1.1rem;
-    transition: border-color 0.25s ease, transform 0.3s var(--ease);
 }
 
-.contact-card:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-3px);
+/* Portrait card with the email address laid over it */
+.contact-photo-wrap {
+    container-type: inline-size;
 }
 
-.contact-card-email {
-    grid-column: 1 / -1;
-    padding: 1.15rem 1.25rem;
-    background:
-        linear-gradient(120deg, var(--accent-soft), transparent 60%),
-        var(--surface);
+.contact-photo {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+    border-radius: 22px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    box-shadow: var(--shadow);
+    transition: transform 0.4s var(--ease), border-color 0.25s ease, box-shadow 0.4s var(--ease);
 }
 
-.contact-icon {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    color: var(--accent);
-    background: var(--accent-soft);
+.contact-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.8s var(--ease);
 }
 
-.contact-text {
+.contact-photo:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border-strong));
+    box-shadow:
+        0 22px 50px -22px color-mix(in srgb, var(--accent) 60%, transparent),
+        var(--shadow-lg);
+}
+
+.contact-photo:hover img {
+    transform: scale(1.035);
+}
+
+.email-bar {
+    position: absolute;
+    inset: auto 14px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0.75rem 0.75rem 1rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-strong);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.email-text {
     display: flex;
     flex-direction: column;
     min-width: 0;
 }
 
-.contact-text .label {
-    font-size: 0.75rem;
+.email-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--muted);
 }
 
-.contact-text a,
-.contact-text .value {
-    font-weight: 600;
+.email-text a {
     font-size: 0.95rem;
+    font-weight: 600;
     color: var(--text-strong);
     overflow-wrap: anywhere;
     transition: color 0.2s ease;
 }
 
-.contact-text a:hover {
+.email-text a:hover {
     color: var(--accent);
 }
 
 .copy-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
     flex-shrink: 0;
-    margin-left: auto;
-    padding: 0.5rem 0.9rem;
-    border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    background: var(--bg);
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--text-strong);
-    cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease);
+    justify-content: center;
+    min-width: 8.6rem;
 }
 
-.copy-btn:hover {
-    border-color: var(--accent);
+@container (max-width: 460px) {
+    .contact-photo {
+        aspect-ratio: 1;
+    }
+
+    .email-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.6rem;
+        inset: auto 10px 10px;
+        padding: 0.75rem;
+    }
+
+    .email-text a {
+        font-size: clamp(0.7rem, 4.3cqi, 0.95rem);
+    }
+}
+
+/* Three tiles on the first row, two wider ones on the second */
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.quick-grid li {
+    display: flex;
+    grid-column: span 2;
+}
+
+.quick-grid li:nth-child(n + 4) {
+    grid-column: span 3;
+}
+
+.quick-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    padding: 1rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: transform 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.35s var(--ease);
+}
+
+.quick-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 0.75rem;
+    border-radius: 12px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    transition: transform 0.4s var(--ease);
+}
+
+.quick-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-strong);
+}
+
+.quick-value {
+    font-size: 0.82rem;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    transition: color 0.2s ease;
+}
+
+.quick-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-lg);
+}
+
+.quick-card:hover .quick-icon {
+    transform: rotate(-6deg) scale(1.06);
+}
+
+a.quick-card:hover .quick-value {
     color: var(--accent);
 }
 
-.copy-btn:active {
-    transform: scale(0.96);
-}
-
-.copy-btn.is-copied {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--on-accent);
-}
-
+/* The message box grows so the form matches the column beside it */
 .contact-form {
     display: grid;
+    grid-template-rows: auto auto auto 1fr auto auto;
     gap: 1.1rem;
-    padding: clamp(1.5rem, 4vw, 2.25rem);
+    padding: clamp(1.4rem, 4vw, 2rem);
+    border-radius: 22px;
+    background:
+        linear-gradient(150deg, color-mix(in srgb, var(--accent) 6%, transparent), transparent 55%),
+        var(--surface);
+}
+
+.field-message {
+    grid-template-rows: auto 1fr auto;
 }
 
 .form-head h3 {
@@ -2342,7 +2430,8 @@ h1, h2, h3, h4 {
 .skill-card,
 .timeline .card,
 .edu-card,
-.cert-card {
+.cert-card,
+.quick-card {
     position: relative;
     isolation: isolate;
 }
@@ -2352,7 +2441,8 @@ h1, h2, h3, h4 {
 .skill-card::before,
 .timeline .card::before,
 .edu-card::before,
-.cert-card::before {
+.cert-card::before,
+.quick-card::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -2370,7 +2460,8 @@ h1, h2, h3, h4 {
 .spotlight-on .skill-card:hover::before,
 .spotlight-on .timeline .card:hover::before,
 .spotlight-on .edu-card:hover::before,
-.spotlight-on .cert-card:hover::before {
+.spotlight-on .cert-card:hover::before,
+.spotlight-on .quick-card:hover::before {
     opacity: 1;
 }
 
@@ -2380,7 +2471,8 @@ h1, h2, h3, h4 {
 .spotlight-on .skill-card:hover,
 .spotlight-on .timeline .card:hover,
 .spotlight-on .edu-card:hover,
-.spotlight-on .cert-card:hover {
+.spotlight-on .cert-card:hover,
+.spotlight-on .quick-card:hover {
     border-color: transparent;
     background-clip: padding-box;
     box-shadow:
@@ -2397,7 +2489,7 @@ h1, h2, h3, h4 {
     gap: 1.25rem 1.75rem;
     margin-bottom: clamp(2.5rem, 6vw, 4rem);
     padding: clamp(1.4rem, 3vw, 2rem);
-    border-radius: calc(var(--radius) + 4px);
+    border-radius: 22px;
     border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
     background:
         radial-gradient(90% 160% at 0% 0%, var(--accent-soft), transparent 60%),
@@ -2692,8 +2784,7 @@ h1, h2, h3, h4 {
     .skills-grid,
     .cert-grid,
     .repo-grid,
-    .edu-timeline,
-    .contact-cards {
+    .edu-timeline {
         grid-template-columns: 1fr;
     }
 
@@ -2755,25 +2846,22 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 520px) {
-    /* Email card: icon + Copy on the first row, full-width address below */
-    .contact-card-email {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        align-items: center;
-        row-gap: 0.75rem;
+    .contact-photo {
+        aspect-ratio: 4 / 5;
     }
 
-    .contact-card-email .contact-text {
+    .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .quick-grid li,
+    .quick-grid li:nth-child(n + 4) {
+        grid-column: auto;
+    }
+
+    .quick-grid li:last-child {
         grid-column: 1 / -1;
-        grid-row: 2;
-    }
-
-    .contact-card-email .copy-btn {
-        justify-self: end;
-    }
-
-    .contact-card-email .contact-text a {
-        font-size: clamp(0.82rem, 4.2vw, 0.95rem);
     }
 }
 
@@ -2870,6 +2958,7 @@ h1, h2, h3, h4 {
     .contact-form,
     .freelance-actions,
     .freelance-card::after,
+    .contact-photo img,
     .copy-btn,
     .footer .back-top,
     .pager,
@@ -2961,6 +3050,7 @@ h1, h2, h3, h4 {
     .pcard,
     .edu-card,
     .cert-card,
+    .quick-card,
     .repo-link,
     .timeline-item,
     .stats li,
@@ -2980,12 +3070,27 @@ h1, h2, h3, h4 {
         break-after: avoid;
     }
 
+    .contact-photo {
+        aspect-ratio: auto;
+        background: #fff;
+    }
+
+    .email-bar {
+        position: static;
+        border: 0;
+    }
+
     /* Show where contact links point */
-    .contact-text a[href^="http"]::after,
     .socials a[href^="http"]::after {
         content: " (" attr(href) ")";
         font-weight: 400;
         font-size: 0.85em;
+        color: var(--muted);
+    }
+
+    a.quick-card[href^="http"]::after {
+        content: attr(href);
+        font-size: 0.75em;
         color: var(--muted);
     }
 
