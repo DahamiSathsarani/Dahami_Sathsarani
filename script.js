@@ -283,7 +283,7 @@
         if (!finePointer.matches || prefersReducedMotion) return;
 
         root.classList.add('spotlight-on');
-        const SELECTOR = '.pcard, .repo-link, .skill-card, .timeline .card, .edu-card, .cert-card';
+        const SELECTOR = '.pcard, .repo-link, .skill-card, .timeline .card, .edu-card, .cert-card, .quick-card';
         let frame = 0;
         let lastEvent = null;
 
@@ -422,6 +422,7 @@
         document.querySelectorAll('.copy-btn[data-copy]').forEach((btn) => {
             const label = btn.querySelector('span');
             const icon = btn.querySelector('i');
+            const labelText = label ? label.textContent : '';
             btn.addEventListener('click', () => {
                 copyText(btn.dataset.copy)
                     .then(() => {
@@ -431,7 +432,7 @@
                         showToast('Email address copied to clipboard');
                         setTimeout(() => {
                             btn.classList.remove('is-copied');
-                            if (label) label.textContent = 'Copy';
+                            if (label) label.textContent = labelText;
                             if (icon) icon.className = 'fa-regular fa-copy';
                         }, 2000);
                     })

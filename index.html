@@ -38,7 +38,7 @@
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <link rel="stylesheet" href="style.css?v=20261221-1">
+    <link rel="stylesheet" href="style.css?v=20261224-1">
 </head>
 <body>
 
@@ -121,7 +121,7 @@
 
                 <div class="hero-visual">
                     <div class="portrait">
-                        <img src="Images/profile-hero.jpg?v=20261220-7" alt="Portrait of Dahami Sathsarani smiling" width="720" height="720" fetchpriority="high">
+                        <img src="Images/profile-hero.jpg?v=20261224-1" alt="Dahami Sathsarani smiling, with long dark hair and a pink top" width="720" height="720" fetchpriority="high">
                     </div>
                     <div class="floating-chip chip-1"><i class="fa-brands fa-laravel" aria-hidden="true"></i> Laravel</div>
                     <div class="floating-chip chip-2"><i class="fa-brands fa-react" aria-hidden="true"></i> React</div>
@@ -135,7 +135,7 @@
         <section class="section" id="about">
             <div class="container about-grid">
                 <div class="about-photo reveal">
-                    <img src="Images/profile-about.jpg?v=20261220-7" alt="Dahami Sathsarani at work, wearing a Laugfs Gas staff lanyard" width="720" height="900" loading="lazy">
+                    <img src="Images/profile-about.jpg?v=20261224-1" alt="Dahami Sathsarani standing in an office lounge with hands clasped, smiling" width="720" height="900" loading="lazy">
                 </div>
                 <div class="about-text reveal">
                     <p class="eyebrow">About me</p>
@@ -597,52 +597,66 @@
                 </aside>
             </div>
 
+            <div class="container">
+                <div class="section-head contact-head reveal">
+                    <p class="eyebrow">Contact</p>
+                    <h2 class="section-title">Get in <span class="accent">touch</span></h2>
+                    <p class="section-sub">Have a role, project or question? Reach out directly or send a message. I'll get back to you.</p>
+                </div>
+            </div>
+
             <div class="container contact-grid">
-                <div class="contact-info">
-                    <div class="reveal">
-                        <p class="eyebrow">Contact</p>
-                        <h2 class="section-title">Get in <span class="accent">touch</span></h2>
-                        <p class="contact-lead">Have a role, project or question? Reach out directly or send a message. I'll get back to you.</p>
+                <div class="contact-aside">
+                    <div class="contact-photo-wrap reveal">
+                        <div class="contact-photo">
+                            <img src="Images/profile-contact.jpg?v=20261224-1" alt="Dahami Sathsarani in the office, smiling at the camera" width="860" height="1075" loading="lazy">
+                            <div class="email-bar">
+                                <div class="email-text">
+                                    <span class="email-label mono">Email me at</span>
+                                    <a href="mailto:dahamisathsarani99@gmail.com" id="email-address">dahamisathsarani99@gmail.com</a>
+                                </div>
+                                <button type="button" class="btn btn-primary btn-sm copy-btn" id="copy-email" data-copy="dahamisathsarani99@gmail.com" aria-label="Copy email address">
+                                    <i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copy email</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
-                    <ul class="contact-cards">
-                        <li class="card contact-card contact-card-email reveal">
-                            <span class="contact-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
-                            <div class="contact-text">
-                                <span class="label">Email</span>
-                                <a href="mailto:dahamisathsarani99@gmail.com" id="email-address">dahamisathsarani99@gmail.com</a>
-                            </div>
-                            <button type="button" class="copy-btn" id="copy-email" data-copy="dahamisathsarani99@gmail.com" aria-label="Copy email address">
-                                <i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span>
-                            </button>
+                    <ul class="quick-grid">
+                        <li class="reveal">
+                            <a class="quick-card" href="mailto:dahamisathsarani99@gmail.com">
+                                <span class="quick-icon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span>
+                                <span class="quick-label">Email</span>
+                                <span class="quick-value">Open mail app</span>
+                            </a>
                         </li>
-                        <li class="card contact-card reveal">
-                            <span class="contact-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
-                            <div class="contact-text">
-                                <span class="label">Phone</span>
-                                <a href="tel:+94768400936">+94 768400936</a>
-                            </div>
+                        <li class="reveal">
+                            <a class="quick-card" href="tel:+94768400936">
+                                <span class="quick-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+                                <span class="quick-label">Phone</span>
+                                <span class="quick-value">+94 768400936</span>
+                            </a>
                         </li>
-                        <li class="card contact-card reveal">
-                            <span class="contact-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
-                            <div class="contact-text">
-                                <span class="label">Location</span>
-                                <span class="value">Nugegoda, Sri Lanka</span>
+                        <li class="reveal">
+                            <div class="quick-card">
+                                <span class="quick-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                                <span class="quick-label">Location</span>
+                                <span class="quick-value">Nugegoda, Sri Lanka</span>
                             </div>
                         </li>
-                        <li class="card contact-card reveal">
-                            <span class="contact-icon"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span>
-                            <div class="contact-text">
-                                <span class="label">LinkedIn</span>
-                                <a href="https://www.linkedin.com/in/dahami-sathsarani-721587259/" target="_blank" rel="noopener">View profile</a>
-                            </div>
+                        <li class="reveal">
+                            <a class="quick-card" href="https://www.linkedin.com/in/dahami-sathsarani-721587259/" target="_blank" rel="noopener">
+                                <span class="quick-icon" aria-hidden="true"><i class="fa-brands fa-linkedin-in"></i></span>
+                                <span class="quick-label">LinkedIn</span>
+                                <span class="quick-value">View profile</span>
+                            </a>
                         </li>
-                        <li class="card contact-card reveal">
-                            <span class="contact-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
-                            <div class="contact-text">
-                                <span class="label">GitHub</span>
-                                <a href="https://github.com/DahamiSathsarani" target="_blank" rel="noopener">@DahamiSathsarani</a>
-                            </div>
+                        <li class="reveal">
+                            <a class="quick-card" href="https://github.com/DahamiSathsarani" target="_blank" rel="noopener">
+                                <span class="quick-icon" aria-hidden="true"><i class="fa-brands fa-github"></i></span>
+                                <span class="quick-label">GitHub</span>
+                                <span class="quick-value">@DahamiSathsarani</span>
+                            </a>
                         </li>
                     </ul>
                 </div>
@@ -662,7 +676,7 @@
                         <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
                         <small class="error" data-for="email"></small>
                     </div>
-                    <div class="field">
+                    <div class="field field-message">
                         <label for="message">Message</label>
                         <textarea id="message" name="message" rows="5" placeholder="How can I help?" required></textarea>
                         <small class="error" data-for="message"></small>
@@ -670,7 +684,7 @@
                     <button type="submit" class="btn btn-primary btn-block" id="send-btn">
                         <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span>Open in email app</span>
                     </button>
-                    <p class="form-note">No email app? Use <strong>Copy</strong> on the email card instead.</p>
+                    <p class="form-note">No email app? Use <strong>Copy email</strong> instead and write to me directly.</p>
                 </form>
             </div>
         </section>
@@ -694,6 +708,6 @@
         <span class="toast-text"></span>
     </div>
 
-    <script src="script.js?v=20261221-1"></script>
+    <script src="script.js?v=20261224-1"></script>
 </body>
 </html>
