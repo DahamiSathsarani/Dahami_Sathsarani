@@ -1,6 +1,6 @@
 # Dahami Sathsarani · Portfolio
 
-The personal portfolio website of **Dahami Sathsarani**, Associate Software Engineer at Laugfs Gas PLC with over 2 years of experience building enterprise web applications with Laravel, PHP, React, Vue.js, Next.js, Flutter and SQL.
+The personal portfolio website of **Dahami Sathsarani**, Associate Software Engineer at Laugfs Holdings with over 2 years of experience building enterprise web applications with Laravel, PHP, React, Vue.js, Next.js, Flutter and SQL.
 
 **Live site:** https://dahamisathsarani.github.io/Dahami_Sathsarani/
 
@@ -36,7 +36,7 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
   7. Personal Portfolio Website
   8. Arana Products: Ceylon Cinnamon & Spices Store (client project, private repository)
   9. Flora Bloom & Craft Store (client project, private repository)
-- **Full CV content:** professional summary, experience timeline (Laugfs Gas PLC, Enigma Solutions), skills, education (academic cards on a timeline) and five certifications. A downloadable CV is included.
+- **Full CV content:** professional summary, experience timeline (Laugfs Holdings, Enigma Solutions), skills, education (academic cards on a timeline) and five certifications. A downloadable CV is included.
 - **Freelance callout:** an "Available for freelance & custom projects" card at the top of the contact section, with buttons that jump to the message form (focusing the first field) or open a pre-addressed email.
 - **Polished visuals and micro-interactions:**
   - An animated aurora background (soft drifting gradient blobs and fine film grain) on the hero and project page headers. It adapts to every theme and animates only `transform`.
