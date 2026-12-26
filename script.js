@@ -334,7 +334,7 @@
     // Project filters
     // -----------------------------
     function initProjectFilters() {
-        const buttons = document.querySelectorAll('.filter-btn');
+        const buttons = document.querySelectorAll('.filter-btn[data-filter]');
         const cards = document.querySelectorAll('.project-card');
         const status = document.getElementById('project-status');
         if (!buttons.length || !cards.length) return;
@@ -536,6 +536,7 @@
         'support-ticket-system': { title: 'Support Ticket System', desc: 'Support ticket system with a Next.js and React frontend and a Go backend.' },
         'wallet_app': { title: 'Wallet App', lang: 'Laravel', desc: 'Wallet application with separate backend and frontend, built with Laravel and JavaScript.' },
         'front-end-dev-project': { title: 'Front-end Dev Project', desc: 'Front-end web page built with HTML, CSS and JavaScript.' },
+        'gift-card-app': { title: 'Gift Card App', lang: 'Flutter', desc: 'Mobile app for creating, sending and redeeming digital gift cards with QR codes. Source code not published yet.' },
         'pettrace': { title: 'PetTrace', desc: 'Lost pet finding web app built with PHP and CodeIgniter.' },
         'ibm_tools_for_datascience': { title: 'IBM Tools for Data Science', desc: 'Data Science Ecosystem notebook from the IBM Tools for Data Science course.' },
         'restaurant_management_system': { title: 'Restaurant Management System', desc: 'Console application using C language with file handling.' },
@@ -543,14 +544,15 @@
 
     // Snapshot shown instantly and used if the API is unavailable
     const REPO_FALLBACK = [
-        { name: 'product-management-app', language: 'Blade', pushed_at: '2026-01-11' },
-        { name: 'wallet_app', language: 'Blade', pushed_at: '2025-07-31' },
-        { name: 'support-ticket-system', language: 'TypeScript', pushed_at: '2025-07-14' },
-        { name: 'GBL-Website-Revamp', language: 'JavaScript', pushed_at: '2024-11-23' },
-        { name: 'Front-end-Dev-Project', language: 'HTML', pushed_at: '2024-04-07' },
-        { name: 'PetTrace', language: 'PHP', pushed_at: '2024-01-31' },
-        { name: 'IBM_Tools_for_DataScience', language: 'Jupyter Notebook', pushed_at: '2023-07-28' },
-        { name: 'Restaurant_Management_System', language: 'C', pushed_at: '2023-05-15' },
+        { name: 'Product-Management-App', language: 'Blade', pushed_at: '2026-12-26T11:31:18Z' },
+        { name: 'Front-end-Dev-Project', language: 'HTML', pushed_at: '2026-12-26T11:26:37Z' },
+        { name: 'GBL-Website-Revamp', language: 'JavaScript', pushed_at: '2026-12-26T11:26:37Z' },
+        { name: 'Gift-Card-App', language: null, pushed_at: '2026-12-26T11:26:36Z' },
+        { name: 'PetTrace', language: 'PHP', pushed_at: '2026-12-26T11:26:36Z' },
+        { name: 'Restaurant_Management_System', language: 'C', pushed_at: '2026-12-26T11:26:36Z' },
+        { name: 'Support-Ticket-System', language: 'TypeScript', pushed_at: '2026-12-26T11:26:36Z' },
+        { name: 'IBM_Tools_for_DataScience', language: 'Jupyter Notebook', pushed_at: '2026-12-26T11:26:35Z' },
+        { name: 'Wallet_App', language: 'Blade', pushed_at: '2026-12-26T11:26:35Z' },
     ].map((r) => ({ ...r, html_url: `https://github.com/${GITHUB_USER}/${r.name}`, description: null, homepage: null, stargazers_count: 0 }));
 
     const LANG_COLORS = {
@@ -576,9 +578,15 @@
         return node;
     }
 
+    // The language shown on a card, also used by the filter chips
+    function repoLang(repo) {
+        const meta = REPO_META[repo.name.toLowerCase()] || {};
+        return meta.lang || repo.language || '';
+    }
+
     function repoCard(repo, index) {
         const meta = REPO_META[repo.name.toLowerCase()] || {};
-        const lang = meta.lang || repo.language;
+        const lang = repoLang(repo);
         const live = meta.live || repo.homepage;
 
         const li = el('li', 'repo-card');
@@ -637,7 +645,11 @@
         if (!grid) return;
         const status = document.getElementById('repo-status');
         const toggle = document.getElementById('repo-toggle');
+        const filters = document.getElementById('repo-filters');
+        const count = document.getElementById('repo-count');
+        const OTHER = 'Other';
         let expanded = false;
+        let activeLang = 'all';
 
         function setStatus(state, text) {
             if (!status) return;
@@ -652,27 +664,85 @@
 
             grid.replaceChildren(...list.map((repo, i) => {
                 const card = repoCard(repo, i);
-                if (i >= REPO_VISIBLE && !expanded) card.hidden = true;
+                card.dataset.lang = repoLang(repo) || OTHER;
                 return card;
             }));
+            renderFilters();
+            applyFilter();
+        }
 
+        // One chip per language in the current list, most used first
+        function renderFilters() {
+            if (!filters) return;
+            const cards = Array.from(grid.children);
+            const totals = new Map();
+            cards.forEach(({ dataset }) => totals.set(dataset.lang, (totals.get(dataset.lang) || 0) + 1));
+            if (!totals.has(activeLang)) activeLang = 'all';
+
+            const langs = Array.from(totals).sort(([a, x], [b, y]) => (a === OTHER) - (b === OTHER) || y - x || a.localeCompare(b));
+            filters.replaceChildren(...[['all', cards.length], ...langs].map(([lang, total]) => {
+                const btn = el('button', 'filter-btn');
+                btn.type = 'button';
+                btn.dataset.lang = lang;
+                if (LANG_COLORS[lang]) {
+                    const dot = el('span', 'lang-dot');
+                    dot.style.setProperty('--lang', LANG_COLORS[lang]);
+                    btn.append(dot);
+                }
+                btn.append(lang === 'all' ? 'All' : lang, ' ', el('span', 'filter-count mono', String(total)));
+                return btn;
+            }));
+        }
+
+        // Show the cards for the active language, up to REPO_VISIBLE until expanded
+        function applyFilter() {
+            const cards = Array.from(grid.children);
+            const matches = cards.filter((card) => activeLang === 'all' || card.dataset.lang === activeLang);
+            const extra = matches.length - REPO_VISIBLE;
+
+            cards.forEach((card) => { card.hidden = true; });
+            matches.forEach((card, i) => {
+                card.hidden = i >= REPO_VISIBLE && !expanded;
+                card.style.setProperty('--i', String(i % REPO_VISIBLE));
+            });
+
+            if (filters) {
+                filters.querySelectorAll('.filter-btn').forEach((btn) => {
+                    const active = btn.dataset.lang === activeLang;
+                    btn.classList.toggle('is-active', active);
+                    btn.setAttribute('aria-pressed', String(active));
+                });
+            }
             if (toggle) {
-                const extra = list.length - REPO_VISIBLE;
                 toggle.hidden = extra <= 0;
+                toggle.setAttribute('aria-expanded', String(expanded));
+                toggle.classList.toggle('is-open', expanded);
                 toggle.querySelector('span').textContent = expanded ? 'Show less' : `Show ${extra} more`;
             }
+            return matches;
+        }
+
+        function announce(matches) {
+            if (!count) return;
+            const shown = matches.filter((card) => !card.hidden).length;
+            const kind = activeLang === 'all' ? '' : `${activeLang} `;
+            count.textContent = `Showing ${shown} of ${matches.length} ${kind}repositor${matches.length === 1 ? 'y' : 'ies'}`;
+        }
+
+        if (filters) {
+            filters.addEventListener('click', (event) => {
+                const btn = event.target.closest('.filter-btn');
+                if (!btn) return;
+                activeLang = btn.dataset.lang;
+                expanded = false;
+                announce(applyFilter());
+            });
         }
 
         if (toggle) {
             toggle.addEventListener('click', () => {
                 expanded = !expanded;
-                toggle.setAttribute('aria-expanded', String(expanded));
-                toggle.classList.toggle('is-open', expanded);
-                Array.from(grid.children).forEach((card, i) => {
-                    if (i >= REPO_VISIBLE) card.hidden = !expanded;
-                });
-                const extra = grid.children.length - REPO_VISIBLE;
-                toggle.querySelector('span').textContent = expanded ? 'Show less' : `Show ${extra} more`;
+                announce(applyFilter());
             });
         }
 

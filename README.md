@@ -23,13 +23,14 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
   - It stays in sync across open tabs.
   - All themes meet WCAG AA contrast.
 - **Zero-config contact section:**
-  - A portrait card with the email address and copy button laid over it, above quick tiles for email, phone, location, LinkedIn and GitHub. The message form sits alongside, and everything stacks on small screens.
+  - A portrait card with the email address and copy button laid over it, above an even 2 × 2 grid of tiles for email, location, LinkedIn and GitHub. The message form sits alongside, and everything stacks on small screens.
   - A **one-click Copy Email** button with toast feedback. It uses the Clipboard API, with a fallback for older or restricted browsers.
   - A validated message form that opens the visitor's email app through an encoded `mailto:` link, with the subject and body pre-filled from their name, email and message.
   - No backend, API keys or third-party email service.
 - **"More on GitHub" auto-sync:** public repositories load live from the GitHub REST API.
   - Forks, archived repos and repos already featured are filtered out.
   - Each card shows the description, a language colour dot, the last update and links.
+  - **Language filter chips** with live counts are built from whichever languages the list contains, so new languages appear by themselves. They work with both the live data and the snapshot, and announce the result to screen readers.
   - Results are cached for 30 minutes, and a built-in snapshot shows instantly and covers offline use or API rate limits.
 - **Eleven featured projects** as image-free cards (category pills, tech stack, details link, and Live/Code links where the source is public; private client work is labelled as such), with a filter bar showing counts per category (Web, Mobile, UI/UX, Research, Collaborative) and a detail page for each:
   1. Sales Force Automation (SFA) System
@@ -105,10 +106,11 @@ All paths are relative, so the site works the same locally and under `/Dahami_Sa
 ## Editing content
 
 - **Text, experience, skills, featured projects:** edit `index.html`.
-- **Project detail pages:** `Projects/project1.html` to `project11.html` share one template. Keep their structure identical when editing, and keep each page's previous/next links in a loop (9 → 1).
+- **Project detail pages:** `Projects/project1.html` to `project11.html` share one template. Keep their structure identical when editing, and keep each page's previous/next links in a loop (11 → 1).
 - **Themes:** each theme is a `[data-theme="…"]` block at the top of `style.css`. To add one, add a block there, an entry in the `THEMES` list in `script.js`, and its id in the small inline `<head>` script on every page.
-- **More on GitHub:** new public repos appear automatically. To give a repo a nicer title or description, or a live-site link, add it to `REPO_META` in `script.js`. To hide one, add its name to `REPO_EXCLUDE`. `REPO_FALLBACK` is the offline snapshot.
+- **More on GitHub:** new public repos appear automatically. To give a repo a nicer title or description, or a live-site link, add it to `REPO_META` in `script.js`. To hide one, add its name to `REPO_EXCLUDE`. `REPO_FALLBACK` is the offline snapshot. The filter chips use the same language as the cards: `lang` in `REPO_META` if set, otherwise the one GitHub reports.
 - **Contact details:** the email address appears in the portrait card, the email tile, the freelance button, the hero links and the `data-copy` attribute in `index.html`, and in the `TO` constant in `script.js`.
+- **CV:** replace `CV/Dahami_Sathsarani_CV.pdf`, keeping the file name, then bump the `?v=` on the **Download CV** link in `index.html`.
 - **Photos:** replace the files in `Images/` at the same proportions, then bump the `?v=` on the photo links in `index.html`. Full-size originals belong in `_originals/`, which is git-ignored.
 - **Cache busting:** CSS and JS are linked with a `?v=YYYYMMDD` query. Bump it in `index.html` and the project pages after changing `style.css`, `script.js` or `project.css`, so returning visitors get the new files right away.
 
