@@ -31,7 +31,7 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
   - Forks, archived repos and repos already featured are filtered out.
   - Each card shows the description, a language colour dot, the last update and links.
   - Results are cached for 30 minutes, and a built-in snapshot shows instantly and covers offline use or API rate limits.
-- **Ten featured projects** as image-free cards (category pills, tech stack, details link, and Live/Code links where the source is public; private client work is labelled as such), with a filter bar showing counts per category (Web, Mobile, UI/UX, Research, Collaborative) and a detail page for each:
+- **Eleven featured projects** as image-free cards (category pills, tech stack, details link, and Live/Code links where the source is public; private client work is labelled as such), with a filter bar showing counts per category (Web, Mobile, UI/UX, Research, Collaborative) and a detail page for each:
   1. Sales Force Automation (SFA) System
   2. Task Management System
   3. Vehicle Service Center Management System (private repository)
@@ -42,6 +42,7 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
   8. Arana Products: Ceylon Cinnamon & Spices Store ([live site](https://aranaproducts-7485c.web.app/), private repository)
   9. Flora Bloom & Craft Store ([live site](https://florabloom-e7e78.web.app/), private repository)
   10. TripFund Pro: Budget Management System ([source code](https://github.com/PulasthiTharaka/Budget-Management-System), led by Pulasthi Tharaka)
+  11. TeaMate: Office Tea Counting System ([live site](https://tea-mate-1dac5.web.app/), led by Pulasthi Tharaka)
 - **Full CV content:** professional summary, experience timeline (Laugfs Holdings, Enigma Solutions), skills, education (academic cards on a timeline) and five certifications. A downloadable CV is included.
 - **Freelance callout:** an "Available for freelance & custom projects" card at the top of the contact section, with buttons that jump to the message form (focusing the first field) or open a pre-addressed email.
 - **Polished visuals and micro-interactions:**
@@ -79,7 +80,7 @@ There is no `package.json`, bundler or build step. Fonts and icons are the only 
 ├── script.js                     # Shared JS: themes, nav, reveal, filters, contact, GitHub sync
 ├── Projects/
 │   ├── project.css               # Styles for the project detail pages
-│   └── project1.html … project10.html
+│   └── project1.html … project11.html
 ├── Images/
 │   ├── profile-hero.jpg          # Hero portrait (square, shown in a circle)
 │   ├── profile-about.jpg         # About section photo (4:5)
@@ -104,7 +105,7 @@ All paths are relative, so the site works the same locally and under `/Dahami_Sa
 ## Editing content
 
 - **Text, experience, skills, featured projects:** edit `index.html`.
-- **Project detail pages:** `Projects/project1.html` to `project10.html` share one template. Keep their structure identical when editing, and keep each page's previous/next links in a loop (9 → 1).
+- **Project detail pages:** `Projects/project1.html` to `project11.html` share one template. Keep their structure identical when editing, and keep each page's previous/next links in a loop (9 → 1).
 - **Themes:** each theme is a `[data-theme="…"]` block at the top of `style.css`. To add one, add a block there, an entry in the `THEMES` list in `script.js`, and its id in the small inline `<head>` script on every page.
 - **More on GitHub:** new public repos appear automatically. To give a repo a nicer title or description, or a live-site link, add it to `REPO_META` in `script.js`. To hide one, add its name to `REPO_EXCLUDE`. `REPO_FALLBACK` is the offline snapshot.
 - **Contact details:** the email address appears in the portrait card, the email tile, the freelance button, the hero links and the `data-copy` attribute in `index.html`, and in the `TO` constant in `script.js`.
