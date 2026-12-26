@@ -524,7 +524,7 @@
     // -----------------------------
     const GITHUB_USER = 'DahamiSathsarani';
     // Repos already shown as featured projects, plus the profile README repo
-    const REPO_EXCLUDE = ['dahami_sathsarani_portfolio', 'service-center', 'dahami_sathsarani_profile'];
+    const REPO_EXCLUDE = ['dahami_sathsarani', 'service-center', 'dahamisathsarani'];
     const REPO_VISIBLE = 6;
     const REPO_CACHE_KEY = 'gh-repos-v1';
     const REPO_CACHE_MS = 30 * 60 * 1000;
