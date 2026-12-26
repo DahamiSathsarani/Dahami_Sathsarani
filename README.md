@@ -4,6 +4,10 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
 
 **Live site:** https://dahamisathsarani.github.io/Dahami_Sathsarani/
 
+![Home section in the Midnight Emerald theme](docs/images/home.jpg)
+
+![Featured projects with category filters](docs/images/projects.jpg)
+
 ---
 
 ## Features
@@ -76,6 +80,7 @@ There is no `package.json`, bundler or build step. Fonts and icons are the only 
 │   ├── profile-contact.jpg       # Contact section portrait card
 │   ├── og-image.jpg              # Social sharing preview (1200×630)
 │   └── favicon.svg
+├── docs/images/                  # Screenshots for this README
 ├── CV/
 │   └── Dahami_Sathsarani_CV.pdf
 └── .github/workflows/static.yml  # GitHub Pages deployment
