@@ -2,6 +2,11 @@
 
 The personal portfolio website of **Dahami Sathsarani**, Associate Software Engineer at Laugfs Holdings with over 2 years of experience building enterprise web applications with Laravel, PHP, React, Vue.js, Next.js, Flutter and SQL.
 
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-1572B6?logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?logo=githubpages&logoColor=white)
+
 **Live site:** https://dahamisathsarani.github.io/Dahami_Sathsarani/
 
 ![Home section in the Midnight Emerald theme](docs/images/home.jpg)
@@ -114,3 +119,7 @@ Every push to `main` runs `.github/workflows/static.yml`, which uploads the repo
 - Email: dahamisathsarani99@gmail.com
 - LinkedIn: https://www.linkedin.com/in/dahami-sathsarani-721587259/
 - GitHub: https://github.com/DahamiSathsarani
+
+## Credits
+
+Designed and built by [Dahami Sathsarani](https://github.com/DahamiSathsarani). Icons by [Font Awesome](https://fontawesome.com) and fonts from [Google Fonts](https://fonts.google.com).
