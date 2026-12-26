@@ -2283,6 +2283,12 @@ a.quick-card:hover .quick-value {
     color: var(--text-strong);
 }
 
+.form-note a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 /* ---------- Toast ---------- */
 .toast {
     position: fixed;
