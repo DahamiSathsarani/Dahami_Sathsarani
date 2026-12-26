@@ -549,7 +549,6 @@
         { name: 'support-ticket-system', language: 'TypeScript', pushed_at: '2025-07-14' },
         { name: 'GBL-Website-Revamp', language: 'JavaScript', pushed_at: '2024-11-23' },
         { name: 'Front-end-Dev-Project', language: 'HTML', pushed_at: '2024-04-07' },
-        { name: 'Recipe_Book', language: 'JavaScript', pushed_at: '2024-04-04' },
         { name: 'PetTrace', language: 'PHP', pushed_at: '2024-01-31' },
         { name: 'IBM_Tools_for_DataScience', language: 'Jupyter Notebook', pushed_at: '2023-07-28' },
         { name: 'Restaurant_Management_System', language: 'C', pushed_at: '2023-05-15' },

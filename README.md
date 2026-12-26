@@ -25,7 +25,7 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
 - **Nine featured projects** as image-free cards (category pills, tech stack, details link, and Live/Code links where the source is public; private client work is labelled as such), with a filter bar showing counts per category (Web, Mobile, UI/UX, Research) and a detail page for each:
   1. Sales Force Automation (SFA) System
   2. Task Management System
-  3. Vehicle Service Center Management System
+  3. Vehicle Service Center Management System (private repository)
   4. QR-Based Digital Gift Card Mobile Application
   5. Symphonys Bakery System
   6. Vibration-based Real-time Sound Sensing System
