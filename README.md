@@ -42,7 +42,7 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
   8. Arana Products: Ceylon Cinnamon & Spices Store ([live site](https://aranaproducts-7485c.web.app/), private repository)
   9. Flora Bloom & Craft Store ([live site](https://florabloom-e7e78.web.app/), private repository)
   10. TripFund Pro: Budget Management System ([source code](https://github.com/PulasthiTharaka/Budget-Management-System), led by Pulasthi Tharaka)
-  11. TeaMate: Office Tea Counting System ([live site](https://tea-mate-1dac5.web.app/), led by Pulasthi Tharaka)
+  11. TeaMate: Office Tea Counting System ([live site](https://tea-mate-1dac5.web.app/), [source code](https://github.com/PulasthiTharaka/TeaMate-Office-Tea-Counting-System), led by Pulasthi Tharaka)
 - **Full CV content:** professional summary, experience timeline (Laugfs Holdings, Enigma Solutions), skills, education (academic cards on a timeline) and five certifications. A downloadable CV is included.
 - **Freelance callout:** an "Available for freelance & custom projects" card at the top of the contact section, with buttons that jump to the message form (focusing the first field) or open a pre-addressed email.
 - **Polished visuals and micro-interactions:**
