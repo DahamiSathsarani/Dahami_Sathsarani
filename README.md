@@ -2,7 +2,7 @@
 
 The personal portfolio website of **Dahami Sathsarani**, Associate Software Engineer at Laugfs Gas PLC with over 2 years of experience building enterprise web applications with Laravel, PHP, React, Vue.js, Next.js, Flutter and SQL.
 
-**Live site:** https://dahamisathsarani.github.io/Dahami_Sathsarani/
+**Live site:** https://dahamisathsarani.github.io/Dahami_Sathsarani_Portfolio/
 
 ---
 
@@ -88,7 +88,7 @@ The site is static, so any local web server works:
 - **VS Code:** open the folder and click **Go Live** in the Live Server extension (port 5501 is configured in `.vscode/settings.json`).
 - **Python:** run `python -m http.server 5501` in the repo root, then open http://localhost:5501.
 
-All paths are relative, so the site works the same locally and under `/Dahami_Sathsarani/` on GitHub Pages.
+All paths are relative, so the site works the same locally and under `/Dahami_Sathsarani_Portfolio/` on GitHub Pages.
 
 ## Editing content
 
