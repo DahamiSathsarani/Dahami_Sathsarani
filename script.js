@@ -523,37 +523,53 @@
     // More on GitHub (live repos)
     // -----------------------------
     const GITHUB_USER = 'DahamiSathsarani';
-    // Repos already shown as featured projects, plus the profile README repo
-    const REPO_EXCLUDE = ['dahami_sathsarani', 'service-center', 'dahamisathsarani', 'feel-alert'];
-    const REPO_VISIBLE = 6;
-    const REPO_CACHE_KEY = 'gh-repos-v1';
-    const REPO_CACHE_MS = 30 * 60 * 1000;
+    const REPO_CACHE_KEY = 'gh-repos-v2';
+    const REPO_PER_PAGE = 100;
 
-    // Extra details for repos that have no description on GitHub
+    // Optional nicer titles, languages and live links, keyed by lowercase repo name
     const REPO_META = {
-        'product-management-app': { title: 'Product Management App', lang: 'Flutter', desc: 'Flutter app for managing products and categories with online/offline mode, image uploads and filtering, backed by a Laravel REST API.' },
-        'gbl-website-revamp': { title: 'Global Bridge Labs Website', desc: 'Website revamp for Global Bridge Labs, a UK social media, web and BPO business.', live: 'https://globalbridgelabs.com/' },
-        'support-ticket-system': { title: 'Support Ticket System', desc: 'Support ticket system with a Next.js and React frontend and a Go backend.' },
-        'wallet_app': { title: 'Wallet App', lang: 'Laravel', desc: 'Wallet application with separate backend and frontend, built with Laravel and JavaScript.' },
-        'front-end-dev-project': { title: 'Front-end Dev Project', desc: 'Front-end web page built with HTML, CSS and JavaScript.' },
-        'gift-card-app': { title: 'Gift Card App', lang: 'Flutter', desc: 'Mobile app for creating, sending and redeeming digital gift cards with QR codes. Source code not published yet.' },
-        'pettrace': { title: 'PetTrace', desc: 'Lost pet finding web app built with PHP and CodeIgniter.' },
-        'ibm_tools_for_datascience': { title: 'IBM Tools for Data Science', desc: 'Data Science Ecosystem notebook from the IBM Tools for Data Science course.' },
-        'restaurant_management_system': { title: 'Restaurant Management System', desc: 'Console application using C language with file handling.' },
+        'dahami_sathsarani': { title: 'Portfolio Website' },
+        'dahamisathsarani': { title: 'GitHub Profile README' },
+        'feel-alert': { title: 'Feel Alert' },
+        'product-management-app': { title: 'Product Management App', lang: 'Flutter' },
+        'gbl-website-revamp': { title: 'Global Bridge Labs Website', live: 'https://globalbridgelabs.com/' },
+        'wallet_app': { title: 'Wallet App', lang: 'Laravel' },
+        'front-end-dev-project': { title: 'Front-end Dev Project' },
+        'gift-card-app': { title: 'Gift Card App', lang: 'Flutter' },
+        'pettrace': { title: 'PetTrace' },
+        'ibm_tools_for_datascience': { title: 'IBM Tools for Data Science' },
     };
 
-    // Snapshot shown instantly and used if the API is unavailable
+    // Snapshot of every public repo, shown first and kept if the API is unavailable
+    const REPO_SNAPSHOT_TIME = Date.parse('2026-12-26T16:11:57Z');
     const REPO_FALLBACK = [
-        { name: 'Product-Management-App', language: 'Blade', pushed_at: '2026-12-26T11:31:18Z' },
-        { name: 'Front-end-Dev-Project', language: 'HTML', pushed_at: '2026-12-26T11:26:37Z' },
-        { name: 'GBL-Website-Revamp', language: 'JavaScript', pushed_at: '2026-12-26T11:26:37Z' },
-        { name: 'Gift-Card-App', language: null, pushed_at: '2026-12-26T11:26:36Z' },
-        { name: 'PetTrace', language: 'PHP', pushed_at: '2026-12-26T11:26:36Z' },
-        { name: 'Restaurant_Management_System', language: 'C', pushed_at: '2026-12-26T11:26:36Z' },
-        { name: 'Support-Ticket-System', language: 'TypeScript', pushed_at: '2026-12-26T11:26:36Z' },
-        { name: 'IBM_Tools_for_DataScience', language: 'Jupyter Notebook', pushed_at: '2026-12-26T11:26:35Z' },
-        { name: 'Wallet_App', language: 'Blade', pushed_at: '2026-12-26T11:26:35Z' },
-    ].map((r) => ({ ...r, html_url: `https://github.com/${GITHUB_USER}/${r.name}`, description: null, homepage: null, stargazers_count: 0 }));
+        { name: 'Feel-Alert', language: 'Jupyter Notebook', pushed_at: '2026-12-26T16:09:05Z',
+          description: 'Real-time environmental sound alerts for deaf and hard-of-hearing people: an Android app that recognises sounds and sends Morse-code vibrations to an ESP32 bracelet.' },
+        { name: 'Dahami_Sathsarani', language: 'HTML', pushed_at: '2026-12-26T15:50:41Z', homepage: 'https://dahamisathsarani.github.io/Dahami_Sathsarani/',
+          description: 'Personal portfolio of Dahami Sathsarani, Associate Software Engineer. Built with plain HTML, CSS and JavaScript.' },
+        { name: 'DahamiSathsarani', language: null, pushed_at: '2026-12-26T15:13:45Z', homepage: 'https://dahamisathsarani.github.io/Dahami_Sathsarani/',
+          description: 'My GitHub profile README.' },
+        { name: 'Product-Management-App', language: 'Blade', pushed_at: '2026-12-26T11:31:18Z',
+          description: 'Flutter app for managing products and categories, with offline viewing and a Laravel REST API.' },
+        { name: 'GBL-Website-Revamp', language: 'JavaScript', pushed_at: '2026-12-26T11:26:37Z', homepage: 'https://gbl-website-revamp.vercel.app',
+          description: 'Company website for Global Bridge Labs, built with React, Tailwind CSS and Framer Motion.' },
+        { name: 'Front-end-Dev-Project', language: 'HTML', pushed_at: '2026-12-26T11:26:37Z',
+          description: 'Single-page marketing site for a digital agency, built with HTML, CSS and Bootstrap.' },
+        { name: 'Gift-Card-App', language: null, pushed_at: '2026-12-26T11:26:36Z', homepage: 'https://dahamisathsarani.github.io/Dahami_Sathsarani/Projects/project4.html',
+          description: 'Mobile app for creating, sending and redeeming digital gift cards with QR codes. Project overview; source code not published yet.' },
+        { name: 'Restaurant_Management_System', language: 'C', pushed_at: '2026-12-26T11:26:36Z',
+          description: 'Console application in C for a restaurant: menus, orders, hall bookings, appointments and reports, stored in files.' },
+        { name: 'Child-Educational-Robot', language: 'Python', pushed_at: '2026-12-26T11:26:36Z', fork: true,
+          description: 'Voice-controlled learning robot for children, with alphabet, maths and animal sound games. Python on a Raspberry Pi. Team project.' },
+        { name: 'Support-Ticket-System', language: 'TypeScript', pushed_at: '2026-12-26T11:26:36Z',
+          description: 'Support ticket app with user, agent and admin roles. Go (Gin) API, PostgreSQL and a Next.js frontend.' },
+        { name: 'PetTrace', language: 'PHP', pushed_at: '2026-12-26T11:26:36Z',
+          description: 'Web app for finding lost pets, with photo posts and admin approval. Built with PHP and CodeIgniter 3.' },
+        { name: 'Wallet_App', language: 'Blade', pushed_at: '2026-12-26T11:26:35Z',
+          description: 'Digital wallet demo: top-ups, transfers, bill payments and transaction history. Laravel API and React frontend.' },
+        { name: 'IBM_Tools_for_DataScience', language: 'Jupyter Notebook', pushed_at: '2026-12-26T11:26:35Z',
+          description: 'Notebook from the IBM Tools for Data Science course: languages, libraries and tools.' },
+    ].map((r) => ({ ...r, html_url: `https://github.com/${GITHUB_USER}/${r.name}` }));
 
     const LANG_COLORS = {
         JavaScript: '#F1E05A', TypeScript: '#3178C6', PHP: '#4F5D95', Laravel: '#FF2D20', Blade: '#F7523F',
@@ -590,7 +606,7 @@
         const live = meta.live || repo.homepage;
 
         const li = el('li', 'repo-card');
-        li.style.setProperty('--i', String(index % REPO_VISIBLE));
+        li.style.setProperty('--i', String(index % 6));
 
         const link = el('a', 'repo-link');
         link.href = repo.html_url;
@@ -601,6 +617,12 @@
         const icon = el('span', 'repo-icon');
         icon.innerHTML = '<i class="fa-regular fa-folder-open" aria-hidden="true"></i>';
         top.appendChild(icon);
+        [[repo.fork, 'Fork', 'fa-code-fork'], [repo.archived, 'Archived', 'fa-box-archive']].forEach(([on, label, glyph]) => {
+            if (!on) return;
+            const tag = el('span', 'repo-tag');
+            tag.innerHTML = `<i class="fa-solid ${glyph}" aria-hidden="true"></i> ${label}`;
+            top.appendChild(tag);
+        });
         if (repo.stargazers_count > 0) {
             const stars = el('span', 'repo-stars mono');
             stars.innerHTML = '<i class="fa-regular fa-star" aria-hidden="true"></i> ';
@@ -609,7 +631,7 @@
         }
 
         const title = el('h4', 'repo-name', meta.title || prettifyName(repo.name));
-        const desc = el('p', 'repo-desc', repo.description || meta.desc || 'Public repository on GitHub.');
+        const desc = el('p', 'repo-desc', repo.description || 'Public repository on GitHub.');
 
         const foot = el('div', 'repo-foot');
         if (lang) {
@@ -644,11 +666,9 @@
         const grid = document.getElementById('repo-grid');
         if (!grid) return;
         const status = document.getElementById('repo-status');
-        const toggle = document.getElementById('repo-toggle');
         const filters = document.getElementById('repo-filters');
         const count = document.getElementById('repo-count');
         const OTHER = 'Other';
-        let expanded = false;
         let activeLang = 'all';
 
         function setStatus(state, text) {
@@ -658,9 +678,7 @@
         }
 
         function render(repos) {
-            const list = repos
-                .filter((r) => !r.fork && !r.archived && !REPO_EXCLUDE.includes(r.name.toLowerCase()))
-                .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+            const list = [...repos].sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
 
             grid.replaceChildren(...list.map((repo, i) => {
                 const card = repoCard(repo, i);
@@ -694,16 +712,14 @@
             }));
         }
 
-        // Show the cards for the active language, up to REPO_VISIBLE until expanded
         function applyFilter() {
             const cards = Array.from(grid.children);
             const matches = cards.filter((card) => activeLang === 'all' || card.dataset.lang === activeLang);
-            const extra = matches.length - REPO_VISIBLE;
 
             cards.forEach((card) => { card.hidden = true; });
             matches.forEach((card, i) => {
-                card.hidden = i >= REPO_VISIBLE && !expanded;
-                card.style.setProperty('--i', String(i % REPO_VISIBLE));
+                card.hidden = false;
+                card.style.setProperty('--i', String(i % 6));
             });
 
             if (filters) {
@@ -713,20 +729,13 @@
                     btn.setAttribute('aria-pressed', String(active));
                 });
             }
-            if (toggle) {
-                toggle.hidden = extra <= 0;
-                toggle.setAttribute('aria-expanded', String(expanded));
-                toggle.classList.toggle('is-open', expanded);
-                toggle.querySelector('span').textContent = expanded ? 'Show less' : `Show ${extra} more`;
-            }
-            return matches;
+            return matches.length;
         }
 
-        function announce(matches) {
+        function announce(total) {
             if (!count) return;
-            const shown = matches.filter((card) => !card.hidden).length;
             const kind = activeLang === 'all' ? '' : `${activeLang} `;
-            count.textContent = `Showing ${shown} of ${matches.length} ${kind}repositor${matches.length === 1 ? 'y' : 'ies'}`;
+            count.textContent = `Showing ${total} ${kind}repositor${total === 1 ? 'y' : 'ies'}`;
         }
 
         if (filters) {
@@ -734,46 +743,42 @@
                 const btn = event.target.closest('.filter-btn');
                 if (!btn) return;
                 activeLang = btn.dataset.lang;
-                expanded = false;
                 announce(applyFilter());
             });
         }
 
-        if (toggle) {
-            toggle.addEventListener('click', () => {
-                expanded = !expanded;
-                announce(applyFilter());
-            });
-        }
-
-        // Show the snapshot straight away so the section never looks empty
-        render(REPO_FALLBACK);
-
-        let cached = null;
+        // Show the newest saved list first, so the section never looks empty
+        let saved = null;
         try {
-            cached = JSON.parse(sessionStorage.getItem(REPO_CACHE_KEY) || 'null');
+            saved = JSON.parse(localStorage.getItem(REPO_CACHE_KEY) || 'null');
         } catch (err) {
-            cached = null;
+            // Storage blocked or unreadable; the snapshot is used.
         }
-        if (cached && Date.now() - cached.time < REPO_CACHE_MS && Array.isArray(cached.repos)) {
-            render(cached.repos);
-            setStatus('live', 'Live from GitHub');
-            return;
-        }
+        const useSaved = saved && Array.isArray(saved.repos) && saved.time > REPO_SNAPSHOT_TIME;
+        render(useSaved ? saved.repos : REPO_FALLBACK);
 
+        // Then always ask GitHub, skipping the browser cache so new repos appear right away
         const controller = 'AbortController' in window ? new AbortController() : null;
         const timeout = setTimeout(() => controller && controller.abort(), 8000);
 
-        fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`, {
-            headers: { Accept: 'application/vnd.github+json' },
-            signal: controller ? controller.signal : undefined,
-        })
-            .then((res) => {
+        async function fetchRepos() {
+            const all = [];
+            for (let page = 1; ; page += 1) {
+                const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=${REPO_PER_PAGE}&page=${page}`, {
+                    headers: { Accept: 'application/vnd.github+json' },
+                    cache: 'no-store',
+                    signal: controller ? controller.signal : undefined,
+                });
                 if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-                return res.json();
-            })
-            .then((data) => {
+                const data = await res.json();
                 if (!Array.isArray(data)) throw new Error('Unexpected response');
+                all.push(...data);
+                if (data.length < REPO_PER_PAGE) return all;
+            }
+        }
+
+        fetchRepos()
+            .then((data) => {
                 const repos = data.map((r) => ({
                     name: r.name, html_url: r.html_url, description: r.description, language: r.language,
                     homepage: r.homepage, stargazers_count: r.stargazers_count, pushed_at: r.pushed_at,
@@ -782,13 +787,13 @@
                 render(repos);
                 setStatus('live', 'Live from GitHub');
                 try {
-                    sessionStorage.setItem(REPO_CACHE_KEY, JSON.stringify({ time: Date.now(), repos }));
+                    localStorage.setItem(REPO_CACHE_KEY, JSON.stringify({ time: Date.now(), repos }));
                 } catch (err) {
                     // Storage full or blocked; the live list still shows.
                 }
             })
             .catch(() => {
-                setStatus('offline', 'Saved snapshot');
+                setStatus('offline', useSaved ? 'Last saved list' : 'Saved snapshot');
             })
             .finally(() => clearTimeout(timeout));
     }

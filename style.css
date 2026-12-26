@@ -1729,7 +1729,8 @@ h1, h2, h3, h4 {
 .repo-top {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     min-height: 40px;
     padding-right: 4.5rem;
 }
@@ -1748,6 +1749,18 @@ h1, h2, h3, h4 {
 
 .repo-link:hover .repo-icon {
     transform: rotate(-6deg) scale(1.06);
+}
+
+.repo-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--muted);
 }
 
 .repo-stars {
@@ -1842,20 +1855,6 @@ h1, h2, h3, h4 {
 .repo-live:hover {
     border-color: var(--accent);
     color: var(--accent);
-}
-
-.repo-more {
-    display: flex;
-    justify-content: center;
-    margin-top: 1.5rem;
-}
-
-.repo-more .btn i {
-    transition: transform 0.25s var(--ease);
-}
-
-#repo-toggle.is-open i {
-    transform: rotate(180deg);
 }
 
 /* ---------- Education & certifications ---------- */
@@ -2956,7 +2955,6 @@ a.quick-card:hover .quick-value {
     .pcard-go,
     .pcard-ext,
     .repo-cta,
-    .repo-more,
     .sync-pill,
     .more-meta .btn,
     .contact-form,
