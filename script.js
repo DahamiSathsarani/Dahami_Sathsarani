@@ -524,7 +524,7 @@
     // -----------------------------
     const GITHUB_USER = 'DahamiSathsarani';
     // Repos already shown as featured projects, plus the profile README repo
-    const REPO_EXCLUDE = ['dahami_sathsarani', 'service-center', 'dahamisathsarani'];
+    const REPO_EXCLUDE = ['dahami_sathsarani', 'service-center', 'dahamisathsarani', 'feel-alert'];
     const REPO_VISIBLE = 6;
     const REPO_CACHE_KEY = 'gh-repos-v1';
     const REPO_CACHE_MS = 30 * 60 * 1000;
@@ -536,7 +536,6 @@
         'support-ticket-system': { title: 'Support Ticket System', desc: 'Support ticket system with a Next.js and React frontend and a Go backend.' },
         'wallet_app': { title: 'Wallet App', lang: 'Laravel', desc: 'Wallet application with separate backend and frontend, built with Laravel and JavaScript.' },
         'front-end-dev-project': { title: 'Front-end Dev Project', desc: 'Front-end web page built with HTML, CSS and JavaScript.' },
-        'recipe_book': { title: 'Recipe Book', desc: 'Recipe management app with a React frontend and a Node.js/Express backend.' },
         'pettrace': { title: 'PetTrace', desc: 'Lost pet finding web app built with PHP and CodeIgniter.' },
         'ibm_tools_for_datascience': { title: 'IBM Tools for Data Science', desc: 'Data Science Ecosystem notebook from the IBM Tools for Data Science course.' },
         'restaurant_management_system': { title: 'Restaurant Management System', desc: 'Console application using C language with file handling.' },
