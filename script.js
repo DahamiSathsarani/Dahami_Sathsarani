@@ -541,9 +541,11 @@
     };
 
     // Snapshot of every public repo, shown first and kept if the API is unavailable
-    const REPO_SNAPSHOT_TIME = Date.parse('2026-12-27T06:04:36Z');
+    const REPO_SNAPSHOT_TIME = Date.parse('2026-12-27T16:45:00Z');
     const REPO_FALLBACK = [
-        { name: 'Dahami_Sathsarani', language: 'HTML', pushed_at: '2026-12-26T15:50:41Z', homepage: 'https://dahamisathsarani.github.io/Dahami_Sathsarani/',
+        { name: 'Gift-Card-App', language: 'Dart', pushed_at: '2026-12-27T11:39:52Z',
+          description: 'Mobile app for creating, sending and redeeming digital gift cards with QR codes.' },
+        { name: 'Dahami_Sathsarani', language: 'HTML', pushed_at: '2026-12-27T06:05:10Z', homepage: 'https://dahamisathsarani.github.io/Dahami_Sathsarani/',
           description: 'Personal portfolio of Dahami Sathsarani, Associate Software Engineer. Built with plain HTML, CSS and JavaScript.' },
         { name: 'DahamiSathsarani', language: null, pushed_at: '2026-12-26T15:13:45Z', homepage: 'https://dahamisathsarani.github.io/Dahami_Sathsarani/',
           description: 'My GitHub profile README.' },
@@ -553,8 +555,6 @@
           description: 'Company website for Global Bridge Labs, built with React, Tailwind CSS and Framer Motion.' },
         { name: 'Front-end-Dev-Project', language: 'HTML', pushed_at: '2026-12-26T11:26:37Z',
           description: 'Single-page marketing site for a digital agency, built with HTML, CSS and Bootstrap.' },
-        { name: 'Gift-Card-App', language: null, pushed_at: '2026-12-26T11:26:36Z', homepage: 'https://dahamisathsarani.github.io/Dahami_Sathsarani/Projects/project4.html',
-          description: 'Mobile app for creating, sending and redeeming digital gift cards with QR codes. Project overview; source code not published yet.' },
         { name: 'Restaurant_Management_System', language: 'C', pushed_at: '2026-12-26T11:26:36Z',
           description: 'Console application in C for a restaurant: menus, orders, hall bookings, appointments and reports, stored in files.' },
         { name: 'Child-Educational-Robot', language: 'Python', pushed_at: '2026-12-26T11:26:36Z', fork: true,

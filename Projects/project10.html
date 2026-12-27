@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TripFund Pro: Budget Management System | Dahami Sathsarani</title>
-    <meta name="description" content="A web app for managing shared budgets on trips and events, with fair expense splitting, settlements and PDF and Excel reports.">
+    <meta name="description" content="A group travel expense management platform with multi-currency expenses, fair bill splitting, optimised settlements and PDF and Excel reports.">
     <meta name="theme-color" content="#0B1120">
     <meta property="og:type" content="article">
     <meta property="og:title" content="TripFund Pro: Budget Management System | Dahami Sathsarani">
-    <meta property="og:description" content="A web app for managing shared budgets on trips and events, with fair expense splitting, settlements and PDF and Excel reports.">
+    <meta property="og:description" content="A group travel expense management platform with multi-currency expenses, fair bill splitting, optimised settlements and PDF and Excel reports.">
     <meta property="og:image" content="https://dahamisathsarani.github.io/Dahami_Sathsarani/Images/og-image.jpg">
     <link rel="canonical" href="https://dahamisathsarani.github.io/Dahami_Sathsarani/Projects/project10.html">
     <link rel="icon" href="../Images/favicon.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <link rel="stylesheet" href="../style.css?v=20261226-8">
+    <link rel="stylesheet" href="../style.css?v=20261227-2">
     <link rel="stylesheet" href="project.css?v=20261220-5">
 </head>
 <body>
@@ -79,7 +79,7 @@
                 </nav>
                 <p class="eyebrow reveal">Collaborative project · Web</p>
                 <h1 class="project-title reveal">TripFund Pro: Budget Management System</h1>
-                <p class="project-lead reveal">A web app for managing shared budgets on trips and events, with fair expense splitting, settlements and PDF and Excel reports.</p>
+                <p class="project-lead reveal">A group travel expense management platform with multi-currency expenses, fair bill splitting, optimised settlements and PDF and Excel reports.</p>
                 <dl class="project-facts reveal">
                     <div><dt>Role</dt><dd>Collaborator</dd></div>
                     <div><dt>Project lead</dt><dd>Pulasthi Tharaka</dd></div>
@@ -101,15 +101,18 @@
                 <article class="details-main reveal">
                     <h2>Overview</h2>
                     <p>TripFund Pro helps groups run the money side of a trip or event: collect advances, log shared expenses with receipts, split them fairly, and settle up with as few transfers as possible.</p>
+                    <p>It follows Clean Architecture, with a Blazor web app and a JWT-secured REST API built on ASP.NET Core, Entity Framework Core and SQL Server.</p>
                     <p>The project is led and developed by <a class="inline-link" href="https://github.com/PulasthiTharaka" target="_blank" rel="noopener noreferrer">Pulasthi Tharaka</a>, with Dahami as a collaborator on the repository.</p>
                     <h2>Key features</h2>
                     <ul class="feature-list">
-                        <li>Expenses with receipts, itemised bills and five ways to split</li>
-                        <li>Event and category budgets with health indicators</li>
-                        <li>Suggested transfers for settling up</li>
-                        <li>PDF and Excel reports</li>
+                        <li>Multi-currency expenses with receipt uploads and itemised bills</li>
+                        <li>Five bill-splitting methods: equal, selective, exact, percentage and weighted</li>
+                        <li>Optimised settlements with the fewest possible transfers</li>
+                        <li>Event and category budgets with spending analytics</li>
+                        <li>PDF and Excel reporting</li>
                         <li>Read-only share links that can expire or be revoked</li>
-                        <li>REST API designed for an offline-first mobile app</li>
+                        <li>JWT-secured REST API with offline-sync endpoints and rate limiting</li>
+                        <li>Automated tests with xUnit</li>
                     </ul>
                 </article>
 
@@ -119,10 +122,14 @@
                         <ul class="pills">
                             <li>C#</li>
                             <li>.NET 10</li>
+                            <li>ASP.NET Core</li>
                             <li>Blazor</li>
-                            <li>EF Core</li>
+                            <li>Entity Framework Core</li>
                             <li>SQL Server</li>
+                            <li>Bootstrap</li>
                             <li>REST API</li>
+                            <li>JWT</li>
+                            <li>xUnit</li>
                         </ul>
                     </div>
                     <div class="card side-card reveal">
@@ -162,6 +169,6 @@
         <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
     </button>
 
-    <script src="../script.js?v=20261227-1"></script>
+    <script src="../script.js?v=20261227-2"></script>
 </body>
 </html>

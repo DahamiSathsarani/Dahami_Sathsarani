@@ -29,7 +29,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <link rel="stylesheet" href="../style.css?v=20261226-8">
+    <link rel="stylesheet" href="../style.css?v=20261227-2">
     <link rel="stylesheet" href="project.css?v=20261220-5">
 </head>
 <body>
@@ -100,10 +100,11 @@
             <div class="container details-grid">
                 <article class="details-main reveal">
                     <h2>Overview</h2>
-                    <p>Feel Alert helps deaf and hard-of-hearing people notice the sounds around them. An Android app listens through the phone, recognises everyday sounds and sends a vibration pattern to a bracelet.</p>
-                    <p>The sound model runs on the phone with TensorFlow Lite, so recordings never leave the device. The bracelet uses an ESP32 board and receives each pattern over Bluetooth.</p>
+                    <p>Feel Alert helps deaf and hard-of-hearing people notice the sounds around them. An Android app listens through the phone, detects environmental sounds in real time and alerts the user with Morse-code vibrations on a bracelet.</p>
+                    <p>I trained a MobileNetV2 model to classify 50 sound types. It runs on the phone with TensorFlow Lite, so recordings never leave the device. The bracelet uses an ESP32 board programmed with Arduino and receives each pattern over Bluetooth.</p>
                     <h2>Key features</h2>
                     <ul class="feature-list">
+                        <li>MobileNetV2 model trained to classify 50 sound types</li>
                         <li>Real-time sound recognition on the phone, with no internet needed</li>
                         <li>A separate Morse-code vibration pattern for each supported sound</li>
                         <li>ESP32 bracelet connected over Bluetooth</li>
@@ -117,9 +118,12 @@
                         <ul class="pills">
                             <li>Machine Learning</li>
                             <li>Deep Learning</li>
+                            <li>MobileNetV2</li>
+                            <li>TensorFlow Lite</li>
                             <li>Python</li>
                             <li>Android Studio</li>
                             <li>Arduino</li>
+                            <li>ESP32</li>
                             <li>IoT</li>
                         </ul>
                     </div>
@@ -159,6 +163,6 @@
         <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
     </button>
 
-    <script src="../script.js?v=20261227-1"></script>
+    <script src="../script.js?v=20261227-2"></script>
 </body>
 </html>
