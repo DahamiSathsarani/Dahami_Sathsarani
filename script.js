@@ -541,10 +541,8 @@
     };
 
     // Snapshot of every public repo, shown first and kept if the API is unavailable
-    const REPO_SNAPSHOT_TIME = Date.parse('2026-12-26T16:11:57Z');
+    const REPO_SNAPSHOT_TIME = Date.parse('2026-12-27T06:04:36Z');
     const REPO_FALLBACK = [
-        { name: 'Feel-Alert', language: 'Jupyter Notebook', pushed_at: '2026-12-26T16:09:05Z',
-          description: 'Real-time environmental sound alerts for deaf and hard-of-hearing people: an Android app that recognises sounds and sends Morse-code vibrations to an ESP32 bracelet.' },
         { name: 'Dahami_Sathsarani', language: 'HTML', pushed_at: '2026-12-26T15:50:41Z', homepage: 'https://dahamisathsarani.github.io/Dahami_Sathsarani/',
           description: 'Personal portfolio of Dahami Sathsarani, Associate Software Engineer. Built with plain HTML, CSS and JavaScript.' },
         { name: 'DahamiSathsarani', language: null, pushed_at: '2026-12-26T15:13:45Z', homepage: 'https://dahamisathsarani.github.io/Dahami_Sathsarani/',
