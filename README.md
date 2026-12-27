@@ -32,7 +32,7 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
   - Each card shows the description, a language colour dot, the last update and links.
   - **Language filter chips** with live counts are built from whichever languages the list contains, so new languages appear by themselves. They work with both the live data and the snapshot, and announce the result to screen readers.
   - The list is fetched fresh on every page load, so new repos appear as soon as they are public. The last loaded list (kept in `localStorage`) or a built-in snapshot shows first, and stays if GitHub is offline or rate-limited.
-- **Eleven featured projects** as image-free cards (category pills, tech stack, details link, and Live/Code links where the source is public; private client work is labelled as such), laid out with a double-width lead card so every row is full, with a filter bar showing counts per category (Web, Mobile, UI/UX, Research, Collaborative) and a detail page for each:
+- **Eleven featured projects** as image-free cards (category pills, tech stack, details link, and Live/Code links where the source is public; private client work is labelled as such), all the same size with a centred last row, and with a filter bar showing counts per category (Web, Mobile, UI/UX, Research, Collaborative) and a detail page for each:
   1. Sales Force Automation (SFA) System
   2. Vehicle Service Center Management System (private repository)
   3. QR-Based Digital Gift Card Mobile Application
@@ -52,12 +52,13 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
 - **Polished visuals and micro-interactions:**
   - An animated aurora background (soft drifting gradient blobs over a faint grid, with fine film grain) on the hero and project page headers. It adapts to every theme, animates only `transform`, and pauses while off screen.
   - One shared card surface (top-lit gradient, light edge, layered shadow) across all sections, built from the theme colours.
-  - An "Available for opportunities" status badge, a staggered hero entrance, and a rotating gradient ring with a soft glow around the portrait.
+  - An "Available for opportunities" status badge, a staggered hero entrance, a slow gradient drift across the name, and a rotating ring and orbiting light around the portrait. The portrait, chips and aurora shift slightly with the cursor for depth.
   - Floating tech chips (Laravel, React, Vue.js, Flutter) that pop in one by one, then drift gently.
-  - Cards and skill badges cascade in as each row scrolls into view, plus light-sweep, press, arrow and underline effects on buttons and links.
+  - Cards and skill badges cascade in as each row scrolls into view, icons pop in after their card, and there are light-sweep, press, arrow and underline effects on buttons and links.
   - Project and repository filters glide cards to their new positions and fade returning cards in.
   - An experience timeline that draws itself while scrolling (in browsers with scroll-driven animations), with a pulsing marker on the current role.
-  - A thin reading-progress bar at the top of every page and a floating back-to-top button.
+  - Project cards tilt in 3D towards the cursor with a moving sheen, and buttons, nav links and filter chips pull gently towards it (mouse only, off on touch devices).
+  - A reading-progress bar with a bright tip at the top of every page and a floating back-to-top button.
   - A sliding nav pill with a glowing marker that follows the section in view.
   - A cursor-following spotlight glow on project, GitHub, skill, experience, education, certification and contact cards (mouse only, off on touch devices).
   - A print stylesheet, so printing or "Save as PDF" gives a clean, light, CV-like page with the link URLs written out.

@@ -448,11 +448,15 @@ li {
     font-size: 0.92rem;
     font-weight: 500;
     color: var(--muted);
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease, scale 0.25s var(--ease);
 }
 
 .nav-link:hover {
     color: var(--text-strong);
+}
+
+.nav-link:active {
+    scale: 0.94;
 }
 
 .nav-link.is-active {
@@ -697,6 +701,7 @@ li {
 .aurora .blob {
     position: absolute;
     border-radius: 50%;
+    translate: calc(var(--px, 0) * -22px) calc(var(--py, 0) * -22px);
     will-change: transform;
 }
 
@@ -706,7 +711,7 @@ li {
     width: min(70vw, 780px);
     aspect-ratio: 1;
     background: radial-gradient(circle at center, color-mix(in srgb, var(--accent) 34%, transparent) 0%, transparent 68%);
-    animation: drift-1 26s ease-in-out infinite alternate;
+    animation: drift-1 18s ease-in-out infinite alternate;
 }
 
 .aurora .b2 {
@@ -715,7 +720,7 @@ li {
     width: min(75vw, 860px);
     aspect-ratio: 1;
     background: radial-gradient(circle at center, color-mix(in srgb, var(--accent-2) 30%, transparent) 0%, transparent 66%);
-    animation: drift-2 32s ease-in-out infinite alternate;
+    animation: drift-2 22s ease-in-out infinite alternate;
 }
 
 .aurora .b3 {
@@ -724,7 +729,7 @@ li {
     width: min(60vw, 680px);
     aspect-ratio: 1;
     background: radial-gradient(circle at center, color-mix(in srgb, var(--accent) 22%, color-mix(in srgb, var(--accent-2) 22%, transparent)) 0%, transparent 70%);
-    animation: drift-3 22s ease-in-out infinite alternate;
+    animation: drift-3 16s ease-in-out infinite alternate;
 }
 
 /* Faint engineering grid, strongest near the top and faded out by a mask */
@@ -769,17 +774,17 @@ li {
 
 @keyframes drift-1 {
     from { transform: translate3d(0, 0, 0) scale(1); }
-    to { transform: translate3d(12%, 10%, 0) scale(1.12); }
+    to { transform: translate3d(18%, 14%, 0) scale(1.18); }
 }
 
 @keyframes drift-2 {
     from { transform: translate3d(0, 0, 0) scale(1.05); }
-    to { transform: translate3d(-14%, 12%, 0) scale(0.92); }
+    to { transform: translate3d(-19%, 15%, 0) scale(0.9); }
 }
 
 @keyframes drift-3 {
     from { transform: translate3d(0, 0, 0) scale(0.95); }
-    to { transform: translate3d(-10%, -18%, 0) scale(1.1); }
+    to { transform: translate3d(-16%, -22%, 0) scale(1.15); }
 }
 
 [data-theme="light"] {
@@ -793,23 +798,50 @@ li {
 }
 
 /* Hero entrance stagger */
-.hero-text > *,
+.hero-text > .role-badge,
+.hero-hi,
+.hero-lead,
+.hero-cta > *,
+.hero-text .socials li,
 .hero-visual {
-    animation: hero-in 0.9s var(--ease) both;
+    animation: hero-in 0.95s var(--ease) backwards;
 }
 
-.hero-text > :nth-child(1) { animation-delay: 0.05s; }
-.hero-text > :nth-child(2) { animation-delay: 0.15s; }
-.hero-text > :nth-child(3) { animation-delay: 0.25s; }
-.hero-text > :nth-child(4) { animation-delay: 0.35s; }
-.hero-text > :nth-child(5) { animation-delay: 0.45s; }
-.hero-visual { animation-delay: 0.2s; animation-duration: 1.1s; }
+.hero-hi { animation-delay: 0.12s; }
+.hero-lead { animation-delay: 0.38s; }
+.hero-cta > :nth-child(1) { animation-delay: 0.5s; }
+.hero-cta > :nth-child(2) { animation-delay: 0.6s; }
+.hero-text .socials li:nth-child(1) { animation-delay: 0.7s; }
+.hero-text .socials li:nth-child(2) { animation-delay: 0.77s; }
+.hero-text .socials li:nth-child(3) { animation-delay: 0.84s; }
+.hero-visual { animation-name: visual-in; animation-delay: 0.15s; animation-duration: 1.2s; }
 
 @keyframes hero-in {
     from {
         opacity: 0;
-        transform: translateY(26px);
+        translate: 0 34px;
     }
+}
+
+@keyframes name-in {
+    from {
+        opacity: 0;
+        translate: 0 46px;
+        rotate: 2.5deg;
+    }
+}
+
+@keyframes visual-in {
+    from {
+        opacity: 0;
+        translate: 0 30px;
+        scale: 0.9;
+    }
+}
+
+/* The name's gradient drifts slowly between the two accents */
+@keyframes name-glow {
+    to { background-position: 100% 0; }
 }
 
 .hero-grid {
@@ -903,8 +935,16 @@ li {
     margin-bottom: 1.5rem;
 }
 
+.hero-hi {
+    display: inline-block;
+}
+
 .hero-title .gradient-text {
     display: inline-block;
+    background-image: linear-gradient(110deg, var(--accent) 4%, var(--accent-2) 50%, var(--accent) 96%);
+    background-size: 200% 100%;
+    transform-origin: left bottom;
+    animation: name-in 1s var(--ease) 0.22s backwards, name-glow 8s ease-in-out 1.4s infinite alternate;
     padding-bottom: 0.08em;
 }
 
@@ -955,8 +995,33 @@ li {
 
 .hero-visual {
     position: relative;
+    isolation: isolate;
     justify-self: center;
     width: min(100%, 400px);
+}
+
+/* Thin orbit around the portrait, with a point of light travelling along it */
+.hero-visual::before,
+.hero-visual::after {
+    content: "";
+    position: absolute;
+    inset: -7%;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-visual::before {
+    border: 1px dashed color-mix(in srgb, var(--accent-2) 38%, transparent);
+    animation: spin 60s linear infinite reverse;
+}
+
+.hero-visual::after {
+    inset: calc(-7% - 14px);
+    background:
+        radial-gradient(circle 4px at 50% 14px, var(--accent-2) 90%, transparent),
+        radial-gradient(circle 14px at 50% 14px, color-mix(in srgb, var(--accent-2) 45%, transparent), transparent);
+    animation: spin 16s linear infinite;
 }
 
 .portrait {
@@ -965,6 +1030,8 @@ li {
     aspect-ratio: 1;
     border-radius: 50%;
     padding: 5px;
+    /* --px / --py run from -1 to 1 and follow the cursor (script.js) */
+    transform: perspective(900px) rotateX(calc(var(--py, 0) * -5deg)) rotateY(calc(var(--px, 0) * 5deg));
 }
 
 /* Slowly rotating gradient ring */
@@ -1036,7 +1103,8 @@ li {
 }
 
 .floating-chip {
-    animation: chip-in 0.7s var(--ease) both, float 6s ease-in-out infinite;
+    translate: calc(var(--px, 0) * var(--depth, 14px)) calc(var(--py, 0) * var(--depth, 14px));
+    animation: chip-in 0.7s var(--ease) backwards, float 6s ease-in-out infinite;
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -1046,9 +1114,9 @@ li {
 }
 
 .chip-1 { top: 8%; left: -6%; animation-delay: 0.55s, 0s; }
-.chip-2 { top: 46%; right: -10%; animation-delay: 0.7s, -2s; }
-.chip-3 { bottom: 4%; left: 4%; animation-delay: 0.85s, -4s; }
-.chip-4 { top: 2%; right: 2%; animation-delay: 1s, -3s; }
+.chip-2 { --depth: 22px; top: 46%; right: -10%; animation-delay: 0.7s, -2s; }
+.chip-3 { --depth: 18px; bottom: 4%; left: 4%; animation-delay: 0.85s, -4s; }
+.chip-4 { --depth: 10px; top: 2%; right: 2%; animation-delay: 1s, -3s; }
 
 /* Uses scale/translate so it composes with the float transform */
 @keyframes chip-in {
@@ -1331,15 +1399,15 @@ li {
 
 /* Badges follow their card in, one after another (--i is set in script.js) */
 .js .skill-card.is-visible .pills li {
-    animation: badge-in 0.45s var(--ease) backwards;
-    animation-delay: calc(var(--delay, 0ms) + 160ms + var(--i, 0) * 28ms);
+    animation: badge-in 0.55s var(--ease) backwards;
+    animation-delay: calc(var(--delay, 0ms) + 200ms + var(--i, 0) * 38ms);
 }
 
 @keyframes badge-in {
     from {
         opacity: 0;
-        scale: 0.86;
-        translate: 0 8px;
+        scale: 0.8;
+        translate: 0 14px;
     }
 }
 
@@ -1474,6 +1542,14 @@ li {
     transform: scale(0.95);
 }
 
+.filter-count {
+    transition: scale 0.3s var(--ease);
+}
+
+.filter-btn:hover .filter-count {
+    scale: 1.14;
+}
+
 .filter-btn.is-active {
     background: var(--accent);
     border-color: var(--accent);
@@ -1510,28 +1586,36 @@ li {
     display: none;
 }
 
-/* With every project showing, the first card is a double-width feature,
-   which also fills the last row (11 cards in 12 cells) */
-@media (min-width: 641px) {
-    .projects-grid:not(.is-filtered) .project-card:first-child {
+/* Every card has the same size. Each one spans two tracks, so a last row
+   that is not full can sit in the centre, whatever the filter shows. */
+@media screen and (min-width: 641px) {
+    .projects-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+    }
+
+    .project-card {
         grid-column: span 2;
     }
+}
 
-    .projects-grid:not(.is-filtered) .project-card:first-child .pcard {
-        padding: 2rem;
-        background:
-            radial-gradient(70% 120% at 100% 0%, var(--accent-2-soft), transparent 70%),
-            var(--card-bg);
+@media screen and (min-width: 641px) and (max-width: 1024.98px) {
+    .project-card:nth-child(2n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+        grid-column: 2 / span 2;
+    }
+}
+
+@media screen and (min-width: 1025px) {
+    .projects-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
-    .projects-grid:not(.is-filtered) .project-card:first-child .pcard-title {
-        font-size: clamp(1.4rem, 2.4vw, 1.75rem);
-        letter-spacing: -0.025em;
+    .project-card:nth-child(3n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+        grid-column: 3 / span 2;
     }
 
-    .projects-grid:not(.is-filtered) .project-card:first-child .pcard-desc {
-        max-width: 60ch;
-        font-size: 1rem;
+    .project-card:nth-child(3n + 1 of :not([hidden])):nth-last-child(2 of :not([hidden])) {
+        grid-column: 2 / span 2;
     }
 }
 
@@ -1745,6 +1829,13 @@ li {
 
 .pcard:hover .pcard-cta i {
     transform: translateX(4px);
+    animation: arrow-glide 0.5s var(--ease);
+}
+
+/* The arrow leaves to the right and comes back in from the left */
+@keyframes arrow-glide {
+    45% { opacity: 0; transform: translateX(14px); }
+    46% { opacity: 0; transform: translateX(-10px); }
 }
 
 .pcard-links {
@@ -1908,7 +1999,7 @@ li {
 
 .repo-card {
     position: relative;
-    animation: repo-in 0.5s var(--ease) both;
+    animation: repo-in 0.7s var(--ease) backwards;
     animation-delay: calc(var(--i, 0) * 60ms);
 }
 
@@ -1923,7 +2014,7 @@ li {
 @keyframes repo-in {
     from {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(34px) scale(0.97);
     }
 }
 
@@ -2070,6 +2161,7 @@ li {
 
 .repo-link:hover .repo-cta i {
     transform: translateX(3px);
+    animation: arrow-glide 0.5s var(--ease);
 }
 
 .repo-live {
@@ -2644,14 +2736,26 @@ a.quick-card:hover .quick-value {
     pointer-events: none;
 }
 
+/* Slides in from the left (rather than scaling), so the bright tip keeps its shape */
 .scroll-progress span {
+    position: relative;
     display: block;
     height: 100%;
     background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent);
-    transform: scaleX(0);
-    transform-origin: left center;
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent-2) 60%, transparent);
+    transform: translateX(-101%);
+    transition: transform 0.18s ease-out;
     will-change: transform;
+}
+
+.scroll-progress span::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 70px;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent-2) 45%, var(--text-strong)));
 }
 
 /* ---------- Floating back-to-top ---------- */
@@ -2744,6 +2848,29 @@ a.quick-card:hover .quick-value {
     box-shadow:
         0 0 0 1px color-mix(in srgb, var(--accent) 35%, var(--border-strong)),
         var(--card-shadow-hover);
+}
+
+/* Project cards: 3D tilt towards the cursor with a moving sheen.
+   script.js sets --rx / --ry (degrees) for mouse pointers only. */
+@media (hover: hover) and (pointer: fine) {
+    .spotlight-on .pcard {
+        transition: transform 0.5s var(--ease), border-color 0.25s ease, box-shadow 0.35s var(--ease);
+    }
+
+    .spotlight-on .pcard:hover {
+        transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+        transition-duration: 0.22s, 0.25s, 0.35s;
+    }
+
+    .spotlight-on .pcard:active {
+        transform: perspective(900px) translateY(-2px) scale(0.985);
+    }
+
+    .spotlight-on .pcard::before {
+        background:
+            radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent-2) 13%, transparent), transparent 70%),
+            radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%);
+    }
 }
 
 /* ---------- Freelance callout ---------- */
@@ -2871,11 +2998,32 @@ a.quick-card:hover .quick-value {
 }
 
 .btn:hover .fa-arrow-right {
-    transform: translateX(3px);
+    transform: translateX(4px);
+    animation: arrow-glide 0.5s var(--ease);
 }
 
 .btn:hover .fa-download {
-    transform: translateY(2px);
+    animation: nudge-down 0.6s var(--ease);
+}
+
+@keyframes nudge-down {
+    40% { transform: translateY(4px); }
+}
+
+.pcard-ext i {
+    transition: transform 0.25s var(--ease);
+}
+
+.pcard-ext:hover i {
+    transform: translate(2px, -1px);
+}
+
+.to-top i {
+    transition: transform 0.25s var(--ease);
+}
+
+.to-top:hover i {
+    transform: translateY(-3px);
 }
 
 .inline-link {
@@ -2977,14 +3125,59 @@ a.quick-card:hover .quick-value {
 
 .js .reveal.is-visible {
     opacity: 1;
-    animation: reveal-in 0.8s var(--ease) var(--delay, 0ms) backwards;
+    animation: reveal-in 0.9s var(--ease) var(--delay, 0ms) backwards;
+}
+
+/* Section headings: eyebrow, title and intro rise one after another */
+.js .section-head.is-visible {
+    animation: none;
+}
+
+.js .section-head.is-visible > * {
+    animation: hero-in 0.85s var(--ease) backwards;
+}
+
+.js .section-head.is-visible > :nth-child(2) { animation-delay: 90ms; }
+.js .section-head.is-visible > :nth-child(n + 3) { animation-delay: 180ms; }
+
+/* Icons land just after their card */
+.js .is-visible .pcard-icon,
+.js .is-visible .edu-icon,
+.js .is-visible .cert-logo {
+    animation: icon-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--delay, 0ms) + 240ms) backwards;
+}
+
+.js .timeline-item.is-visible .timeline-dot {
+    animation: icon-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--delay, 0ms) + 120ms) backwards;
+}
+
+/* Lists inside a revealed block cascade (--i is set in script.js) */
+.js .timeline-item.is-visible .bullets li,
+.js .about-text.is-visible .stats li,
+.js .filters:not(.repo-filters).is-visible .filter-btn {
+    animation: item-in 0.6s var(--ease) calc(var(--delay, 0ms) + 180ms + var(--i, 0) * 60ms) backwards;
+}
+
+@keyframes icon-pop {
+    from {
+        opacity: 0;
+        scale: 0.4;
+        rotate: -18deg;
+    }
+}
+
+@keyframes item-in {
+    from {
+        opacity: 0;
+        translate: 0 16px;
+    }
 }
 
 @keyframes reveal-in {
     from {
         opacity: 0;
-        translate: 0 28px;
-        scale: 0.985;
+        translate: 0 46px;
+        scale: 0.965;
     }
 }
 
@@ -2999,7 +3192,6 @@ a.quick-card:hover .quick-value {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
-    .projects-grid,
     .repo-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -3335,6 +3527,8 @@ a.quick-card:hover .quick-value {
         width: 140px;
     }
 
+    .hero-visual::before,
+    .hero-visual::after,
     .portrait::before,
     .portrait::after {
         display: none;

@@ -199,10 +199,9 @@
                 indicator.classList.remove('is-visible');
                 return;
             }
-            const box = current.getBoundingClientRect();
-            const listBox = list.getBoundingClientRect();
-            indicator.style.width = `${box.width}px`;
-            indicator.style.transform = `translateX(${box.left - listBox.left}px)`;
+            // Layout position, so the magnetic hover offset does not count
+            indicator.style.width = `${current.offsetWidth}px`;
+            indicator.style.transform = `translateX(${current.parentElement.offsetLeft}px)`;
             indicator.classList.add('is-visible');
         }
 
@@ -252,7 +251,8 @@
             ticking = false;
             const max = document.documentElement.scrollHeight - window.innerHeight;
             const y = window.scrollY;
-            if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+            const progress = max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0;
+            if (bar) bar.style.transform = `translateX(${progress > 0 ? (progress - 1) * 100 : -101}%)`;
             // Hidden near the end of the page, where the footer has its own button
             if (toTop) toTop.classList.toggle('is-shown', y > 600 && y < max - 120);
             if (navbar) navbar.classList.toggle('is-scrolled', y > 8);
@@ -289,13 +289,14 @@
     }
 
     // -----------------------------
-    // Cursor spotlight on cards (fine pointers only)
+    // Cursor spotlight on cards, plus a 3D tilt on project cards (fine pointers only)
     // -----------------------------
     function initSpotlight() {
         const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
         if (!finePointer.matches || prefersReducedMotion) return;
 
         root.classList.add('spotlight-on');
+        const MAX_TILT = 4; // degrees
         const SELECTOR = '.pcard, .repo-link, .skill-card, .timeline .card, .edu-card, .cert-card, .quick-card';
         let frame = 0;
         let lastEvent = null;
@@ -308,11 +309,115 @@
                 frame = 0;
                 const target = lastEvent.target.closest && lastEvent.target.closest(SELECTOR);
                 if (!target) return;
-                const rect = target.getBoundingClientRect();
-                target.style.setProperty('--mx', `${lastEvent.clientX - rect.left}px`);
-                target.style.setProperty('--my', `${lastEvent.clientY - rect.top}px`);
+                // A tilted card is measured by its list item, which stays still
+                const tilts = target.classList.contains('pcard');
+                const rect = (tilts ? target.parentElement : target).getBoundingClientRect();
+                const x = lastEvent.clientX - rect.left;
+                const y = lastEvent.clientY - rect.top;
+                target.style.setProperty('--mx', `${x}px`);
+                target.style.setProperty('--my', `${y}px`);
+                if (tilts) {
+                    const across = Math.min(Math.max(x / rect.width, 0), 1) - 0.5;
+                    const down = Math.min(Math.max(y / rect.height, 0), 1) - 0.5;
+                    target.style.setProperty('--rx', `${(down * -2 * MAX_TILT).toFixed(2)}deg`);
+                    target.style.setProperty('--ry', `${(across * 2 * MAX_TILT).toFixed(2)}deg`);
+                }
             });
         }, { passive: true });
+    }
+
+    // -----------------------------
+    // Magnetic buttons and hero depth (fine pointers only)
+    // -----------------------------
+    // Each target eases towards the cursor and back to rest. The frame loop
+    // runs only while something is still moving.
+    function initPointerMotion() {
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+        if (!finePointer.matches || prefersReducedMotion) return;
+
+        const states = new Map();
+        let frame = 0;
+        let lastTime = 0;
+
+        function step(time) {
+            const ease = 1 - Math.exp(-Math.min(time - lastTime, 50) / 85);
+            lastTime = time;
+            states.forEach((state, el) => {
+                state.x += (state.toX - state.x) * ease;
+                state.y += (state.toY - state.y) * ease;
+                const settled = Math.abs(state.toX - state.x) < state.epsilon && Math.abs(state.toY - state.y) < state.epsilon;
+                if (settled) {
+                    state.x = state.toX;
+                    state.y = state.toY;
+                }
+                state.apply(el, state.x, state.y);
+                state.settled = settled;
+                if (settled && !state.x && !state.y) states.delete(el);
+            });
+            frame = Array.from(states.values()).some((state) => !state.settled) ? window.requestAnimationFrame(step) : 0;
+        }
+
+        function moveTo(el, x, y, apply, epsilon) {
+            const state = states.get(el) || { x: 0, y: 0 };
+            Object.assign(state, { toX: x, toY: y, apply, epsilon, settled: false });
+            states.set(el, state);
+            if (!frame) {
+                lastTime = performance.now();
+                frame = window.requestAnimationFrame(step);
+            }
+        }
+
+        function applyPull(el, x, y) {
+            el.style.translate = x || y ? `${x.toFixed(2)}px ${y.toFixed(2)}px` : '';
+        }
+
+        function applyDepth(el, x, y) {
+            el.style.setProperty('--px', x.toFixed(3));
+            el.style.setProperty('--py', y.toFixed(3));
+        }
+
+        const MAGNETIC = '.btn, .nav-link, .filter-btn, .socials a';
+        const hero = document.querySelector('.hero');
+        let pulled = null;
+        let overHero = false;
+
+        function release() {
+            if (pulled) moveTo(pulled, 0, 0, applyPull, 0.05);
+            pulled = null;
+            if (overHero) moveTo(hero, 0, 0, applyDepth, 0.002);
+            overHero = false;
+        }
+
+        document.addEventListener('pointermove', (event) => {
+            if (event.pointerType !== 'mouse' || !event.target.closest) return;
+
+            const target = event.target.closest(MAGNETIC);
+            if (pulled && pulled !== target) moveTo(pulled, 0, 0, applyPull, 0.05);
+            pulled = target;
+            if (target) {
+                const rect = target.getBoundingClientRect();
+                const now = states.get(target) || { x: 0, y: 0 };
+                const limit = target.matches('.btn') ? 7 : 4;
+                const dx = event.clientX - (rect.left - now.x + rect.width / 2);
+                const dy = event.clientY - (rect.top - now.y + rect.height / 2);
+                const pull = (distance, half) => Math.max(-1, Math.min(1, distance / half)) * limit;
+                moveTo(target, pull(dx, rect.width / 2), pull(dy, rect.height / 2) * 0.7, applyPull, 0.05);
+            }
+
+            if (hero && hero.contains(event.target)) {
+                const rect = hero.getBoundingClientRect();
+                const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+                const y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+                overHero = true;
+                moveTo(hero, x, y, applyDepth, 0.002);
+            } else if (overHero) {
+                overHero = false;
+                moveTo(hero, 0, 0, applyDepth, 0.002);
+            }
+        }, { passive: true });
+
+        root.addEventListener('pointerleave', release);
+        window.addEventListener('blur', release);
     }
 
     // -----------------------------
@@ -322,9 +427,9 @@
         const items = document.querySelectorAll('.reveal, .repo-grid');
         if (!items.length) return;
 
-        // Position of each badge in its card, for the badge stagger
-        document.querySelectorAll('.skill-card .pills').forEach((list) => {
-            Array.from(list.children).forEach((badge, i) => badge.style.setProperty('--i', String(i)));
+        // Position of each entry in its list, for the staggers
+        document.querySelectorAll('.skill-card .pills, .timeline .bullets, .stats, .filters').forEach((list) => {
+            Array.from(list.children).forEach((item, i) => item.style.setProperty('--i', String(i)));
         });
 
         if (prefersReducedMotion || !('IntersectionObserver' in window)) {
@@ -338,7 +443,7 @@
             let step = 0;
             entries.forEach((entry) => {
                 if (!entry.isIntersecting) return;
-                entry.target.style.setProperty('--delay', `${Math.min(step, 6) * 80}ms`);
+                entry.target.style.setProperty('--delay', `${Math.min(step, 6) * 95}ms`);
                 step += 1;
                 entry.target.classList.add('is-visible');
                 obs.unobserve(entry.target);
@@ -397,7 +502,6 @@
     function initProjectFilters() {
         const buttons = document.querySelectorAll('.filter-btn[data-filter]');
         const cards = Array.from(document.querySelectorAll('.project-card'));
-        const grid = document.querySelector('.projects-grid');
         const status = document.getElementById('project-status');
         if (!buttons.length || !cards.length) return;
 
@@ -412,7 +516,6 @@
                 });
 
                 animateFilter(cards, () => {
-                    if (grid) grid.classList.toggle('is-filtered', filter !== 'all');
                     cards.forEach((card) => {
                         const categories = (card.dataset.category || '').split(' ');
                         const show = filter === 'all' || categories.includes(filter);
@@ -869,6 +972,7 @@
         initScrollUi();
         initAmbientMotion();
         initSpotlight();
+        initPointerMotion();
         initReveal();
         initProjectFilters();
         initCopyEmail();
