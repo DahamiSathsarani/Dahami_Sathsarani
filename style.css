@@ -26,6 +26,7 @@
     --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
     --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
     --danger: #F87171;
+    --edge: rgba(255, 255, 255, 0.055);
     color-scheme: dark;
 }
 
@@ -48,6 +49,7 @@
     --shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.18);
     --shadow-lg: 0 24px 48px -18px rgba(15, 23, 42, 0.25);
     --danger: #DC2626;
+    --edge: rgba(255, 255, 255, 0.9);
     color-scheme: light;
 }
 
@@ -125,6 +127,15 @@
     --container: 1160px;
     --nav-h: 72px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Shared card surface: a soft top-lit gradient, a light top edge and depth */
+    --card-bg:
+        linear-gradient(165deg, color-mix(in srgb, var(--accent) 6%, transparent), transparent 48%),
+        linear-gradient(180deg, color-mix(in srgb, var(--text-strong) 2.5%, transparent), transparent 40%),
+        var(--surface);
+    --card-shadow: inset 0 1px 0 var(--edge), var(--shadow);
+    --card-shadow-hover: inset 0 1px 0 var(--edge), var(--shadow-lg);
+    --glass: color-mix(in srgb, var(--surface) 78%, transparent);
 }
 
 /* ---------- Base ---------- */
@@ -150,6 +161,7 @@ body {
     background: var(--bg);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
 img {
@@ -180,6 +192,12 @@ h1, h2, h3, h4 {
     line-height: 1.2;
     font-weight: 700;
     letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+p,
+li {
+    text-wrap: pretty;
 }
 
 :focus-visible {
@@ -260,7 +278,8 @@ h1, h2, h3, h4 {
 
 .btn-primary:active,
 .btn-ghost:active {
-    transform: translateY(0) scale(0.98);
+    transform: translateY(0) scale(0.96);
+    transition-duration: 0.1s;
 }
 
 .btn-sm {
@@ -271,13 +290,15 @@ h1, h2, h3, h4 {
 .btn-ghost {
     border-color: var(--border-strong);
     color: var(--text-strong);
-    background: transparent;
+    background: var(--glass);
+    box-shadow: inset 0 1px 0 var(--edge);
 }
 
 .btn-ghost:hover {
-    border-color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 70%, transparent);
     color: var(--accent);
     transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 var(--edge), 0 12px 26px -16px var(--accent);
 }
 
 .btn-block {
@@ -300,12 +321,25 @@ h1, h2, h3, h4 {
     background: var(--surface);
     color: var(--text-strong);
     cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease);
 }
 
 .icon-btn:hover {
     border-color: var(--accent);
     color: var(--accent);
+}
+
+.icon-btn:active {
+    transform: scale(0.92);
+}
+
+.theme-btn i {
+    transition: transform 0.45s var(--ease);
+}
+
+.theme-btn:hover i,
+.theme-btn[aria-expanded="true"] i {
+    transform: rotate(-20deg) scale(1.08);
 }
 
 /* ---------- Navbar ---------- */
@@ -317,7 +351,14 @@ h1, h2, h3, h4 {
     background: var(--nav-bg);
     backdrop-filter: saturate(160%) blur(14px);
     -webkit-backdrop-filter: saturate(160%) blur(14px);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Gains an edge and depth once the page scrolls beneath it */
+.navbar.is-scrolled {
+    border-bottom-color: var(--border);
+    box-shadow: 0 14px 30px -26px rgba(0, 0, 0, 0.8);
 }
 
 .nav-inner {
@@ -347,6 +388,12 @@ h1, h2, h3, h4 {
     letter-spacing: 0.02em;
     color: var(--on-accent);
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 16px -8px var(--accent);
+    transition: transform 0.4s var(--ease);
+}
+
+.brand:hover .brand-mark {
+    transform: rotate(-6deg) scale(1.05);
 }
 
 .nav-links ul {
@@ -372,6 +419,20 @@ h1, h2, h3, h4 {
 
 .nav-indicator.is-visible {
     opacity: 1;
+}
+
+/* Small glowing marker under the active link */
+.nav-indicator::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -1px;
+    width: 18px;
+    height: 2px;
+    margin-left: -9px;
+    border-radius: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
 }
 
 .nav-links li {
@@ -524,20 +585,21 @@ h1, h2, h3, h4 {
         var(--bg-alt);
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
+    border-image: linear-gradient(90deg, transparent, var(--border-strong) 25% 75%, transparent) 1;
 }
 
 .section-head {
-    max-width: 640px;
-    margin-bottom: 3rem;
+    max-width: 680px;
+    margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
 }
 
 .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.9rem;
     font-family: var(--mono);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 500;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -546,23 +608,25 @@ h1, h2, h3, h4 {
 
 .eyebrow::before {
     content: "";
-    width: 22px;
+    width: 28px;
     height: 2px;
     border-radius: 2px;
-    background: currentColor;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transform-origin: left center;
 }
 
 .section-title {
-    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+    font-size: clamp(1.85rem, 4vw, 2.85rem);
     font-weight: 800;
-    letter-spacing: -0.03em;
+    line-height: 1.14;
+    letter-spacing: -0.035em;
 }
 
 .card {
-    background: var(--surface);
+    background: var(--card-bg);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
 }
 
 .tags {
@@ -602,8 +666,12 @@ h1, h2, h3, h4 {
 }
 
 .date {
-    font-size: 0.8rem;
-    color: var(--muted);
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 0.76rem;
+    color: var(--text);
     white-space: nowrap;
 }
 
@@ -657,6 +725,27 @@ h1, h2, h3, h4 {
     aspect-ratio: 1;
     background: radial-gradient(circle at center, color-mix(in srgb, var(--accent) 22%, color-mix(in srgb, var(--accent-2) 22%, transparent)) 0%, transparent 70%);
     animation: drift-3 22s ease-in-out infinite alternate;
+}
+
+/* Faint engineering grid, strongest near the top and faded out by a mask */
+.aurora::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(75% 70% at 60% 25%, #000, transparent);
+    mask-image: radial-gradient(75% 70% at 60% 25%, #000, transparent);
+    opacity: 0.6;
+}
+
+/* script.js pauses ambient motion while its section is off screen */
+.is-offscreen *,
+.is-offscreen *::before,
+.is-offscreen *::after {
+    animation-play-state: paused !important;
 }
 
 /* Very subtle film grain from an inline SVG noise filter (no network request) */
@@ -719,7 +808,7 @@ h1, h2, h3, h4 {
 @keyframes hero-in {
     from {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(26px);
     }
 }
 
@@ -736,10 +825,11 @@ h1, h2, h3, h4 {
     align-items: center;
     gap: 0.6rem;
     padding: 0.4rem 0.9rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
     border: 1px solid var(--border-strong);
     border-radius: 999px;
-    background: var(--surface);
+    background: var(--glass);
+    box-shadow: inset 0 1px 0 var(--edge), var(--shadow);
     font-size: 0.85rem;
     font-weight: 500;
     color: var(--text-strong);
@@ -808,19 +898,22 @@ h1, h2, h3, h4 {
 .hero-title {
     font-size: clamp(2.4rem, 6vw, 4.2rem);
     font-weight: 800;
-    letter-spacing: -0.035em;
-    margin-bottom: 1.25rem;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
 }
 
 .hero-title .gradient-text {
     display: inline-block;
+    padding-bottom: 0.08em;
 }
 
 .hero-lead {
     max-width: 560px;
-    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+    line-height: 1.75;
     color: var(--muted);
-    margin-bottom: 2rem;
+    margin-bottom: 2.25rem;
 }
 
 .hero-lead strong {
@@ -847,7 +940,8 @@ h1, h2, h3, h4 {
     height: 44px;
     border-radius: 12px;
     border: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--glass);
+    box-shadow: inset 0 1px 0 var(--edge);
     color: var(--muted);
     font-size: 1.05rem;
     transition: color 0.2s ease, border-color 0.2s ease, transform 0.25s var(--ease);
@@ -929,13 +1023,12 @@ h1, h2, h3, h4 {
     gap: 0.45rem;
     padding: 0.45rem 0.85rem;
     border-radius: 999px;
-    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
     border: 1px solid var(--border-strong);
-    box-shadow: var(--shadow);
+    box-shadow: var(--card-shadow);
     font-size: 0.82rem;
     font-weight: 600;
     color: var(--text-strong);
-    animation: float 6s ease-in-out infinite;
 }
 
 .floating-chip i {
@@ -991,6 +1084,12 @@ h1, h2, h3, h4 {
     border: 1px solid var(--accent);
     border-radius: var(--radius);
     opacity: 0.5;
+    transition: transform 0.6s var(--ease), opacity 0.4s ease;
+}
+
+.about-photo:hover::before {
+    transform: translate(-6px, -6px);
+    opacity: 0.9;
 }
 
 .about-photo img {
@@ -1007,7 +1106,10 @@ h1, h2, h3, h4 {
     margin-bottom: 1.25rem;
 }
 
-.about-text p {
+.about-text p:not(.eyebrow) {
+    max-width: 62ch;
+    font-size: 1.03rem;
+    line-height: 1.8;
     color: var(--muted);
     margin-bottom: 1rem;
 }
@@ -1025,9 +1127,9 @@ h1, h2, h3, h4 {
     gap: 1rem;
     padding: 1.1rem 1.25rem;
     border-radius: var(--radius);
-    background: var(--surface);
+    background: var(--card-bg);
     border: 1px solid var(--border);
-    box-shadow: var(--shadow);
+    box-shadow: var(--card-shadow);
     transition: border-color 0.25s ease, transform 0.3s var(--ease);
 }
 
@@ -1076,11 +1178,46 @@ h1, h2, h3, h4 {
     top: 8px;
     bottom: 8px;
     width: 2px;
-    background: linear-gradient(var(--accent), var(--accent-2), transparent);
+    border-radius: 2px;
+    background: var(--border-strong);
+}
+
+/* Coloured line over the track. It draws itself while scrolling in
+   browsers with scroll-driven animations and is simply full elsewhere. */
+.timeline::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(var(--accent), var(--accent-2));
+    transform-origin: center top;
+}
+
+@supports (animation-timeline: view()) {
+    @media screen and (prefers-reduced-motion: no-preference) {
+        .timeline {
+            view-timeline: --career block;
+        }
+
+        .timeline::after {
+            animation: draw-line linear both;
+            animation-timeline: --career;
+            animation-range: entry 15% cover 72%;
+        }
+    }
+}
+
+@keyframes draw-line {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
 }
 
 .timeline-item {
     position: relative;
+    z-index: 1;
 }
 
 .timeline-dot {
@@ -1095,14 +1232,35 @@ h1, h2, h3, h4 {
     box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
+/* The current role */
+.timeline-item:first-child .timeline-dot {
+    background: var(--accent);
+}
+
+.timeline-item:first-child .timeline-dot::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2.8s ease-out infinite;
+}
+
+.timeline-item:first-child .date {
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    background: var(--accent-soft);
+    color: var(--text-strong);
+}
+
 .timeline .card {
     padding: clamp(1.25rem, 3vw, 2rem);
-    transition: border-color 0.25s ease, transform 0.3s var(--ease);
+    transition: border-color 0.25s ease, transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 
 .timeline .card:hover {
     border-color: var(--border-strong);
-    transform: translateX(4px);
+    transform: translateX(6px);
+    box-shadow: var(--card-shadow-hover);
 }
 
 .timeline-head {
@@ -1110,11 +1268,12 @@ h1, h2, h3, h4 {
     justify-content: space-between;
     align-items: flex-start;
     gap: 1rem;
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
 }
 
 .timeline-head h3 {
-    font-size: 1.2rem;
+    margin-bottom: 0.2rem;
+    font-size: 1.3rem;
 }
 
 .company {
@@ -1156,13 +1315,32 @@ h1, h2, h3, h4 {
 }
 
 .skill-card {
-    padding: 1.5rem;
-    transition: border-color 0.25s ease, transform 0.3s var(--ease);
+    padding: 1.6rem;
+    transition: border-color 0.25s ease, transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 
 .skill-card:hover {
     border-color: var(--border-strong);
     transform: translateY(-4px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.skill-card:hover h3 i {
+    transform: rotate(-6deg) scale(1.06);
+}
+
+/* Badges follow their card in, one after another (--i is set in script.js) */
+.js .skill-card.is-visible .pills li {
+    animation: badge-in 0.45s var(--ease) backwards;
+    animation-delay: calc(var(--delay, 0ms) + 160ms + var(--i, 0) * 28ms);
+}
+
+@keyframes badge-in {
+    from {
+        opacity: 0;
+        scale: 0.86;
+        translate: 0 8px;
+    }
 }
 
 .skill-card-wide {
@@ -1176,9 +1354,9 @@ h1, h2, h3, h4 {
 .skill-card h3 {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    font-size: 1rem;
-    margin-bottom: 1rem;
+    gap: 0.7rem;
+    font-size: 1.05rem;
+    margin-bottom: 1.15rem;
 }
 
 .skill-card h3 i {
@@ -1190,6 +1368,8 @@ h1, h2, h3, h4 {
     font-size: 0.9rem;
     color: var(--accent);
     background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    transition: transform 0.4s var(--ease);
 }
 
 .pills {
@@ -1206,7 +1386,6 @@ h1, h2, h3, h4 {
     font-size: 0.85rem;
     font-weight: 500;
     color: var(--text-strong);
-    transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .pills li:hover {
@@ -1241,8 +1420,13 @@ h1, h2, h3, h4 {
 
 /* ---------- Projects ---------- */
 .section-sub {
-    margin-top: 0.85rem;
+    margin-top: 1rem;
+    font-size: 1.05rem;
     color: var(--muted);
+}
+
+.nowrap {
+    white-space: nowrap;
 }
 
 .visually-hidden {
@@ -1277,7 +1461,7 @@ h1, h2, h3, h4 {
     font-weight: 500;
     color: var(--muted);
     cursor: pointer;
-    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease);
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease);
 }
 
 .filter-btn:hover {
@@ -1286,10 +1470,15 @@ h1, h2, h3, h4 {
     transform: translateY(-1px);
 }
 
+.filter-btn:active {
+    transform: scale(0.95);
+}
+
 .filter-btn.is-active {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--on-accent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 22px -12px var(--accent);
 }
 
 .filter-count {
@@ -1321,6 +1510,31 @@ h1, h2, h3, h4 {
     display: none;
 }
 
+/* With every project showing, the first card is a double-width feature,
+   which also fills the last row (11 cards in 12 cells) */
+@media (min-width: 641px) {
+    .projects-grid:not(.is-filtered) .project-card:first-child {
+        grid-column: span 2;
+    }
+
+    .projects-grid:not(.is-filtered) .project-card:first-child .pcard {
+        padding: 2rem;
+        background:
+            radial-gradient(70% 120% at 100% 0%, var(--accent-2-soft), transparent 70%),
+            var(--card-bg);
+    }
+
+    .projects-grid:not(.is-filtered) .project-card:first-child .pcard-title {
+        font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+        letter-spacing: -0.025em;
+    }
+
+    .projects-grid:not(.is-filtered) .project-card:first-child .pcard-desc {
+        max-width: 60ch;
+        font-size: 1rem;
+    }
+}
+
 /* Image-free project card. The "View details" link stretches over the
    whole card, so the card is one click target; the Live / Code links
    sit above it. */
@@ -1333,17 +1547,41 @@ h1, h2, h3, h4 {
     padding: 1.5rem;
     border-radius: 22px;
     border: 1px solid var(--border);
-    background:
-        linear-gradient(150deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent 55%),
-        var(--surface);
-    box-shadow: var(--shadow);
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
     transition: transform 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.35s var(--ease);
 }
 
 .pcard:hover {
     transform: translateY(-6px);
     border-color: var(--border-strong);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--card-shadow-hover);
+}
+
+/* Accent line along the top edge on hover */
+.pcard::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 22px;
+    right: 22px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+    opacity: 0;
+    transform: scaleX(0.4);
+    transition: opacity 0.3s ease, transform 0.5s var(--ease);
+    pointer-events: none;
+}
+
+.pcard:hover::after,
+.pcard:focus-within::after {
+    opacity: 1;
+    transform: none;
+}
+
+.pcard:active {
+    transform: translateY(-2px) scale(0.99);
+    transition-duration: 0.12s;
 }
 
 .pcard:has(.pcard-cta:focus-visible) {
@@ -1443,13 +1681,13 @@ h1, h2, h3, h4 {
 }
 
 .pcard-title {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     line-height: 1.3;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
 }
 
 .pcard-desc {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     line-height: 1.65;
     color: var(--muted);
 }
@@ -1554,7 +1792,6 @@ h1, h2, h3, h4 {
 
 /* Gradients used by the project page banners */
 .thumb-1 { background: linear-gradient(135deg, #065F46, #10B981); }
-.thumb-2 { background: linear-gradient(135deg, #1E3A8A, #38BDF8); }
 .thumb-3 { background: linear-gradient(135deg, #312E81, #8B5CF6); }
 .thumb-4 { background: linear-gradient(135deg, #0F766E, #22D3EE); }
 .thumb-5 { background: linear-gradient(135deg, #9A3412, #F59E0B); }
@@ -1675,6 +1912,10 @@ h1, h2, h3, h4 {
     animation-delay: calc(var(--i, 0) * 60ms);
 }
 
+.repo-grid:not(.is-visible) .repo-card {
+    animation-play-state: paused;
+}
+
 .repo-card[hidden] {
     display: none;
 }
@@ -1682,7 +1923,7 @@ h1, h2, h3, h4 {
 @keyframes repo-in {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(18px);
     }
 }
 
@@ -1696,12 +1937,8 @@ h1, h2, h3, h4 {
     overflow: hidden;
     border-radius: 22px;
     border: 1px solid var(--border);
-    background:
-        linear-gradient(150deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent 55%),
-        color-mix(in srgb, var(--surface) 88%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: var(--shadow);
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
     transition: transform 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.35s var(--ease);
 }
 
@@ -1719,7 +1956,7 @@ h1, h2, h3, h4 {
 .repo-link:focus-visible {
     transform: translateY(-5px);
     border-color: var(--border-strong);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--card-shadow-hover);
 }
 
 .repo-link:hover::after,
@@ -1924,8 +2161,8 @@ h1, h2, h3, h4 {
     position: relative;
     width: 100%;
     border: 1px solid var(--border);
-    background: var(--surface);
-    box-shadow: var(--shadow);
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
     transition: transform 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.35s var(--ease);
 }
 
@@ -1934,16 +2171,13 @@ h1, h2, h3, h4 {
     flex-direction: column;
     padding: 1.6rem;
     border-radius: 22px;
-    background:
-        linear-gradient(150deg, color-mix(in srgb, var(--accent) 6%, transparent), transparent 55%),
-        var(--surface);
 }
 
 .edu-card:hover,
 .cert-card:hover {
     transform: translateY(-5px);
     border-color: var(--border-strong);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--card-shadow-hover);
 }
 
 .edu-top {
@@ -2017,12 +2251,18 @@ h1, h2, h3, h4 {
 
 .cert-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1rem;
 }
 
+/* Five certificates: a row of three, then a row of two */
 .cert-item {
     display: flex;
+    grid-column: span 2;
+}
+
+.cert-item:nth-child(n + 4) {
+    grid-column: span 3;
 }
 
 .cert-card {
@@ -2044,6 +2284,11 @@ h1, h2, h3, h4 {
     color: var(--accent-2);
     background: var(--accent-2-soft);
     border: 1px solid color-mix(in srgb, var(--accent-2) 25%, transparent);
+    transition: transform 0.4s var(--ease);
+}
+
+.cert-card:hover .cert-logo {
+    transform: rotate(-6deg) scale(1.06);
 }
 
 .cert-body {
@@ -2211,8 +2456,8 @@ h1, h2, h3, h4 {
     padding: 1rem;
     border-radius: 16px;
     border: 1px solid var(--border);
-    background: var(--surface);
-    box-shadow: var(--shadow);
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
     transition: transform 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.35s var(--ease);
 }
 
@@ -2245,7 +2490,7 @@ h1, h2, h3, h4 {
 .quick-card:hover {
     transform: translateY(-4px);
     border-color: var(--border-strong);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--card-shadow-hover);
 }
 
 .quick-card:hover .quick-icon {
@@ -2263,9 +2508,6 @@ a.quick-card:hover .quick-value {
     gap: 1.1rem;
     padding: clamp(1.4rem, 4vw, 2rem);
     border-radius: 22px;
-    background:
-        linear-gradient(150deg, color-mix(in srgb, var(--accent) 6%, transparent), transparent 55%),
-        var(--surface);
 }
 
 .field-message {
@@ -2341,6 +2583,11 @@ a.quick-card:hover .quick-value {
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--text-strong);
+    transition: color 0.2s ease;
+}
+
+.field:focus-within label {
+    color: var(--accent);
 }
 
 .field input,
@@ -2363,6 +2610,11 @@ a.quick-card:hover .quick-value {
 .field textarea::placeholder {
     color: var(--muted);
     opacity: 0.7;
+}
+
+.field input:hover:not(:focus),
+.field textarea:hover:not(:focus) {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border-strong));
 }
 
 .field input:focus,
@@ -2491,7 +2743,7 @@ a.quick-card:hover .quick-value {
     background-clip: padding-box;
     box-shadow:
         0 0 0 1px color-mix(in srgb, var(--accent) 35%, var(--border-strong)),
-        var(--shadow-lg);
+        var(--card-shadow-hover);
 }
 
 /* ---------- Freelance callout ---------- */
@@ -2509,7 +2761,7 @@ a.quick-card:hover .quick-value {
         radial-gradient(90% 160% at 0% 0%, var(--accent-soft), transparent 60%),
         radial-gradient(90% 160% at 100% 100%, var(--accent-2-soft), transparent 60%),
         var(--surface);
-    box-shadow: var(--shadow);
+    box-shadow: var(--card-shadow);
     overflow: hidden;
 }
 
@@ -2654,8 +2906,37 @@ a.quick-card:hover .quick-value {
 
 /* ---------- Footer ---------- */
 .footer {
-    border-top: 1px solid var(--border);
-    padding: 1.75rem 0;
+    position: relative;
+    padding: 2.25rem 0;
+    background: var(--bg-alt);
+}
+
+.footer::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+    opacity: 0.55;
+}
+
+.footer-brand,
+.footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.footer .brand-mark {
+    flex-shrink: 0;
+    font-weight: 800;
+}
+
+.footer .footer-name {
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-strong);
 }
 
 .footer-inner {
@@ -2673,30 +2954,47 @@ a.quick-card:hover .quick-value {
 .back-top {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: 12px;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    transition: color 0.2s ease, border-color 0.2s ease;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    transition: border-color 0.2s ease, transform 0.25s var(--ease);
 }
 
 .back-top:hover {
-    color: var(--accent);
     border-color: var(--accent);
+    transform: translateY(-3px);
 }
 
 /* ---------- Scroll reveal ---------- */
+/* A keyframe entrance on opacity/translate/scale, so each element's own
+   transform and transition stay free for its hover state */
 .js .reveal {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
-    transition-delay: var(--delay, 0ms);
 }
 
 .js .reveal.is-visible {
     opacity: 1;
-    transform: none;
+    animation: reveal-in 0.8s var(--ease) var(--delay, 0ms) backwards;
+}
+
+@keyframes reveal-in {
+    from {
+        opacity: 0;
+        translate: 0 28px;
+        scale: 0.985;
+    }
+}
+
+/* Section headings: the eyebrow line draws in after the heading appears */
+.js .is-visible > .eyebrow::before {
+    animation: line-in 0.7s var(--ease) 0.25s backwards;
+}
+
+@keyframes line-in {
+    from { transform: scaleX(0); }
 }
 
 /* ---------- Responsive ---------- */
@@ -2716,6 +3014,15 @@ a.quick-card:hover .quick-value {
 
     .cert-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cert-item,
+    .cert-item:nth-child(n + 4) {
+        grid-column: auto;
+    }
+
+    .cert-item:last-child {
+        grid-column: 1 / -1;
     }
 }
 
@@ -2745,6 +3052,16 @@ a.quick-card:hover .quick-value {
         opacity: 1;
         visibility: visible;
     }
+
+    .nav-links.is-open li {
+        animation: reveal-in 0.4s var(--ease) backwards;
+    }
+
+    .nav-links.is-open li:nth-of-type(2) { animation-delay: 35ms; }
+    .nav-links.is-open li:nth-of-type(3) { animation-delay: 70ms; }
+    .nav-links.is-open li:nth-of-type(4) { animation-delay: 105ms; }
+    .nav-links.is-open li:nth-of-type(5) { animation-delay: 140ms; }
+    .nav-links.is-open li:nth-of-type(6) { animation-delay: 175ms; }
 
     .nav-links ul {
         flex-direction: column;
@@ -2854,8 +3171,14 @@ a.quick-card:hover .quick-value {
     .chip-4 { right: -8%; }
 
     .footer-inner {
-        flex-direction: column-reverse;
+        flex-direction: column;
+        gap: 1.25rem;
         text-align: center;
+    }
+
+    .footer-brand {
+        flex-direction: column;
+        gap: 0.6rem;
     }
 }
 
@@ -2889,14 +3212,13 @@ a.quick-card:hover .quick-value {
     *,
     *::before,
     *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
+        animation: none !important;
         transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
     }
 
     .js .reveal {
         opacity: 1;
-        transform: none;
     }
 }
 
@@ -2963,7 +3285,9 @@ a.quick-card:hover .quick-value {
     .freelance-card::after,
     .contact-photo img,
     .copy-btn,
-    .footer .back-top,
+    .footer-actions,
+    .timeline::after,
+    .timeline-dot::after,
     .pager,
     .breadcrumb,
     .about-photo::before {

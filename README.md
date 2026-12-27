@@ -32,31 +32,33 @@ The personal portfolio website of **Dahami Sathsarani**, Associate Software Engi
   - Each card shows the description, a language colour dot, the last update and links.
   - **Language filter chips** with live counts are built from whichever languages the list contains, so new languages appear by themselves. They work with both the live data and the snapshot, and announce the result to screen readers.
   - The list is fetched fresh on every page load, so new repos appear as soon as they are public. The last loaded list (kept in `localStorage`) or a built-in snapshot shows first, and stays if GitHub is offline or rate-limited.
-- **Twelve featured projects** as image-free cards (category pills, tech stack, details link, and Live/Code links where the source is public; private client work is labelled as such), with a filter bar showing counts per category (Web, Mobile, UI/UX, Research, Collaborative) and a detail page for each:
+- **Eleven featured projects** as image-free cards (category pills, tech stack, details link, and Live/Code links where the source is public; private client work is labelled as such), laid out with a double-width lead card so every row is full, with a filter bar showing counts per category (Web, Mobile, UI/UX, Research, Collaborative) and a detail page for each:
   1. Sales Force Automation (SFA) System
-  2. Task Management System
-  3. Vehicle Service Center Management System (private repository)
-  4. QR-Based Digital Gift Card Mobile Application ([source code](https://github.com/DahamiSathsarani/Gift-Card-App))
-  5. Symphonys Bakery System
-  6. Vibration-based Real-time Sound Sensing System (Android app, MobileNetV2 trained on 50 sound types, ESP32 bracelet)
-  7. Personal Portfolio Website
-  8. Arana Products: Ceylon Cinnamon & Spices Store ([live site](https://aranaproducts-7485c.web.app/), private repository)
-  9. Flora Bloom & Craft Store ([live site](https://florabloom-e7e78.web.app/), private repository)
-  10. TripFund Pro: Budget Management System ([source code](https://github.com/PulasthiTharaka/Budget-Management-System), .NET 10, Blazor and SQL Server, led by Pulasthi Tharaka)
-  11. TeaMate: Office Tea Counting System ([live site](https://tea-mate-1dac5.web.app/), [source code](https://github.com/PulasthiTharaka/TeaMate-Office-Tea-Counting-System), led by Pulasthi Tharaka)
-  12. Grand Elite Gem Sales System (PHP, HTML5, CSS)
+  2. Vehicle Service Center Management System (private repository)
+  3. QR-Based Digital Gift Card Mobile Application
+  4. Symphonys Bakery System
+  5. Vibration-based Real-time Sound Sensing System (Android app, MobileNetV2 trained on 50 sound types, ESP32 bracelet)
+  6. Personal Portfolio Website
+  7. Arana Products: Ceylon Cinnamon & Spices Store ([live site](https://aranaproducts-7485c.web.app/), private repository)
+  8. Flora Bloom & Craft Store ([live site](https://florabloom-e7e78.web.app/), private repository)
+  9. TripFund Pro: Budget Management System ([source code](https://github.com/PulasthiTharaka/Budget-Management-System), .NET 10, Blazor and SQL Server)
+  10. TeaMate: Office Tea Counting System ([live site](https://tea-mate-1dac5.web.app/), [source code](https://github.com/PulasthiTharaka/TeaMate-Office-Tea-Counting-System))
+  11. Grand Elite Gem Sales System (PHP, HTML5, CSS)
 - **Full CV content:** professional summary, experience timeline, skills, education (academic cards on a timeline) and five certifications. A downloadable CV is included, without references or phone numbers.
   - **Laugfs Holdings:** Associate Software Engineer, Feb 2026 – Present
   - **Sri Lions Software Solutions:** Associate Software Engineer, Mar 2025 – Jan 2026
   - **Enigma Solutions (Pvt) Ltd:** Software Engineer Trainee, Sep 2024 – Feb 2025
 - **Freelance callout:** an "Available for freelance & custom projects" card at the top of the contact section, with buttons that jump to the message form (focusing the first field) or open a pre-addressed email.
 - **Polished visuals and micro-interactions:**
-  - An animated aurora background (soft drifting gradient blobs and fine film grain) on the hero and project page headers. It adapts to every theme and animates only `transform`.
+  - An animated aurora background (soft drifting gradient blobs over a faint grid, with fine film grain) on the hero and project page headers. It adapts to every theme, animates only `transform`, and pauses while off screen.
+  - One shared card surface (top-lit gradient, light edge, layered shadow) across all sections, built from the theme colours.
   - An "Available for opportunities" status badge, a staggered hero entrance, and a rotating gradient ring with a soft glow around the portrait.
   - Floating tech chips (Laravel, React, Vue.js, Flutter) that pop in one by one, then drift gently.
-  - Cards and badges cascade in as each row scrolls into view, plus light-sweep, arrow and underline hover effects on buttons and links.
+  - Cards and skill badges cascade in as each row scrolls into view, plus light-sweep, press, arrow and underline effects on buttons and links.
+  - Project and repository filters glide cards to their new positions and fade returning cards in.
+  - An experience timeline that draws itself while scrolling (in browsers with scroll-driven animations), with a pulsing marker on the current role.
   - A thin reading-progress bar at the top of every page and a floating back-to-top button.
-  - A sliding nav pill that follows the section in view.
+  - A sliding nav pill with a glowing marker that follows the section in view.
   - A cursor-following spotlight glow on project, GitHub, skill, experience, education, certification and contact cards (mouse only, off on touch devices).
   - A print stylesheet, so printing or "Save as PDF" gives a clean, light, CV-like page with the link URLs written out.
 - **Responsive, accessible UI:** tested at 320px, 375px, 768px, 1200px and 1440px+.
@@ -85,7 +87,7 @@ There is no `package.json`, bundler or build step. Fonts and icons are the only 
 ├── script.js                     # Shared JS: themes, nav, reveal, filters, contact, GitHub sync
 ├── Projects/
 │   ├── project.css               # Styles for the project detail pages
-│   └── project1.html … project12.html
+│   └── project1.html, project3.html … project12.html
 ├── Images/
 │   ├── profile-hero.jpg          # Hero portrait (square, shown in a circle)
 │   ├── profile-about.jpg         # About section photo (4:5)
@@ -110,7 +112,7 @@ All paths are relative, so the site works the same locally and under `/Dahami_Sa
 ## Editing content
 
 - **Text, experience, skills, featured projects:** edit `index.html`.
-- **Project detail pages:** `Projects/project1.html` to `project12.html` share one template. Keep their structure identical when editing, and keep each page's previous/next links in a loop (12 → 1).
+- **Project detail pages:** The pages in `Projects/` (`project1.html`, then `project3.html` to `project12.html`) share one template. File numbers stay fixed so existing links keep working. Keep their structure identical when editing, and keep each page's previous/next links in a loop (12 → 1).
 - **Themes:** each theme is a `[data-theme="…"]` block at the top of `style.css`. To add one, add a block there, an entry in the `THEMES` list in `script.js`, and its id in the small inline `<head>` script on every page.
 - **More on GitHub:** new public repos appear automatically. Descriptions come from GitHub. To give a repo a nicer title, a different language label or a live-site link, add it to `REPO_META` in `script.js`. `REPO_FALLBACK` is the offline snapshot; when you refresh it, update `REPO_SNAPSHOT_TIME` too. The filter chips use the same language as the cards: `lang` in `REPO_META` if set, otherwise the one GitHub reports.
 - **Contact details:** the email address appears in the portrait card, the email tile, the freelance button, the hero links and the `data-copy` attribute in `index.html`, and in the `TO` constant in `script.js`.

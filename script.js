@@ -245,7 +245,7 @@
     function initScrollUi() {
         const bar = document.querySelector('.scroll-progress span');
         const toTop = document.getElementById('to-top');
-        if (!bar && !toTop) return;
+        const navbar = document.querySelector('.navbar');
 
         let ticking = false;
         function update() {
@@ -253,7 +253,9 @@
             const max = document.documentElement.scrollHeight - window.innerHeight;
             const y = window.scrollY;
             if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
-            if (toTop) toTop.classList.toggle('is-shown', y > 600);
+            // Hidden near the end of the page, where the footer has its own button
+            if (toTop) toTop.classList.toggle('is-shown', y > 600 && y < max - 120);
+            if (navbar) navbar.classList.toggle('is-scrolled', y > 8);
         }
 
         window.addEventListener('scroll', () => {
@@ -273,6 +275,17 @@
                 if (brand) brand.focus({ preventScroll: true });
             });
         }
+    }
+
+    // -----------------------------
+    // Pause ambient motion (aurora, portrait ring) while it is off screen
+    // -----------------------------
+    function initAmbientMotion() {
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => entry.target.classList.toggle('is-offscreen', !entry.isIntersecting));
+        });
+        document.querySelectorAll('.hero, .project-hero').forEach((el) => observer.observe(el));
     }
 
     // -----------------------------
@@ -306,8 +319,13 @@
     // Reveal-on-scroll animations
     // -----------------------------
     function initReveal() {
-        const items = document.querySelectorAll('.reveal');
+        const items = document.querySelectorAll('.reveal, .repo-grid');
         if (!items.length) return;
+
+        // Position of each badge in its card, for the badge stagger
+        document.querySelectorAll('.skill-card .pills').forEach((list) => {
+            Array.from(list.children).forEach((badge, i) => badge.style.setProperty('--i', String(i)));
+        });
 
         if (prefersReducedMotion || !('IntersectionObserver' in window)) {
             items.forEach((el) => el.classList.add('is-visible'));
@@ -325,9 +343,52 @@
                 entry.target.classList.add('is-visible');
                 obs.unobserve(entry.target);
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 
         items.forEach((el) => observer.observe(el));
+    }
+
+    // -----------------------------
+    // Filter transitions, shared by the project and repository grids
+    // -----------------------------
+    // Cards that stay glide from their old position to the new one, and cards
+    // that return fade in. Only transform and opacity are animated.
+    function animateFilter(cards, update) {
+        if (prefersReducedMotion || !Element.prototype.animate) {
+            update();
+            return;
+        }
+
+        const before = new Map();
+        cards.forEach((card) => {
+            if (!card.hidden) before.set(card, card.getBoundingClientRect());
+        });
+
+        update();
+
+        const shown = cards.filter((card) => !card.hidden);
+        shown.forEach((card) => {
+            card.style.animation = 'none'; // the scroll entrance has done its job
+            card.getAnimations().forEach((animation) => animation.cancel());
+        });
+
+        const after = shown.map((card) => card.getBoundingClientRect());
+        const easing = 'cubic-bezier(0.22, 1, 0.36, 1)';
+        shown.forEach((card, i) => {
+            const old = before.get(card);
+            if (!old) {
+                card.animate(
+                    [{ opacity: 0, transform: 'translateY(14px) scale(0.96)' }, { opacity: 1, transform: 'none' }],
+                    { duration: 420, delay: Math.min(i, 8) * 35, easing, fill: 'backwards' }
+                );
+                return;
+            }
+            const dx = old.left - after[i].left;
+            const dy = old.top - after[i].top;
+            if (dx || dy) {
+                card.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 480, easing });
+            }
+        });
     }
 
     // -----------------------------
@@ -335,7 +396,8 @@
     // -----------------------------
     function initProjectFilters() {
         const buttons = document.querySelectorAll('.filter-btn[data-filter]');
-        const cards = document.querySelectorAll('.project-card');
+        const cards = Array.from(document.querySelectorAll('.project-card'));
+        const grid = document.querySelector('.projects-grid');
         const status = document.getElementById('project-status');
         if (!buttons.length || !cards.length) return;
 
@@ -349,15 +411,18 @@
                     b.setAttribute('aria-pressed', String(active));
                 });
 
-                cards.forEach((card) => {
-                    const categories = (card.dataset.category || '').split(' ');
-                    const show = filter === 'all' || categories.includes(filter);
-                    card.hidden = !show;
-                    if (show) card.classList.add('is-visible');
+                animateFilter(cards, () => {
+                    if (grid) grid.classList.toggle('is-filtered', filter !== 'all');
+                    cards.forEach((card) => {
+                        const categories = (card.dataset.category || '').split(' ');
+                        const show = filter === 'all' || categories.includes(filter);
+                        card.hidden = !show;
+                        if (show) card.classList.add('is-visible');
+                    });
                 });
 
                 if (status) {
-                    const shown = Array.from(cards).filter((card) => !card.hidden).length;
+                    const shown = cards.filter((card) => !card.hidden).length;
                     status.textContent = `Showing ${shown} project${shown === 1 ? '' : 's'}`;
                 }
             });
@@ -541,11 +606,9 @@
     };
 
     // Snapshot of every public repo, shown first and kept if the API is unavailable
-    const REPO_SNAPSHOT_TIME = Date.parse('2026-12-27T16:45:00Z');
+    const REPO_SNAPSHOT_TIME = Date.parse('2026-12-27T17:45:00Z');
     const REPO_FALLBACK = [
-        { name: 'Gift-Card-App', language: 'Dart', pushed_at: '2026-12-27T11:39:52Z',
-          description: 'Mobile app for creating, sending and redeeming digital gift cards with QR codes.' },
-        { name: 'Dahami_Sathsarani', language: 'HTML', pushed_at: '2026-12-27T06:05:10Z', homepage: 'https://dahamisathsarani.github.io/Dahami_Sathsarani/',
+        { name: 'Dahami_Sathsarani', language: 'HTML', pushed_at: '2026-12-27T16:50:45Z', homepage: 'https://dahamisathsarani.github.io/Dahami_Sathsarani/',
           description: 'Personal portfolio of Dahami Sathsarani, Associate Software Engineer. Built with plain HTML, CSS and JavaScript.' },
         { name: 'DahamiSathsarani', language: null, pushed_at: '2026-12-26T15:13:45Z', homepage: 'https://dahamisathsarani.github.io/Dahami_Sathsarani/',
           description: 'My GitHub profile README.' },
@@ -710,15 +773,13 @@
             }));
         }
 
-        function applyFilter() {
+        function applyFilter(animate) {
             const cards = Array.from(grid.children);
             const matches = cards.filter((card) => activeLang === 'all' || card.dataset.lang === activeLang);
 
-            cards.forEach((card) => { card.hidden = true; });
-            matches.forEach((card, i) => {
-                card.hidden = false;
-                card.style.setProperty('--i', String(i % 6));
-            });
+            const show = () => cards.forEach((card) => { card.hidden = !matches.includes(card); });
+            if (animate) animateFilter(cards, show);
+            else show();
 
             if (filters) {
                 filters.querySelectorAll('.filter-btn').forEach((btn) => {
@@ -741,7 +802,7 @@
                 const btn = event.target.closest('.filter-btn');
                 if (!btn) return;
                 activeLang = btn.dataset.lang;
-                announce(applyFilter());
+                announce(applyFilter(true));
             });
         }
 
@@ -801,6 +862,7 @@
         initMobileMenu();
         initScrollSpy();
         initScrollUi();
+        initAmbientMotion();
         initSpotlight();
         initReveal();
         initProjectFilters();
