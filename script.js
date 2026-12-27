@@ -601,6 +601,7 @@
         'wallet_app': { title: 'Wallet App', lang: 'Laravel' },
         'front-end-dev-project': { title: 'Front-end Dev Project' },
         'gift-card-app': { title: 'Gift Card App', lang: 'Flutter' },
+        'budget-management-system': { title: 'TripFund Pro', lang: 'C#' },
         'pettrace': { title: 'PetTrace' },
         'ibm_tools_for_datascience': { title: 'IBM Tools for Data Science' },
     };
@@ -608,6 +609,10 @@
     // Snapshot of every public repo, shown first and kept if the API is unavailable
     const REPO_SNAPSHOT_TIME = Date.parse('2026-12-27T17:45:00Z');
     const REPO_FALLBACK = [
+        { name: 'Gift-Card-App', language: 'Dart', pushed_at: '2026-12-27T18:10:00Z',
+          description: 'QR-based digital gift cards: a Flutter app, a React admin panel and NestJS services with MySQL.' },
+        { name: 'Budget-Management-System', language: 'C#', pushed_at: '2026-12-27T17:57:35Z', fork: true,
+          description: 'TripFund Pro: shared budgets for trips and events, with fair expense splitting and PDF and Excel reports. .NET 10 and Blazor. Team project.' },
         { name: 'Dahami_Sathsarani', language: 'HTML', pushed_at: '2026-12-27T16:50:45Z', homepage: 'https://dahamisathsarani.github.io/Dahami_Sathsarani/',
           description: 'Personal portfolio of Dahami Sathsarani, Associate Software Engineer. Built with plain HTML, CSS and JavaScript.' },
         { name: 'DahamiSathsarani', language: null, pushed_at: '2026-12-26T15:13:45Z', homepage: 'https://dahamisathsarani.github.io/Dahami_Sathsarani/',
@@ -623,7 +628,7 @@
         { name: 'Child-Educational-Robot', language: 'Python', pushed_at: '2026-12-26T11:26:36Z', fork: true,
           description: 'Voice-controlled learning robot for children, with alphabet, maths and animal sound games. Python on a Raspberry Pi. Team project.' },
         { name: 'Support-Ticket-System', language: 'TypeScript', pushed_at: '2026-12-26T11:26:36Z',
-          description: 'Support ticket app with user, agent and admin roles. Go (Gin) API, PostgreSQL and a Next.js frontend.' },
+          description: 'Help desk web app with a Go API and a Next.js frontend: raise, assign and resolve tickets, with user, agent and admin roles.' },
         { name: 'PetTrace', language: 'PHP', pushed_at: '2026-12-26T11:26:36Z',
           description: 'Web app for finding lost pets, with photo posts and admin approval. Built with PHP and CodeIgniter 3.' },
         { name: 'Wallet_App', language: 'Blade', pushed_at: '2026-12-26T11:26:35Z',
